@@ -125,33 +125,157 @@
   .hidden{ display:none; }
   .fc-value{ font-weight:700; }
   footer{ padding:26px 0 10px; }
+
+  .layer-head{ margin:36px 0 0; padding:14px 16px; background:var(--accent-soft); border-radius:12px; }
+  .layer-head .layer-title{ font-size:17px; font-weight:700; margin:0 0 2px; }
+  .layer-head .small{ margin:0; }
+  .map-desktop{ display:block; }
+  .map-mobile{ display:none; }
+  @media (max-width:640px){
+    .map-desktop{ display:none; } .map-mobile{ display:block; }
+    /* On phones the heading block above the map is tightened so the
+       network figure starts as high as possible. The figure itself is
+       stretched vertically for legibility (see the MAP_MOBILE stretch)
+       and its lowest row sits just past the first screen at 390x844;
+       the desktop spacing is unchanged. */
+    .layer-head{ padding:10px 14px; }
+    #overview{ padding-top:10px; }
+    #overview h1{ margin-bottom:6px; }
+  }
+  svg.map{ width:100%; height:auto; display:block; }
+  .map-line{ stroke:var(--ink2); stroke-width:2; fill:none; opacity:.45; }
+  .map-line.selected{ stroke:var(--accent); stroke-width:3; opacity:1; }
+  .map-arrow{ fill:var(--ink2); opacity:.55; pointer-events:none; }
+  .map-arrow.selected{ fill:var(--accent); opacity:1; }
+  .map-leader{ stroke:var(--ink2); stroke-width:1.5; opacity:.45; pointer-events:none; }
+  .map-leader.selected{ stroke:var(--accent); opacity:1; }
+  .map-line-hit{ stroke:transparent; stroke-width:20; fill:none; cursor:pointer; }
+  .map-count{ cursor:pointer; }
+  .map-count rect{ fill:var(--surface); stroke:var(--line); }
+  .map-count text{ fill:var(--ink); font-size:14px; text-anchor:middle; }
+  .map-count.selected rect{ stroke:var(--accent); stroke-width:2; }
+  .map-merged .mm-pill{ fill:var(--surface); stroke:var(--line); }
+  .map-merged text{ fill:var(--ink); font-size:14px; }
+  .mm-hit{ fill:rgba(0,0,0,0); stroke:none; cursor:pointer; pointer-events:all; }
+  .mm-hit.selected{ stroke:var(--accent); stroke-width:2; }
+  .map-node{ cursor:pointer; }
+  .map-node rect{ fill:var(--surface); stroke:var(--accent); stroke-width:2; }
+  .map-node:hover rect, .map-node:focus rect{ fill:var(--accent-soft); }
+  .map-node text{ text-anchor:middle; fill:var(--ink); }
+  .map-name{ font-weight:700; }
+  .map-sub{ font-size:14px; fill:var(--ink2); }
+  .loop-chain{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; }
+  .loop-node{ background:var(--surface2); border-radius:8px; padding:4px 10px; }
+  .loop-arrow{ color:var(--accent); font-weight:700; }
+  .branches{ display:grid; gap:12px; }
+  @media (min-width:760px){ .branches.cols2{ grid-template-columns:1fr 1fr; } }
+  .branch{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .chain{ margin:10px 0; }
+  .chain-node{ background:var(--surface2); border-radius:10px; padding:10px 12px; font-weight:700; }
+  .chain-edge{ display:flex; flex-direction:column; gap:0; padding:2px 0 2px 14px; }
+  .chain-arrow{ color:var(--accent); font-weight:700; }
+  .chain-gap{ border:1px dashed var(--warn); color:var(--warn); border-radius:10px; padding:8px 12px; margin:4px 0; font-size:13px; }
+  .fc-highlight{ outline:3px solid var(--accent); outline-offset:2px; }
+  .wrap > .layer-head:first-child{ margin-top:10px; }
+  #overview{ padding-top:14px; }
+  #scope-note{ margin-bottom:6px; }
+  details.evidence{ margin-top:12px; }
 </style>
 </head>
 <body>
 <noscript><div style="max-width:1060px;margin:0 auto;padding:16px;"><p><strong>市場全体のネットワーク図</strong>（JavaScriptが無効なため、要約とテキスト版で表示しています）</p><p>現時点の研究に含まれる範囲を示す地図であり、世界経済の全関係を収録した完成モデルではない。</p><p>項目 494・関係 527・経路 228・予想 171。2026-12-13時点 ・ パッケージ market_atlas_muse_20261213_v3。全文はページ末尾の「テキスト版データ一覧」にあります。</p></div></noscript>
 <nav class="top" aria-label="ページ内の移動">
   <div class="inner">
-    <a href="#overview">全体構造</a>
-    <a href="#area-detail">領域の詳細</a>
-    <a href="#paths">分野間の伝達</a>
-    <a href="#explore">項目・関係・経路の探索</a>
+    <a href="#overview">ネットワーク図</a>
+    <a href="#topics">一つの出来事の広がり</a>
+    <a href="#paths">伝達チャネルと経路</a>
     <a href="#walkthroughs">具体例</a>
-    <a href="#forecasts">根拠と見通し</a>
+    <a href="#area-detail">領域の詳細</a>
+    <a href="#explore">探索</a>
     <a href="#terms">用語集</a>
-    <a href="#scope">範囲と不足・更新</a>
+    <a href="#forecasts">予想</a>
+    <a href="#scope">範囲と不足</a>
+    <a href="#about">このページについて</a>
+    <a href="#text-version">テキスト版</a>
   </div>
 </nav>
 <div class="wrap">
 
+<div class="layer-head"><p class="layer-title">最初に見る：市場の仕組みと、何がどう関係するのか</p><p class="small">経済的な意味だけを示す。内部ID・管理情報・研究の件数は、後ろの「掘り下げる」「根拠を確認する」に置く。</p></div>
+
 <section id="overview">
   <h1>市場全体のネットワーク図</h1>
-  <p id="scope-note">現時点の研究に含まれる範囲を示す地図であり、世界経済の全関係を収録した完成モデルではない。</p>
-  <div class="counts" id="counts"><span class="count">項目 <b>494</b></span><span class="count">関係 <b>527</b></span><span class="count">経路 <b>228</b></span><span class="count">予想 <b>171</b></span><span class="count">モジュール <b>24</b></span><span class="count">発行者の読み取り記録 <b>362</b></span><span class="count">構造化ポイント <b>1235</b></span></div>
-  <p class="small" id="package-line">2026-12-13時点 ・ パッケージ market_atlas_muse_20261213_v3（前版 market_atlas_muse_20261213_v2、基礎スナップショット market_research_exchange_20261212_051）</p>
+  <p id="scope-note" class="small">現時点の研究に含まれる範囲を示す地図であり、世界経済の全関係を収録した完成モデルではない。</p>
+  <div class="map-desktop"><svg id="map-desktop" class="map" viewBox="0 0 1000 564" role="group" aria-label="市場全体のネットワーク図（8つの領域と領域間の登録済みの関係）"><text x="500" y="282" text-anchor="middle" font-size="14" fill="var(--ink2)">図を読み込んでいます</text></svg></div>
+  <div class="map-mobile"><svg id="map-mobile" class="map" viewBox="0 0 372 548" role="group" aria-label="市場全体のネットワーク図（8つの領域と領域間の登録済みの関係）"><text x="186" y="274" text-anchor="middle" font-size="14" fill="var(--ink2)">図を読み込んでいます</text></svg></div>
+  <div id="map-panel" class="card" style="margin-top:14px;">
+    <h3>図の掘り下げ</h3>
+    <p class="small">領域を押すと、その領域の内容と、関係のある線の一覧を示す。線（または線のそばの数字）を押すと、その線が束ねる登録済みの関係と、関わる伝達チャネルを示す。関係を選ぶと「掘り下げる」で条件と根拠を確認できる。</p>
+  </div>
+  <h2 style="margin-top:26px;">8つの領域と、領域のあいだの登録済みの関係</h2>
+  <p>市場全体を8つの領域に分け、一つの図に置いた。領域のあいだの線は、登録済みの関係を領域どうしで束ねたものだけから引いている。線のそばの数字は、その向きに登録されている関係の件数である。線の先端には、その向きを示す矢印を付けている。領域の右上の数字は、その領域の中で登録されている関係の件数である。</p>
+  <div class="note"><p><b>線の読み方</b>：線の意味は「ここに登録済みの関係がN件ある」という案内だけである。線は経済的な矢印ではなく、たどって歩ける因果の辺でもない。先端の矢印も、登録の向き（どの領域からどの領域への登録か）を示す案内にすぎず、因果の向きを主張するものではない。線の本数や太さから、影響の大きさ・確率・重要度は読み取れない。登録がないところは、見た目をつなぐために因果の線では結んでいない。領域や線を押すと、その下に登録されている経路・関係へ掘り下げられる。</p></div>
+  <div class="note"><p id="not-current">多くの条件が現在成立するかは未判定。「今こう動いている」という表示は、この初版ではしない。表現できるのは主として研究済みの仕組みと出典付きの見方である。</p></div>
+  <details><summary>領域のあいだの登録済みの関係（静的な一覧）</summary><div class="body"><p class="small">図の線と同じ内容を文字で並べたもの。数字は登録済みの関係の件数であり、影響の大きさ・確率・重要度ではない。</p><ul class="list"><li>景気・実体活動（領域内）：登録済みの関係 24件</li>
+<li>景気・実体活動 → 物価・賃金・所得：登録済みの関係 4件</li>
+<li>景気・実体活動 → 金融政策と期待：登録済みの関係 8件</li>
+<li>景気・実体活動 → 企業の収益と財務：登録済みの関係 6件</li>
+<li>物価・賃金・所得 → 景気・実体活動：登録済みの関係 5件</li>
+<li>物価・賃金・所得（領域内）：登録済みの関係 34件</li>
+<li>物価・賃金・所得 → 金融政策と期待：登録済みの関係 11件</li>
+<li>物価・賃金・所得 → 信用・資金繰り・取引：登録済みの関係 3件</li>
+<li>物価・賃金・所得 → 企業の収益と財務：登録済みの関係 4件</li>
+<li>金融政策と期待（領域内）：登録済みの関係 14件</li>
+<li>金融政策と期待 → 市場価格と評価：登録済みの関係 11件</li>
+<li>金融政策と期待 → 信用・資金繰り・取引：登録済みの関係 1件</li>
+<li>金融政策と期待 → 企業の収益と財務：登録済みの関係 3件</li>
+<li>金融政策と期待 → 資源・物流・設備：登録済みの関係 1件</li>
+<li>金融政策と期待 → 財政・制度・外的条件：登録済みの関係 1件</li>
+<li>市場価格と評価 → 物価・賃金・所得：登録済みの関係 5件</li>
+<li>市場価格と評価（領域内）：登録済みの関係 38件</li>
+<li>市場価格と評価 → 信用・資金繰り・取引：登録済みの関係 8件</li>
+<li>市場価格と評価 → 企業の収益と財務：登録済みの関係 5件</li>
+<li>市場価格と評価 → 資源・物流・設備：登録済みの関係 1件</li>
+<li>市場価格と評価 → 財政・制度・外的条件：登録済みの関係 1件</li>
+<li>信用・資金繰り・取引 → 景気・実体活動：登録済みの関係 10件</li>
+<li>信用・資金繰り・取引 → 金融政策と期待：登録済みの関係 3件</li>
+<li>信用・資金繰り・取引 → 市場価格と評価：登録済みの関係 11件</li>
+<li>信用・資金繰り・取引（領域内）：登録済みの関係 74件</li>
+<li>信用・資金繰り・取引 → 企業の収益と財務：登録済みの関係 10件</li>
+<li>信用・資金繰り・取引 → 資源・物流・設備：登録済みの関係 2件</li>
+<li>企業の収益と財務 → 物価・賃金・所得：登録済みの関係 2件</li>
+<li>企業の収益と財務 → 金融政策と期待：登録済みの関係 1件</li>
+<li>企業の収益と財務 → 市場価格と評価：登録済みの関係 10件</li>
+<li>企業の収益と財務 → 信用・資金繰り・取引：登録済みの関係 1件</li>
+<li>企業の収益と財務（領域内）：登録済みの関係 86件</li>
+<li>企業の収益と財務 → 資源・物流・設備：登録済みの関係 2件</li>
+<li>資源・物流・設備 → 景気・実体活動：登録済みの関係 8件</li>
+<li>資源・物流・設備 → 物価・賃金・所得：登録済みの関係 6件</li>
+<li>資源・物流・設備 → 金融政策と期待：登録済みの関係 2件</li>
+<li>資源・物流・設備 → 市場価格と評価：登録済みの関係 1件</li>
+<li>資源・物流・設備 → 信用・資金繰り・取引：登録済みの関係 7件</li>
+<li>資源・物流・設備 → 企業の収益と財務：登録済みの関係 22件</li>
+<li>資源・物流・設備（領域内）：登録済みの関係 43件</li>
+<li>財政・制度・外的条件 → 景気・実体活動：登録済みの関係 2件</li>
+<li>財政・制度・外的条件 → 物価・賃金・所得：登録済みの関係 8件</li>
+<li>財政・制度・外的条件 → 市場価格と評価：登録済みの関係 2件</li>
+<li>財政・制度・外的条件 → 信用・資金繰り・取引：登録済みの関係 3件</li>
+<li>財政・制度・外的条件 → 企業の収益と財務：登録済みの関係 2件</li>
+<li>財政・制度・外的条件 → 資源・物流・設備：登録済みの関係 1件</li>
+<li>財政・制度・外的条件（領域内）：登録済みの関係 20件</li></ul></div></details>
 
-  <h2>中心の循環</h2>
+  <h2 style="margin-top:26px;">伝達チャネル（13件）</h2>
+  <p class="small">チャネルは名前を持つ伝達経路で、「ここに複数の登録済み経路がある」という案内であり、新しい因果関係ではない。各チャネルが指す登録済みの経路は、「掘り下げる」の「伝達チャネルと経路」で開ける。</p>
+  <div id="channels"><div class="card" style="margin-bottom:10px;"><b>物価・景気から政策判断へ</b><p class="small" style="margin:4px 0 0;">中心循環の政策判断側。基調と一時要因を区別する。</p></div><div class="card" style="margin-bottom:10px;"><b>政策の実施・情報・期待から市場へ</b><p class="small" style="margin:4px 0 0;">政策実施と予想の変化、長期金利の成分を分ける。</p></div><div class="card" style="margin-bottom:10px;"><b>AIの需要・供給・利益と政策</b><p class="small" style="margin:4px 0 0;">設備需要と将来供給能力、費用と所得の別経路を見る。</p></div><p class="small">ほか10件のチャネルは、読み込み後にここへ表示される。</p></div>
+
+  <h2 style="margin-top:26px;">登録済みの帰還経路（3件）</h2>
+  <p class="small">帰還経路は、登録された元の関係列で閉じる場合だけを数える。区画をまとめて生じる見かけの輪は数えない。各経路は「条件付きの循環の型」であり、現在の条件成立、反応の強さ、時期、一周した後の市場予想は証明されていない。</p>
+  <div id="loops"><div class="card" style="margin-bottom:10px;"><b>政策・借入・需要・物価の戻り</b><p class="small" style="margin:4px 0 0;">まだ証明されていない点：現在の条件成立、反応の強さ、時期、一周した後の市場予想</p></div><div class="card" style="margin-bottom:10px;"><b>政策予想・評価・資産・消費からの戻り</b><p class="small" style="margin:4px 0 0;">まだ証明されていない点：政策サプライズの識別、利益・リスク要因との純寄与、家計への分布</p></div><div class="card" style="margin-bottom:10px;"><b>政策予想・相対条件・為替・輸入物価の戻り</b><p class="small" style="margin:4px 0 0;">まだ証明されていない点：日本の現在の条件成立、多入力の同時点照合の自動処理、為替の純方向、閉路の強さ・時期</p></div></div>
+
+  <h2 style="margin-top:26px;">案内：市場の循環（6段階）</h2>
+  <p class="small">下の円は全体の案内として小さく残したもので、主役は上のネットワーク図である。この円の矢印は経済的な因果関係を示さない。個別の作用は、データの関係・経路・条件へ戻って確かめる。</p>
   <div class="cycle-wrap">
-    <svg class="cycle" viewBox="0 0 560 560" role="group" aria-label="市場全体の循環図">
+    <svg class="cycle" viewBox="0 0 560 560" role="group" aria-label="市場全体の循環図（案内）">
       <defs>
         <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
@@ -159,7 +283,7 @@
       </defs>
       <g id="cycle-arcs"></g>
       <g id="cycle-nodes"></g>
-      <text class="cycle-center" x="280" y="268">市場全体の循環</text>
+      <text class="cycle-center" x="280" y="268">市場全体の循環（案内）</text>
       <text class="cycle-center" x="280" y="290">段階を押すと領域の詳細へ移動</text>
     </svg>
   </div>
@@ -178,35 +302,67 @@
     <div class="cycle-link" aria-hidden="true"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7,21 L7,5 M2.5,9.5 L7,4.5 L11.5,9.5" stroke="var(--accent)" stroke-width="2" fill="none"/></svg><span class="back-label">6の次は1へ戻る</span></div>
   </div>
   <div class="note"><p>この円は全体の案内であり、経済的な矢印ではない。個別の矢印はデータの関係・経路・条件へ戻って確かめる。6番目の「消費・投資・生産」の次は、物価と景気へ戻る。</p></div>
-  <div class="note"><p id="not-current">多くの条件が現在成立するかは未判定。「今こう動いている」という表示は、この初版ではしない。表現できるのは主として研究済みの仕組みと出典付きの見方である。</p></div>
+</section>
 
-  <h2>8つの領域</h2>
-  <p class="small">領域は内容上の整理であり、画面の8分割や位置指定ではない。各領域を押すと、その領域の項目・束・チャネルが下の「領域の詳細」に表示される。</p>
-  <div class="grid cols2" id="areas"><div class="card"><span class="area-name">景気・実体活動</span><p class="small" style="margin:6px 0 2px;">含むもの：消費、投資、生産、雇用、需要と供給能力</p><p class="small" style="margin:0 0 2px;">問い：経済の量と余力はどう変わるか</p><p class="small" style="margin:0;">項目数：33</p></div><div class="card"><span class="area-name">物価・賃金・所得</span><p class="small" style="margin:6px 0 2px;">含むもの：基調/品目別物価、賃金、家計所得と購買力</p><p class="small" style="margin:0 0 2px;">問い：価格と所得のどの部分が変わるか</p><p class="small" style="margin:0;">項目数：51</p></div><div class="card"><span class="area-name">金融政策と期待</span><p class="small" style="margin:6px 0 2px;">含むもの：中銀判断、実施、説明、市場と著者の政策経路</p><p class="small" style="margin:0 0 2px;">問い：実施・予想・織込みの何が変わるか</p><p class="small" style="margin:0;">項目数：29</p></div><div class="card"><span class="area-name">市場価格と評価</span><p class="small" style="margin:6px 0 2px;">含むもの：金利曲線、株価、為替、REITの価格と評価</p><p class="small" style="margin:0 0 2px;">問い：価格はどの成分と前提で成り立つか</p><p class="small" style="margin:0;">項目数：62</p></div><div class="card"><span class="area-name">信用・資金繰り・取引</span><p class="small" style="margin:6px 0 2px;">含むもの：銀行、貸出、担保、証拠金、ポジションと期限別現金</p><p class="small" style="margin:0 0 2px;">問い：誰がいつどの資金を必要とするか</p><p class="small" style="margin:0;">項目数：103</p></div><div class="card"><span class="area-name">企業の収益と財務</span><p class="small" style="margin:6px 0 2px;">含むもの：売上、費用、利益、EPS、分配、指数利益集計</p><p class="small" style="margin:0 0 2px;">問い：誰のどの期間の利益に帰属するか</p><p class="small" style="margin:0;">項目数：109</p></div><div class="card"><span class="area-name">資源・物流・設備</span><p class="small" style="margin:6px 0 2px;">含むもの：資源、在庫、航路、設備、AI、物件と契約</p><p class="small" style="margin:0 0 2px;">問い：どの供給・生産・契約を介するか</p><p class="small" style="margin:0;">項目数：69</p></div><div class="card"><span class="area-name">財政・制度・外的条件</span><p class="small" style="margin:6px 0 2px;">含むもの：税、給付、予算、発行、規制、安全制約</p><p class="small" style="margin:0 0 2px;">問い：どの段階の政策・制約がどこへ作用するか</p><p class="small" style="margin:0;">項目数：38</p></div></div>
+<section id="topics">
+  <h2>一つの出来事から生じる複数の作用</h2>
+  <p>同じ出来事でも、登録されている作用は一つではない。題材ごとに、登録済みの経路だけを並べて一つの図にした。経路同士を勝手につないだ連鎖は作っていない。途中の対応が確認できていないところ、条件が分からないところは、その旨を示す。</p>
 
-  <h2 style="margin-top:26px;">伝達チャネル（13件）</h2>
-  <p class="small">チャネルは「ここに複数の登録済み経路がある」という案内であり、新しい因果関係ではない。各チャネルを押すと、「分野間の伝達」で指している経路が開く。</p>
-  <div id="channels"><div class="card" style="margin-bottom:10px;"><b>物価・景気から政策判断へ</b><p class="small" style="margin:4px 0;">中心循環の政策判断側。基調と一時要因を区別する。</p><p class="small" style="margin:0;">指す経路：物価の持続性と政策判断（core_loop_research::forecast_inflation_policy_level）</p></div><div class="card" style="margin-bottom:10px;"><b>政策の実施・情報・期待から市場へ</b><p class="small" style="margin:4px 0;">政策実施と予想の変化、長期金利の成分を分ける。</p><p class="small" style="margin:0;">指す経路：政策情報から評価金利・指数（core_loop_research::policy_equity_discount）、政策経路予想と10年金利の短期金利成分（core_loop_research::forecast_scenario_policy_component_ten_year）</p></div><div class="card" style="margin-bottom:10px;"><b>信用・借入と投資から景気へ</b><p class="small" style="margin:4px 0;">金融市場の変化が実体へ届く条件を見る。</p><p class="small" style="margin:0;">指す経路：同じ先物保有に生じた値洗い損 → 政策金利・調節方針の実際の決定（funding_content::fund_futures_to_activity_policy）</p></div><div class="card" style="margin-bottom:10px;"><b>日米の相対条件と為替・輸入費</b><p class="small" style="margin:4px 0;">両国経路・為替・輸入価格の国と向きを保つ。</p><p class="small" style="margin:0;">指す経路：日米予想差から投資条件・通貨配分・ドル円（core_loop_research::fx_policy_differential）、転嫁・二次波及から政策経路（core_loop_research::oil_policy）</p></div><div class="card" style="margin-bottom:10px;"><b>価格と家計の購買力・消費</b><p class="small" style="margin:4px 0;">価格水準と前年比、家計の所得分布を区別する。</p><p class="small" style="margin:0;">指す経路：所得から景気を通じた政策への反対寄与（core_loop_research::oil_income）、購入価格から購買力・消費・景気（core_loop_research::indirect_tax_real_income）</p></div><div class="card" style="margin-bottom:10px;"><b>売上・費用・利益から株価指数へ</b><p class="small" style="margin:4px 0;">利益の経路と評価倍率、指数集計の不足を追う。</p><p class="small" style="margin:0;">指す経路：数量から売上・利益・EPS・指数評価（core_loop_research::equity_sales_profit_index）、景気から利益予想と指数（core_loop_research::equity_macro_expected_profit_index）、指数予想利益から倍率前提を持つ水準（core_loop_research::equity_eps_multiple_scenario）</p></div><div class="card" style="margin-bottom:10px;"><b>税・移転・政府購入から需要へ</b><p class="small" style="margin:4px 0;">政策段階、対象家計、予算と実行を分ける。</p><p class="small" style="margin:0;">指す経路：政府購入から需要・持続物価・政策（core_loop_research::fiscal_purchase_policy）、給付から購買力・消費・景気・政策（core_loop_research::fiscal_transfer_policy）、直接税から手取り・需要・政策（core_loop_research::fiscal_direct_tax_policy）</p></div><div class="card" style="margin-bottom:10px;"><b>政府の調達と長期金利</b><p class="small" style="margin:4px 0;">年限と民間吸収、借換えの時差を見る。</p><p class="small" style="margin:0;">指す経路：財源から年限別供給・買手・10年利回り（core_loop_research::fiscal_funding_ten_year）</p></div><div class="card" style="margin-bottom:10px;"><b>AIの需要・供給・利益と政策</b><p class="small" style="margin:4px 0;">設備需要と将来供給能力、費用と所得の別経路を見る。</p><p class="small" style="margin:0;">指す経路：国内投資から需要・物価・政策（core_loop_research::ai_macro_policy）、業務効率から費用・利益・EPS・指数（core_loop_research::ai_adoption_cost_index）、当面の投資需要から需給と政策（core_loop_research::ai_investment_demand_policy）</p></div><div class="card" style="margin-bottom:10px;"><b>賃料契約・借換えと不動産収益</b><p class="small" style="margin:4px 0;">市場価格が既存契約に反映する条件と期間を追う。</p><p class="small" style="margin:0;">指す経路：対象市場の新規賃料 → 指定版の東証REIT指数（reit_contracts::rc_rent_income）、対象債務の金利改定・借換え → 対象投資口の評価（reit_contracts::rc_refinancing）、元本・基準・期間が対応するスワップ → 同社定義の1口当たりFFO（reit_contracts::rc_matched_hedge）</p></div><div class="card" style="margin-bottom:10px;"><b>担保・期限別現金・売却と買い手</b><p class="small" style="margin:4px 0;">増幅と吸収の両方を残す。</p><p class="small" style="margin:0;">指す経路：対象レポ担保の掛け目控除率 → 対象国の10年国債利回り（funding_content::fund_haircut_to_yield）、対象社債を買える委任権限・調査完了の状態 → 政策金利・調節方針の実際の決定（funding_content::fund_buyer_readiness_to_policy）</p></div><div class="card" style="margin-bottom:10px;"><b>航路・輸送力から企業利益と指数</b><p class="small" style="margin:4px 0;">運賃・費用・在庫と親会社の会計を分ける。</p><p class="small" style="margin:0;">指す経路：対象船社・航路の実際の安全上の制約 → 条件付き評価計算で得る指数の予想水準（logistics_shipping::ls50_carrier_rate_index）、対象船社・航路の実際の安全上の制約 → 条件付き評価計算で得る指数の予想水準（logistics_shipping::ls50_carrier_cost_index）、同じ航路の航海距離・日数 → 同一基準・期間の1株当たり利益（logistics_shipping::ls50_parts_revenue）</p></div><div class="card" style="margin-bottom:10px;"><b>銅の需要・製錬・下流企業</b><p class="small" style="margin:4px 0;">銅の観測から需要増を逆算せず、主体別の採算を追う。</p><p class="small" style="margin:0;">指す経路：実行される送配電・データセンター設備量 → 場所・品質・受渡日付きの精製銅価格（copper_core::cu35_demand）、外部調達する銅精鉱の不足 → 対象製錬の採算（copper_core::cu35_smelter）、当該副産物の実現販売価格 → 場所・品質・受渡日付きの精製銅価格（copper_core::cu35_byproduct）、場所・品質・受渡日付きの精製銅価格 → 未転嫁・未相殺の費用による利益圧迫（copper_core::cu35_downstream_profit）</p></div></div>
+  <h3 style="margin-top:22px;">AI：投資・効率化・費用・雇用不安・将来所得</h3>
+  <p>AIについては、設備投資、業務効率化、サービス利用費用、雇用不安、家計の貯蓄、将来所得への期待など、異なる作用が別々の経路として登録されている。だから「AIの普及は物価を上げるのか下げるのか」は一つの答えにならず、どの経路を見るかで作用が異なる。</p>
+  <div class="branches cols2" id="topic-ai"><div class="branch"><h3>設備投資から需要・物価・政策へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：国内投資から需要・物価・政策</p><p class="small">企業投資・住宅投資 → 需要・生産と供給余力の関係 → 基調的な物価圧力と持続性 → 中銀の目標に照らした引締め必要性の判断 → 政策金利・調節方針の実際の決定</p></div>
+<div class="branch"><h3>当面の投資需要から需給と政策へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：当面の投資需要から需給と政策</p><p class="small">企業投資・住宅投資 → 需要・生産と供給余力の関係 → 実際の需要と供給能力の差による価格圧力 → 基調的な物価圧力と持続性 → 中銀の目標に照らした引締め必要性の判断 → 政策金利・調節方針の実際の決定</p></div>
+<div class="branch"><h3>業務効率化から費用・利益・指数へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：業務効率から費用・利益・EPS・指数</p><p class="small">対象業務でのAIの実際の利用 → 品質と総人手時間を対応させた業務の時間当たり処理量 → 同一品質の成果1単位に要する労働報酬 → 同一品質の成果1単位の対象生産費用 → 同一企業・期間の営業費用 → 同一企業・期間の営業利益 → 普通株主に対応する利益 → 同一基準・期間の1株当たり利益 → 提供者・定義を固定した指数予想利益 → 条件付き評価計算で得る指数の予想水準</p></div>
+<div class="branch"><h3>サービス利用費用から同じ利益への反対寄与</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：追加AIサービス費から同じ利益への反対寄与</p><p class="small">対象業務でのAIの実際の利用 → 成果1単位に対応するAIライセンス・クラウド等の非労働費用 → 同一品質の成果1単位の対象生産費用 → 同一企業・期間の営業費用 → 同一企業・期間の営業利益 → 普通株主に対応する利益 → 同一基準・期間の1株当たり利益 → 提供者・定義を固定した指数予想利益 → 条件付き評価計算で得る指数の予想水準</p></div>
+<div class="branch"><h3>雇用不安と予備的貯蓄から消費・需要へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：雇用不安と貯蓄から需要・物価へ</p><p class="small">対象家計が感じる雇用・所得の不確実性 → 対象家計の所得に対する予備的な貯蓄の希望 → 家計の実質消費 → 需要・生産と供給余力の関係 → 実際の需要と供給能力の差による価格圧力 → 基調的な物価圧力と持続性 → 中銀の目標に照らした引締め必要性の判断 → 政策金利・調節方針の実際の決定</p></div>
+<div class="branch"><h3>将来所得への期待から消費・利益予想・指数へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：将来所得期待から消費・企業利益予想・指数</p><p class="small">対象経済の持続的な生産性成長の期待 → 対象家計の持続的な実質所得への期待 → 家計の実質消費 → 需要・生産と供給余力の関係 → 対象企業群の将来利益・配当への期待 → 同一基準・期間の1株当たり利益 → 提供者・定義を固定した指数予想利益 → 条件付き評価計算で得る指数の予想水準</p></div>
+<div class="branch"><h3>案件の資金から設備・サービス・売上へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：対象案件で利用できる資金 → 当該サービス期間の認識売上</p><p class="small">対象案件で利用できる資金 → 対象案件の工事進捗 → 設置・試験を終えた対象設備 → 検収されサービスを提供できる対象容量 → 当該サービス期間の認識売上</p></div>
+<div class="branch"><h3>利益改訂から指数へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：利益改訂から指数</p><p class="small">対象企業群の将来利益・配当への期待 → 対象企業群の株式評価 → 構成・加重方法を指定した株価指数</p></div></div>
+  <details><summary>AI案件の資金調達（AI_financing）の他の登録済み経路</summary><div class="body"><p class="small">上の図で使った経路のほかに、AI_financingには次の経路が登録されている。いずれも開くと、関係の順番と条件を確認できる。</p><div class="btnrow" id="topic-ai-financing"></div></div></details>
+  <div class="note"><p>SCBRIの2つの追加シナリオ（sub1 インフレの二次波及、sub2 AI規制）は、著者の共同シナリオとして予想の画面に分離してある。条件付きの見通しであり、現在の実現値ではない。</p><p style="margin-top:8px;"><button class="btn" data-scroll-to="scenarios-block">SCBRIの追加シナリオを見る</button></p></div>
 
-  <h2 style="margin-top:26px;">登録済みの帰還経路（3件）</h2>
-  <p class="small">帰還経路は、登録された元の関係列で閉じる場合だけを数える。区画をまとめて生じる見かけの輪は数えない。各経路の元の関係列と、まだ証明されていない点をそのまま示す。</p>
-  <div id="loops"><div class="card" style="margin-bottom:10px;"><b>政策・借入・需要・物価の戻り</b><p class="small" style="margin:4px 0;">関係列：core_r01、core_r03、core_r04、core_r10、core_r13、core_r16、core_r18、core_r112、core_r113</p><p class="small" style="margin:0;">まだ証明されていない点：現在の条件成立、反応の強さ、時期、一周した後の市場予想</p></div><div class="card" style="margin-bottom:10px;"><b>政策予想・評価・資産・消費からの戻り</b><p class="small" style="margin:4px 0;">関係列：core_r01、core_r03、core_r05、core_r06、core_r07、core_r08、core_r20、core_r21、core_r25、core_r26、core_r17、core_r112、core_r113</p><p class="small" style="margin:0;">まだ証明されていない点：政策サプライズの識別、利益・リスク要因との純寄与、家計への分布</p></div><div class="card" style="margin-bottom:10px;"><b>政策予想・相対条件・為替・輸入物価の戻り</b><p class="small" style="margin:4px 0;">関係列：core_r37、core_r41、core_r42、core_r43、core_r44、core_r30、core_r32、core_r33</p><p class="small" style="margin:0;">まだ証明されていない点：日本の現在の条件成立、多入力の同時点照合の自動処理、為替の純方向、閉路の強さ・時期</p></div></div>
+  <h3 style="margin-top:26px;">原油：輸入費から物価と所得・消費へ分かれる</h3>
+  <p>原油と為替は、自国通貨建ての輸入費を通じて、販売価格・物価へ進む経路と、家計の購買力・消費へ進む経路に分かれる。あわせて、為替レート自体が日米の政策経路の差で動く経路も並べる。</p>
+  <div class="branches cols2" id="topic-oil"><div class="branch"><h3>物価・政策への経路</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：転嫁・二次波及から政策経路</p><p class="small">原油等の供給・価格ショック → 自国通貨建ての輸入投入費用 → 投入費の販売価格への転嫁 → 基調的な物価圧力と持続性 → 中銀の目標に照らした引締め必要性の判断 → 政策金利・調節方針の実際の決定</p></div>
+<div class="branch"><h3>所得・消費への経路</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：所得から景気を通じた政策への反対寄与</p><p class="small">原油等の供給・価格ショック → 自国通貨建ての輸入投入費用 → 家計所得の実質購買力 → 家計の実質消費 → 需要・生産と供給余力の関係 → 中銀の目標に照らした引締め必要性の判断 → 政策金利・調節方針の実際の決定</p></div>
+<div class="branch"><h3>為替レートが決まる側</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：日米予想差から投資条件・通貨配分・ドル円</p><p class="small">市場が見込む将来の短期政策金利の経路 → 日米同期間の予想短期金利差（米国－日本） → 相手国との予想収益・金利条件の差 → 対象通貨への希望保有・通貨配分 → 通貨ペアと表示方向を指定した為替レート</p></div></div>
+  <p class="small">まだ確認できていない点：対象国・通貨の輸入費、品目別転嫁と賃金、家計の所得と支出。</p>
+
+  <h3 style="margin-top:26px;">金融政策：物価・景気から政策判断へ、政策から市場へ</h3>
+  <p>物価と景気は中銀の判断材料になり、政策の実施と情報は、市場の予想経路・金利・株式の評価へ届く。政策判断へ向かう向きと、政策から市場へ向かう向きを分けて並べる。</p>
+  <div class="branches cols2" id="topic-policy"><div class="branch"><h3>物価・景気から政策判断へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：物価の持続性と政策判断</p><p class="small">基調的な物価圧力と持続性 → 中銀の目標に照らした引締め必要性の判断 → 政策金利・調節方針の実際の決定</p></div>
+<div class="branch"><h3>政策の実施・情報・期待から市場へ</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：政策情報から評価金利・指数</p><p class="small">決定・説明が伝える予想外の政策情報 → 市場が見込む将来の短期政策金利の経路 → 同じ満期までの予想短期金利成分 → 対象国の10年国債利回り → 株式評価に使う無リスク金利部分 → 対象企業群の株式評価 → 構成・加重方法を指定した株価指数</p></div>
+<div class="branch"><h3>政策経路の予想と10年金利の成分</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：政策経路予想と10年金利の短期金利成分</p><p class="small">市場が見込む将来の短期政策金利の経路 → 同じ満期までの予想短期金利成分 → 対象国の10年国債利回り</p></div></div>
+
+  <h3 style="margin-top:26px;">利下げと株安は同時に起こる？</h3>
+  <p>政策金利が下がる局面では、金利低下が株式の評価を支える経路と、景気悪化が企業利益の予想を引き下げる経路が、どちらも登録されている。二つは異なる比較基準の見方であり、両立しうる。一つの結論へは統合しない。</p>
+  <div class="branches cols2" id="topic-rates"><div class="branch"><h3>評価の側：金利低下が評価を支える経路</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：政策予想から金利・評価倍率・指数水準</p><p class="small">市場が見込む将来の短期政策金利の経路 → 同じ満期までの予想短期金利成分 → 対象国の10年国債利回り → 株式評価に使う無リスク金利部分 → 同じ予想利益に対する評価倍率の前提 → 条件付き評価計算で得る指数の予想水準</p></div>
+<div class="branch"><h3>利益の側：景気悪化が利益予想を下げる経路</h3><p class="small" style="margin:0 0 4px;">登録済みの経路：景気から利益予想と指数</p><p class="small">需要・生産と供給余力の関係 → 対象企業群の将来利益・配当への期待 → 同一基準・期間の1株当たり利益 → 提供者・定義を固定した指数予想利益 → 条件付き評価計算で得る指数の予想水準</p></div></div>
+  <p class="small">まだ確認できていない点：利益成長とリスクの同時変化、現在の織込み、指数の母集団と利益予想。</p>
+</section>
+
+<div class="layer-head"><p class="layer-title">掘り下げる：具体的な因果関係、成立条件、反対の作用</p><p class="small">登録済みの経路と関係を、元の順番・条件・ブレーキ（反対寄与）・時間差で確認する。</p></div>
+
+<section id="paths">
+  <h2>分野間の伝達（名前を持つ経路）</h2>
+  <p class="small">チャネルを選ぶと、そのチャネルが指す経路を開ける。経路は元の関係の順番で並ぶ。領域A→BとB→Cがあっても、Bの中の異なる変数や主体を勝手に結ばない。まとめた線をつないで新しい予想は計算しない。国家・通貨・企業・商品・期間・予想者は、経路の途中でも取り違えない。</p>
+  <div class="btnrow" id="channel-tabs"></div>
+  <div class="btnrow" id="path-tabs"></div>
+  <p class="small">全228経路から直接選ぶこともできる。</p>
+  <select id="path-select" aria-label="全経路から選ぶ"></select>
+  <div id="path-body" style="margin-top:16px;"></div>
+</section>
+
+<section id="walkthroughs">
+  <h2>具体例（8件）</h2>
+  <p class="small">登録済みの具体例をすべて示す。各例では、枝ごとの関係の順番、条件、ブレーキ（反対寄与）、時間差、次に見る情報を残す。いずれの例でも、現在の市場での純方向は確立していない。</p>
+  <div id="walk-list"><div class="card" style="margin-bottom:10px;"><b>金融と経済は、どう一周して戻る？</b><p class="small" style="margin:4px 0 0;">政策が借入や評価・為替を通じて需要と物価へ作用し、その情報が次の政策や期待へ返る。</p></div><div class="card" style="margin-bottom:10px;"><b>金利が上がると、株価は必ず下がる？</b></div><div class="card" style="margin-bottom:10px;"><b>原油と為替は、物価と消費にどう届く？</b></div><div class="card" style="margin-bottom:10px;"><b>迂回で海運会社は得をする？</b></div><div class="card" style="margin-bottom:10px;"><b>金利や市場賃料は、すぐ分配金に届く？</b></div><div class="card" style="margin-bottom:10px;"><b>売却が続くか、買い手が吸収するか？</b></div><div class="card" style="margin-bottom:10px;"><b>銅高は、すべての関連企業に追い風？</b></div><div class="card" style="margin-bottom:10px;"><b>利下げと株安は同時に起こる？</b></div></div>
 </section>
 
 <section id="area-detail">
   <h2>領域の詳細</h2>
   <div class="btnrow" id="area-tabs"></div>
   <div id="area-body"></div>
-</section>
-
-<section id="paths">
-  <h2>分野間の伝達（名前を持つ経路）</h2>
-  <p class="small">チャネルを選ぶと、そのチャネルが指す経路を開ける。経路は元の関係IDの順番で並ぶ。領域A→BとB→Cがあっても、Bの中の異なる変数や主体を勝手に結ばない。まとめた線をつないで新しい予想は計算しない。</p>
-  <div class="btnrow" id="channel-tabs"></div>
-  <div class="btnrow" id="path-tabs"></div>
-  <p class="small">全228経路から直接選ぶこともできる。</p>
-  <select id="path-select" aria-label="全経路から選ぶ"></select>
-  <div id="path-body" style="margin-top:16px;"></div>
 </section>
 
 <section id="explore">
@@ -217,33 +373,29 @@
   <div id="detail-panel" style="margin-top:18px;"></div>
 </section>
 
-<section id="walkthroughs">
-  <h2>具体例（8件）</h2>
-  <p class="small">登録済みの具体例をすべて示す。各例では、枝ごとの関係の順番、条件、ブレーキ（反対寄与）、時間差、次に見る情報を残す。いずれの例でも、現在の市場での純方向は確立していない。</p>
-  <div id="walk-list"><div class="card" style="margin-bottom:10px;"><b>金融と経済は、どう一周して戻る？</b><p class="small" style="margin:4px 0 0;">政策が借入や評価・為替を通じて需要と物価へ作用し、その情報が次の政策や期待へ返る。</p></div><div class="card" style="margin-bottom:10px;"><b>金利が上がると、株価は必ず下がる？</b><p class="small" style="margin:4px 0 0;"></p></div><div class="card" style="margin-bottom:10px;"><b>原油と為替は、物価と消費にどう届く？</b><p class="small" style="margin:4px 0 0;"></p></div><div class="card" style="margin-bottom:10px;"><b>迂回で海運会社は得をする？</b><p class="small" style="margin:4px 0 0;"></p></div><div class="card" style="margin-bottom:10px;"><b>金利や市場賃料は、すぐ分配金に届く？</b><p class="small" style="margin:4px 0 0;"></p></div><div class="card" style="margin-bottom:10px;"><b>売却が続くか、買い手が吸収するか？</b><p class="small" style="margin:4px 0 0;"></p></div><div class="card" style="margin-bottom:10px;"><b>銅高は、すべての関連企業に追い風？</b><p class="small" style="margin:4px 0 0;"></p></div><div class="card" style="margin-bottom:10px;"><b>利下げと株安は同時に起こる？</b><p class="small" style="margin:4px 0 0;"></p></div></div>
+<section id="terms">
+  <h2>用語集（16件）</h2>
+  <p class="small">初心者向けの短い説明。元の定義が優先する。</p>
+  <div class="grid cols2" id="term-list"><div class="card"><b>基調物価</b><p class="small" style="margin:4px 0 0;">一時的な値動きだけでなく、広がりや持続性を考えてみる物価の傾向。推定方法によって異なる。</p></div><div class="card"><b>期待・織込み</b><p class="small" style="margin:4px 0 0;">将来をどう見込むかという判断と、それが価格に反映されていること。個人や調査機関の予想と同じではない。</p></div><div class="card"><b>政策金利</b><p class="small" style="margin:4px 0 0;">中央銀行が政策として設定・誘導する短期の金利。実際の市場金利とは区別する。</p></div><div class="card"><b>長期金利</b><p class="small" style="margin:4px 0 0;">長い期間の債券に対応する利回り。将来の短期金利の見込みだけでなく、他の上乗せや需給も関わる。</p></div><div class="card"><b>期間プレミアム</b><p class="small" style="margin:4px 0 0;">長い期間の債券を保有する金利リスク等に対応する上乗せ。観測値そのものではなくモデルで推計する場合がある。</p></div><div class="card"><b>実質金利</b><p class="small" style="margin:4px 0 0;">名目金利と同じ期間の物価上昇率を対応させ、物価を考慮した金利をみるもの。予想物価か実績物価かを区別する。</p></div><div class="card"><b>信用スプレッド</b><p class="small" style="margin:4px 0 0;">同じ通貨・期間などで比べた借手の信用等に関する金利の上乗せ。</p></div><div class="card"><b>EPS</b><p class="small" style="margin:4px 0 0;">普通株主に帰属する利益を、対応する定義の株数で割った1株当たり利益。指数のEPSは提供者の集計方法を確認する。</p></div><div class="card"><b>評価倍率</b><p class="small" style="margin:4px 0 0;">同じ期間・定義の利益などに対し、価格を何倍と評価するか。利益とは別の前提。</p></div><div class="card"><b>持分法利益</b><p class="small" style="margin:4px 0 0;">関連会社等の利益を、持分や会計調整を踏まえて投資する側の損益へ反映するもの。相手の売上を足す意味ではない。</p></div><div class="card"><b>NOI</b><p class="small" style="margin:4px 0 0;">物件の賃料収入等から、対応する物件運営費を控除した収益指標。利息・償却等の扱いを定義で確認する。</p></div><div class="card"><b>担保</b><p class="small" style="margin:4px 0 0;">借入や取引上の義務を支える資産。保有していても期限内の支払いに使える現金とは限らない。</p></div><div class="card"><b>証拠金</b><p class="small" style="margin:4px 0 0;">取引・清算の損失等に備えて預ける現金や担保。追加預託額と最終的な損失は別の量。</p></div><div class="card"><b>流動性</b><p class="small" style="margin:4px 0 0;">期限内に使える資金と、市場で売買できる容易さ。どちらの意味かを区別する。</p></div><div class="card"><b>価格転嫁</b><p class="small" style="margin:4px 0 0;">投入費や税の変化を、契約や競争条件に応じて販売価格へ反映すること。全額・即時とは限らない。</p></div><div class="card"><b>帰還・ループ</b><p class="small" style="margin:4px 0 0;">ある変化が途中の働きを経て元の判断や状態へ返る経路。一周する強さや時期は別に確かめる。</p></div></div>
 </section>
+
+<div class="layer-head"><p class="layer-title">根拠を確認する：資料、原文、関係ID、研究上の制約</p><p class="small">予想の出所と時点、研究の範囲と不足、パッケージの情報をここに集める。</p></div>
 
 <section id="forecasts">
   <h2>根拠と見通し（予想171件）</h2>
-  <p class="small">予想の数値の所有者は <span class="mono" id="fc-owner">basis/data/forecast_path_inventory_v15.json</span>（171レコード）。時点や期間の違う予想を同じ比較に混ぜない。166件は仕組みへの経路に部分対応しており、著者の数値計算を完全に再現した意味ではない。未接続の5件は「仕組みへの経路は未接続」と示す。</p>
+  <p class="small">予想は件数ではなく「なぜその水準か」が分かるように、前提・想定する政策経路・反対寄与とあわせて示す。予想の数値の所有者は <span class="mono" id="fc-owner">basis/data/forecast_path_inventory_v15.json</span>（171レコード）。時点や期間の違う予想を同じ比較に混ぜない。各予想からは対応する経路へ、経路からは関連する予想へ移動できる。166件の経路への対応は部分対応で、著者の数値計算を完全に再現した意味ではない。未接続の5件は「仕組みへの経路は未接続」と示す。</p>
   <h3>比較の決まり（8件）</h3>
   <ul class="list" id="comparison-rules"><li>予想レンジの中点を期待値や発行者の点予想へ変えない。</li><li>政策レンジは期末の目標レンジであり、その四半期に政策が振れる幅ではない。</li><li>金利・為替・指数の帯は期間内予想として扱い、表にない期末値へ変換しない。</li><li>同じ数字・対象でも公表時点と期間が違えば比較の限界を残す。</li><li>著者の数値予想が存在することと、研究側が全説明経路を復元したことは別。</li><li>会合後の政策目標と四半期末の水準を同じ期限と決めつけない。</li><li>条件付きの追加利上げを基本予想へ昇格しない。</li><li>期末の概数と期間中の幅・リスク水準を同じ点予想へ変えない。</li></ul>
   <h3 style="margin-top:22px;">予想対象を選ぶ</h3>
   <div class="btnrow" id="target-tabs"></div>
   <div id="target-note"></div>
   <div id="forecast-list"></div>
-  <h3 style="margin-top:26px;">SCBRIの追加シナリオ（共同シナリオ単位の見通し）</h3>
-  <p class="small">2つの追加シナリオの48セルは共同シナリオ単位の見通しとして示す。著者確率はシナリオごとに一度だけ参照する。独立した48票や48個の発生確率ではない。基本確率の逆算や独自の加重平均はしない。</p>
+  <h3 style="margin-top:26px;" id="scenarios-block">SCBRIの追加シナリオ（共同シナリオ単位の見通し）</h3>
+  <p class="small">2つの追加シナリオ（sub1 インフレの二次波及、sub2 AI規制）の48セルは、著者の共同シナリオ単位の見通しとして示す。現在の実現値ではない。著者確率はシナリオごとに一度だけ参照する。独立した48票や48個の発生確率ではない。基本確率の逆算や独自の加重平均はしない。各セルを押すと、対応する予想レコードへ移動する。</p>
   <div id="scenarios"></div>
   <h3 style="margin-top:26px;">評価前提（25件）</h3>
   <p class="small">評価前提は著者の評価入力であり、市場の観測値ではない。</p>
   <div id="valuations"></div>
-</section>
-
-<section id="terms">
-  <h2>用語集（16件）</h2>
-  <p class="small">初心者向けの短い説明。元の定義が優先する。</p>
-  <div class="grid cols2" id="term-list"><div class="card"><b>基調物価</b><p class="small" style="margin:4px 0 0;">一時的な値動きだけでなく、広がりや持続性を考えてみる物価の傾向。推定方法によって異なる。</p></div><div class="card"><b>期待・織込み</b><p class="small" style="margin:4px 0 0;">将来をどう見込むかという判断と、それが価格に反映されていること。個人や調査機関の予想と同じではない。</p></div><div class="card"><b>政策金利</b><p class="small" style="margin:4px 0 0;">中央銀行が政策として設定・誘導する短期の金利。実際の市場金利とは区別する。</p></div><div class="card"><b>長期金利</b><p class="small" style="margin:4px 0 0;">長い期間の債券に対応する利回り。将来の短期金利の見込みだけでなく、他の上乗せや需給も関わる。</p></div><div class="card"><b>期間プレミアム</b><p class="small" style="margin:4px 0 0;">長い期間の債券を保有する金利リスク等に対応する上乗せ。観測値そのものではなくモデルで推計する場合がある。</p></div><div class="card"><b>実質金利</b><p class="small" style="margin:4px 0 0;">名目金利と同じ期間の物価上昇率を対応させ、物価を考慮した金利をみるもの。予想物価か実績物価かを区別する。</p></div><div class="card"><b>信用スプレッド</b><p class="small" style="margin:4px 0 0;">同じ通貨・期間などで比べた借手の信用等に関する金利の上乗せ。</p></div><div class="card"><b>EPS</b><p class="small" style="margin:4px 0 0;">普通株主に帰属する利益を、対応する定義の株数で割った1株当たり利益。指数のEPSは提供者の集計方法を確認する。</p></div><div class="card"><b>評価倍率</b><p class="small" style="margin:4px 0 0;">同じ期間・定義の利益などに対し、価格を何倍と評価するか。利益とは別の前提。</p></div><div class="card"><b>持分法利益</b><p class="small" style="margin:4px 0 0;">関連会社等の利益を、持分や会計調整を踏まえて投資する側の損益へ反映するもの。相手の売上を足す意味ではない。</p></div><div class="card"><b>NOI</b><p class="small" style="margin:4px 0 0;">物件の賃料収入等から、対応する物件運営費を控除した収益指標。利息・償却等の扱いを定義で確認する。</p></div><div class="card"><b>担保</b><p class="small" style="margin:4px 0 0;">借入や取引上の義務を支える資産。保有していても期限内の支払いに使える現金とは限らない。</p></div><div class="card"><b>証拠金</b><p class="small" style="margin:4px 0 0;">取引・清算の損失等に備えて預ける現金や担保。追加預託額と最終的な損失は別の量。</p></div><div class="card"><b>流動性</b><p class="small" style="margin:4px 0 0;">期限内に使える資金と、市場で売買できる容易さ。どちらの意味かを区別する。</p></div><div class="card"><b>価格転嫁</b><p class="small" style="margin:4px 0 0;">投入費や税の変化を、契約や競争条件に応じて販売価格へ反映すること。全額・即時とは限らない。</p></div><div class="card"><b>帰還・ループ</b><p class="small" style="margin:4px 0 0;">ある変化が途中の働きを経て元の判断や状態へ返る経路。一周する強さや時期は別に確かめる。</p></div></div>
 </section>
 
 <section id="scope">
@@ -251,6 +403,14 @@
   <div id="coverage"></div>
   <h3 style="margin-top:22px;">更新の設計</h3>
   <div id="update-contract"></div>
+</section>
+
+<section id="about">
+  <h2>このページについて</h2>
+  <p>このページは、研究データのパッケージから作った市場全体の地図である。研究の件数とパッケージ情報はここに集める。</p>
+  <div class="counts" id="counts"><span class="count">項目 <b>494</b></span><span class="count">関係 <b>527</b></span><span class="count">経路 <b>228</b></span><span class="count">予想 <b>171</b></span><span class="count">モジュール <b>24</b></span><span class="count">発行者の読み取り記録 <b>362</b></span><span class="count">構造化ポイント <b>1235</b></span></div>
+  <p class="small" id="package-line">2026-12-13時点 ・ パッケージ market_atlas_muse_20261213_v3（前版 market_atlas_muse_20261213_v2、基礎スナップショット market_research_exchange_20261212_051）</p>
+  <p class="small">予想と経路の対応は166件が部分対応（著者の数値計算を完全に再現した意味ではない）で、5件は未接続のまま保持している。Nasdaq総合に直接の登録予想はなく、Nasdaq100は別対象で1件ある。SNAの営業余剰・混合所得（経済全体の所得項目）と会社の利益・EPSは別の量であり、同じ値として接続していない。</p>
 </section>
 
 <section id="text-version">
@@ -271,15 +431,26 @@
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("atlas-json").textContent);
-var nodeById = {}, relById = {}, pathById = {}, areaById = {}, channelById = {}, annByRel = {};
+var nodeById = {}, relById = {}, pathById = {}, areaById = {}, channelById = {}, annByRel = {}, fcById = {};
 D.nodes.forEach(function(n){ nodeById[n.id]=n; });
 D.relations.forEach(function(r){ relById[r.id]=r; });
 D.paths.forEach(function(p){ pathById[p.id]=p; });
 D.areas.forEach(function(a){ areaById[a.id]=a; });
 D.channels.forEach(function(c){ channelById[c.id]=c; });
 D.annotations.forEach(function(a){ annByRel[a.relation_id]=a; });
+D.forecasts.forEach(function(f){ fcById[f.id]=f; });
 var reqByRel = {};
 D.required_inputs.forEach(function(x){ reqByRel[x.relation_id]=x; });
+var pathIdBySuffix = {};
+D.paths.forEach(function(p){ pathIdBySuffix[p.id.split("::").pop()]=p.id; });
+function resolvePathId(pid){ if(!pid) return null; if(pathById[pid]) return pid; return pathIdBySuffix[pid]||null; }
+var forecastsByPath = {};
+D.forecasts.forEach(function(f){
+  (f.path_ids||[]).forEach(function(pid){
+    var full = resolvePathId(pid);
+    if(full){ (forecastsByPath[full]=forecastsByPath[full]||[]).push(f); }
+  });
+});
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function famLabel(f){ return D.display_family_labels[f] || f || ""; }
@@ -295,9 +466,16 @@ function condText(ids){
     return def ? id + "（" + def + "）" : id;
   }).join("、");
 }
+function condPlain(ids){
+  if(!ids || !ids.length) return "なし";
+  return ids.map(function(id){
+    var def = D.condition_definitions[id];
+    return def ? def : id;
+  }).join("、");
+}
 function scrollToId(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }
 
-/* ---------- overview ---------- */
+/* ---------- meta (package info lives in "このページについて") ---------- */
 document.getElementById("scope-note").textContent = D.meta.scope_note;
 document.getElementById("not-current").textContent = D.meta.not_current;
 document.getElementById("fc-owner").textContent = D.meta.canonical_forecast_owner;
@@ -315,7 +493,970 @@ document.getElementById("package-line").textContent =
 document.getElementById("footer-line").textContent =
   "データ：パッケージ " + D.meta.package + "（" + D.meta.date + "）。" + D.meta.scope_note;
 
-/* cycle diagram */
+/* ---------- network map (8 areas, lines only from overview_bundles) ---------- */
+var pairMap = {};
+D.bundles.forEach(function(b){
+  var k = b.source_area + "|" + b.target_area;
+  if(!pairMap[k]) pairMap[k] = { src:b.source_area, tgt:b.target_area, count:0, bundles:[] };
+  pairMap[k].count += b.member_count;
+  pairMap[k].bundles.push(b);
+});
+var pairList = Object.keys(pairMap).map(function(k){ return pairMap[k]; });
+var AREA_Q = {
+  real_activity:["経済の量と余力は","どう変わるか"],
+  prices_income:["価格と所得の","どの部分が変わるか"],
+  monetary:["実施・予想・織込みの","何が変わるか"],
+  market_prices:["価格はどの成分と","前提で成り立つか"],
+  financial_system:["誰がいつ、どの資金を","必要とするか"],
+  corporate:["売上から、誰のどの期間の","利益に帰属するか"],
+  production_networks:["どの供給・生産・","契約を介するか"],
+  public_external:["どの段階の政策・制約が","どこへ作用するか"]
+};
+var MAP_DESKTOP = { nw:204, nh:84, nameSize:17, sep:"t", pos:{
+  production_networks:[24,24], monetary:[398,24], public_external:[772,24],
+  prices_income:[24,218], market_prices:[772,218],
+  real_activity:[24,412], corporate:[398,412], financial_system:[772,412] },
+  ov:{
+    "market_prices|prices_income":{ bowF:0.07 },
+    "financial_system|real_activity":{ bowF:0.24 },
+    "production_networks|real_activity":{ bowF:0.45 },
+    "public_external|financial_system":{ bowF:0.44, t:0.30 },
+    "public_external|production_networks":{ t:0.78 },
+    "market_prices|production_networks":{ t:0.22 },
+    "production_networks|market_prices":{ t:0.30 },
+    "prices_income|monetary":{ t:0.62 },
+    "market_prices|corporate":{ t:0.30 },
+    "public_external|corporate":{ t:0.30 },
+    "public_external|real_activity":{ t:0.68 },
+    "real_activity|monetary":{ t:0.42 }
+  } };
+var MAP_MOBILE = { nw:160, nh:58, nameSize:14, subSize:13, nameDy:-5, subDy:[9,23], sep:"perp", perpOff:26, badgeFix:true, onLine:true, selfDy:-1, selfOuter:true, vb:[372,420],
+  /* The three longest area names are set on two lines at the same 14-unit
+     size instead of one: at one line their last glyph's ink ends only a few
+     units inside the frame's right edge and reads as clipped at phone
+     scale. Splitting at a "・" boundary keeps every glyph well inside the
+     frame (the longest line is 7 glyphs) without touching the node size,
+     the lines, or the badges. wrapNameDy/wrapSubDy are the four text
+     baselines (relative to the node centre) for a wrapped node: measured
+     ink ascent/descent of the name (11/1.5) and the sub lines (9.4/1.5)
+     leaves at least ~1.5 units of air between every line and the frame. */
+  nameWrap:{
+    production_networks:["資源・物流","設備"],
+    financial_system:["信用・資金繰り","取引"],
+    public_external:["財政・制度","外的条件"]
+  },
+  wrapNameDy:[-15.5,-1.5], wrapSubDy:[11,23.5], pos:{
+  production_networks:[10,14], monetary:[190,14],
+  prices_income:[10,127], market_prices:[190,127],
+  real_activity:[10,240], financial_system:[190,240],
+  public_external:[10,353], corporate:[190,353] },
+  ov:{
+    "corporate|financial_system":{ t:0.51, dx:26, dy:0 },
+    "corporate|market_prices":{ bowF:0.91, t:0.65 },
+    "corporate|monetary":{ via:[[352,331.1],[352,218.1],[352,107.6]], t:0.5 },
+    "corporate|prices_income":{ via:[[177,331.1],[177,218.1]], t:0.45, dx:1, dy:-1, mbAt:[180,202], mbAnchor:[180,218.1] },
+    "corporate|production_networks":{ via:[[172,331.1],[187,218.1],[187,105.1]], t:0.288, dx:-48, dy:27, pin:[155,86] },
+    "financial_system|corporate":{ t:0.52, dx:-10, dy:-5 },
+    "financial_system|market_prices":{ t:0.33, dx:26, dy:-3.5 },
+    "financial_system|monetary":{ bowF:0.91, t:0.44, mbAt:[209.6,83.5] },
+    "financial_system|production_networks":{ via:[[177,218.1],[177,105.1]], t:0.68, dx:-2, dy:-2.5 },
+    "financial_system|real_activity":{ via:[[367,318],[367,417],[6,417],[6,318]], t:0.5 },
+    "market_prices|corporate":{ bowF:0.91, t:0.35, dx:33, dy:-23 },
+    "market_prices|financial_system":{ t:0.33, dx:26, dy:3.5 },
+    "market_prices|prices_income":{ via:[[116,231]], t:0.5 },
+    "market_prices|production_networks":{ t:0.22, dx:6, dy:-10 },
+    "market_prices|public_external":{ via:[[364,218.1],[364,331.1],[180,331.1]], t:0.317, dx:-4.5, mbAt:[326,203.7], mbAnchor:[364,217.7] },
+    "monetary|corporate":{ via:[[358,49.5],[358,342.7],[320,387]], t:0.76, dx:-28, dy:-14.5 },
+    "monetary|financial_system":{ bowF:0.91, t:0.1, dx:30, dy:49 },
+    "monetary|market_prices":{ t:0.32, dx:31, dy:3.5 },
+    "monetary|production_networks":{ via:[[300,200]], t:0.50, dx:0, dy:23, pin:[276,111] },
+    "monetary|public_external":{ via:[[370,74.5],[370,319.4],[370,337.1],[90,337.1]], t:0.52, dy:-17 },
+    "prices_income|corporate":{ via:[[182,218.1],[182,331.1]], t:0.711, dx:17.5, dy:-17.5 },
+    "prices_income|financial_system":{ t:0.28, dx:3, dy:-3.5 },
+    "prices_income|monetary":{ t:0.50 },
+    "prices_income|real_activity":{ t:0.34, dx:-21, dy:2.5 },
+    "production_networks|corporate":{ via:[[187,105.1],[187,218.1],[172,331.1]], t:0.12, dx:-15, dy:19.5, pin:[197,338] },
+    "production_networks|financial_system":{ via:[[182,105.1],[182,218.1]], t:0.06, dx:-49, dy:39, pin:[164,111] },
+    "production_networks|market_prices":{ bowF:-0.16, t:0.65 },
+    "production_networks|monetary":{ bowF:-0.16, via:[[120,150]], t:0.52, dx:3, dy:57.5, pin:[131,110] },
+    "production_networks|prices_income":{ t:0.48, dx:-16, dy:0 },
+    "production_networks|real_activity":{ bowF:0.91, t:0.84, dx:-34, dy:-34 },
+    "public_external|corporate":{ via:[[120,322],[240,322]], t:0.50, dx:0, dy:0, pin:[244,338] },
+    "public_external|financial_system":{ t:0.12, dx:-17, dy:-22 },
+    "public_external|market_prices":{ via:[[140,331.1],[364,338.4],[364,218.1]], t:0.8 },
+    "public_external|prices_income":{ bowF:-0.91, t:0.78, dx:-48, dy:20.5 },
+    "public_external|production_networks":{ via:[[30,388.5],[2,342.7],[2,74.5]], t:0.74, dx:20, dy:5 },
+    "public_external|real_activity":{ t:0.38, dx:-23, dy:2.5 },
+    "real_activity|corporate":{ t:0.68, dx:6, dy:-17 },
+    "real_activity|monetary":{ via:[[180,233.4],[365,233.4],[365,105.1]], t:0.52 },
+    "real_activity|prices_income":{ t:0.34, dx:-23, dy:-2.5 }
+  },
+  /* Bidirectional pairs whose two routes share one corridor (or one curve)
+     get a single badge carrying both counts, each with its own arrow, so the
+     pair takes one slot in the crowded channels instead of two. Pairs whose
+     routes run on opposite sides of the map (corporate<->monetary), whose
+     shared lens is too narrow for the wider combined pill
+     (monetary<->production_networks), or that cross the crowded top channel
+     diagonally (market_prices<->production_networks) keep separate badges
+     on their own routes. The two pairs routed along the central vertical
+     channel (corporate<->production_networks and
+     financial_system<->production_networks) also keep separate badges: a
+     combined pill is wider than that channel is, so it could not stay on
+     the pair's own routes without covering the neighbouring channel lines,
+     while the two narrow pills can stack along the channel at different
+     heights. Key: the direction processed first; value: its
+     reverse direction. */
+  merge:{
+    "corporate|financial_system":"financial_system|corporate",
+    "corporate|prices_income":"prices_income|corporate",
+    "financial_system|market_prices":"market_prices|financial_system",
+    "financial_system|monetary":"monetary|financial_system",
+    "market_prices|public_external":"public_external|market_prices",
+    "prices_income|real_activity":"real_activity|prices_income"
+  } };
+
+/* Mobile vertical stretch. At the original pitch (113, channels 55 tall)
+   the inter-row channels had to hold two rows of count pills plus every
+   line crossing between the rows: the pills formed solid rows that hid
+   the lines behind them, so a number could not be matched to its line,
+   and the bottom channel's curves converged into one tangle. Rather than
+   re-tuning every hand-placed coordinate above, the whole tuned geometry
+   is stretched uniformly around the first row's top edge (factor 1.3):
+   every via, pin and badge anchor keeps its place relative to the rows
+   and channels it was tuned against, the channels grow to ~83 units, and
+   the badge solver downstream works in the stretched space unchanged.
+   Node height grows 58 -> 64 as well, so the wrapped names and their
+   sub-lines get air inside the frames. The figure no longer fits a
+   390x844 first screen whole; it scrolls slightly, which is the right
+   trade for a diagram whose lines can actually be followed. Desktop is
+   a separate layout object and is not touched. */
+(function(){
+  var K = 1.3, Y0 = 14;
+  function Y(y){ return Y0 + (y - Y0) * K; }
+  Object.keys(MAP_MOBILE.pos).forEach(function(id){
+    MAP_MOBILE.pos[id][1] = Y(MAP_MOBILE.pos[id][1]);
+  });
+  Object.keys(MAP_MOBILE.ov).forEach(function(key){
+    var o = MAP_MOBILE.ov[key];
+    if(o.via) o.via = o.via.map(function(pt){ return [pt[0], Y(pt[1])]; });
+    if(o.pin) o.pin = [o.pin[0], Y(o.pin[1])];
+    if(o.mbAt) o.mbAt = [o.mbAt[0], Y(o.mbAt[1])];
+    if(o.mbAnchor) o.mbAnchor = [o.mbAnchor[0], Y(o.mbAnchor[1])];
+    if(o.dy != null) o.dy = o.dy * K;
+  });
+  MAP_MOBILE.nh = 64;
+  MAP_MOBILE.vb = [372, 548];
+  /* More air between a wrapped name's second line and the first sub-line
+     (the long descender of 「引」 in 「取引」 nearly touched 「誰が…」). */
+  MAP_MOBILE.wrapNameDy = [-17, -3];
+})();
+
+/* Mobile badge de-overlap pass. Starting from the placed positions, move each
+   line badge (the areas' self-count badges are fixed obstacles and never move)
+   until: no two badge pills touch, no badge's digits sit under an area frame
+   (the frames are drawn after the badges, so digits under a frame would be
+   hidden), and no pill sinks more than a few units across a frame's top or
+   bottom edge. A badge stays within reach of its anchor point on its line;
+   the leader line drawn for a displaced badge keeps the association readable.
+   Deterministic: fixed order, fixed iteration cap, no randomness.
+   The air between pills is 4 units, not 2: at 390px wide the map renders at
+   358/372 of its viewBox size and each pill's stroke adds half a unit per
+   side, so a 2-unit coordinate gap renders as roughly 1px and reads as
+   touching. 4 units renders as roughly 2.9px of clear air. */
+function solveBadges(badges, L, selfPos){
+  var nodes = D.areas.map(function(a){
+    var p = L.pos[a.id];
+    return { x:p[0], y:p[1], w:L.nw, h:L.nh };
+  });
+  var fixed = Object.keys(selfPos).map(function(id){
+    var s = selfPos[id];
+    return { x:s.x - s.w/2, y:s.y - 12, w:s.w, h:24 };
+  });
+  var W = L.vb[0], H = L.vb[1];
+  var GAP = 4;
+  badges.forEach(function(b){ b.w = b.lab.length*9 + 16; });
+  function rect(b){ return { x:b.x - b.w/2, y:b.y - 12, w:b.w, h:24 }; }
+  var tetherR = 56;
+  function clampBadge(b){
+    b.x = Math.max(b.w/2 + 1, Math.min(W - 1 - b.w/2, b.x));
+    b.y = Math.max(13, Math.min(H - 13, b.y));
+    var dx = b.x - b.anchor[0], dy = b.y - b.anchor[1];
+    var d = Math.sqrt(dx*dx + dy*dy);
+    if(d > tetherR){
+      b.x = b.anchor[0] + dx/d*tetherR;
+      b.y = b.anchor[1] + dy/d*tetherR;
+      b.x = Math.max(b.w/2 + 1, Math.min(W - 1 - b.w/2, b.x));
+      b.y = Math.max(13, Math.min(H - 13, b.y));
+    }
+  }
+  /* Minimum-translation separation: move badge b (whose tested rect is a)
+     by the shortest escape that clears rect r with gap g. Using escape
+     distances (not overlap sizes) also works when a is contained in r. */
+  function separate(b, a, r, g){
+    var escL = a.x + a.w - r.x + g, escR = r.x + r.w - a.x + g;
+    var escU = a.y + a.h - r.y + g, escD = r.y + r.h - a.y + g;
+    if(escL <= 0 || escR <= 0 || escU <= 0 || escD <= 0) return false;
+    var m = Math.min(escL, escR, escU, escD);
+    if(m === escL) b.x -= m;
+    else if(m === escR) b.x += m;
+    else if(m === escU) b.y -= m;
+    else b.y += m;
+    clampBadge(b);
+    return true;
+  }
+  badges.forEach(clampBadge);
+  for(var iter = 0; iter < 2000; iter++){
+    /* a badge pinned between a frame and another badge may need to travel
+       farther from its anchor; widen the tether gradually so it can. */
+    tetherR = 56 + Math.min(32, Math.floor(iter/300)*8);
+    var moved = false;
+    var fwd = iter % 2 === 0;
+    for(var ii = 0; ii < badges.length; ii++){
+      var bi = badges[fwd ? ii : badges.length - 1 - ii];
+      clampBadge(bi);
+      for(var j = 0; j < badges.length; j++){
+        if(badges[j] === bi) continue;
+        if(separate(bi, rect(bi), rect(badges[j]), GAP)) moved = true;
+      }
+      fixed.forEach(function(fr){
+        if(separate(bi, rect(bi), fr, GAP)) moved = true;
+      });
+      nodes.forEach(function(n){
+        /* The tested box is the digits' glyph box, not the pill: at this
+           font size the digits occupy about 11 units of height around the
+           centre. Testing the taller pill-height box pinned badges in the
+           channels between two frames exactly 1 unit short of the air the
+           badge-to-badge rule needs, however the sweeps pushed them. */
+        var tb = { x:bi.x - bi.lab.length*4.5, y:bi.y - 5.5, w:bi.lab.length*9, h:11 };
+        if(separate(bi, tb, n, 1)) moved = true;
+        var rb = rect(bi);
+        var ox = Math.min(rb.x + rb.w, n.x + n.w) - Math.max(rb.x, n.x);
+        var oy = Math.min(rb.y + rb.h, n.y + n.h) - Math.max(rb.y, n.y);
+        /* The sink cap is 7.5, not 4.5: in the channels between two frames,
+           the pills above and below were each pinned at 4.5 of sink against
+           their frame, which left the pair between the frames exactly
+           1 unit short of the badge-to-badge air however the sweeps pushed
+           them. 7.5 matches the straddle of the areas' own count badges
+           and still keeps pills clear of the area names, which sit at
+           least 20 units inside the frames; the digit test above keeps
+           the digits themselves off the frames. */
+        if(ox > 8 && oy > 8){
+          bi.y += (bi.y < n.y + n.h/2 ? -1 : 1) * (oy - 7.5);
+          clampBadge(bi);
+          moved = true;
+        }
+      });
+    }
+    if(!moved) break;
+  }
+}
+
+/* Resample a polyline to n points spaced by arc length. */
+function resamplePts(pts, n){
+  if(pts.length < 2) return pts.slice();
+  var cum = [0];
+  for(var i = 1; i < pts.length; i++){
+    var dx = pts[i][0]-pts[i-1][0], dy = pts[i][1]-pts[i-1][1];
+    cum.push(cum[i-1] + Math.sqrt(dx*dx + dy*dy));
+  }
+  var total = cum[cum.length-1] || 1, out = [], j = 0;
+  for(var k = 0; k < n; k++){
+    var want = total * k / (n - 1);
+    while(j < cum.length - 2 && cum[j+1] < want) j++;
+    var seg = (cum[j+1] - cum[j]) || 1, f = (want - cum[j]) / seg;
+    out.push([pts[j][0] + (pts[j+1][0]-pts[j][0])*f, pts[j][1] + (pts[j+1][1]-pts[j][1])*f]);
+  }
+  return out;
+}
+
+/* Mobile badge placement, third generation. The free 2-D de-overlap pass
+   (solveBadges) could satisfy "no two pills touch" only by pushing badges
+   tens of units off their own lines (and nearer to other lines), which
+   destroyed the number-to-line association it was meant to protect. Here a
+   badge may only slide ALONG its own line (a merged pair's badge slides
+   along the locus of midpoints between the pair's two lines): association
+   is kept by construction. Placement is a deterministic penalty descent
+   over a strict cost hierarchy. Digits sitting on an area frame cost the
+   most (the frames are drawn after the badges, so those digits would be
+   hidden). An actual overlap with another pill is next, and is priced
+   above any saving elsewhere, so badges cannot stack while fleeing line
+   crossings. Below that, sample points of OTHER lines inside the pill are
+   charged per line: a badge reads as belonging to its line only when no
+   foreign line passes through it, so badges migrate along their lines to
+   stretches where their own line runs alone. Standing closer than the
+   target air to another pill costs less than a line crossing, with a
+   surcharge under ~1.5 units of air, where two pills read as one blob at
+   phone scale. Distance from the tuned start point breaks ties. Gap
+   penalties are symmetric, so every accepted move strictly lowers the
+   total and the sweeps converge. The layout reaching this pass has been
+   stretched vertically (see the MAP_MOBILE stretch below its
+   definition): row pitch ~147, channels ~83 tall, viewBox 372x548. The
+   extra channel height is what lets two pill rows keep the target air
+   AND leave stretches of bare line visible between them; at the earlier
+   55-tall channels the pills tiled the channel solid and no placement
+   could show which line a pill sat on. The pill-vs-frame penalty below
+   keeps badges in the channels and margins instead of letting them sink
+   across the frames the way the pitch-100 layout once forced them to. */
+function slideBadges(badges, L, selfPos, samplesByKey){
+  var nodes = D.areas.map(function(a){
+    var p = L.pos[a.id];
+    return { x:p[0], y:p[1], w:L.nw, h:L.nh };
+  });
+  var fixed = Object.keys(selfPos).map(function(id){
+    var s = selfPos[id];
+    return { x:s.x - s.w/2, y:s.y - 12, w:s.w, h:24 };
+  });
+  var W = L.vb[0], H = L.vb[1], GAP = 6;
+  badges.forEach(function(b){ if(!b.w) b.w = b.lab.length*9 + 16; });
+  function clampX(b, x){ return Math.max(b.w/2 + 1, Math.min(W - 1 - b.w/2, x)); }
+  function clampY(y){ return Math.max(13, Math.min(H - 13, y)); }
+  function digitsHit(b, x, y){
+    /* The tested box is a little taller than the digits' nominal body:
+       the arrows in the merged pills reach about 7 units above and below
+       the centre, and any part of a glyph that slips under a frame is
+       hidden, because the frames are drawn after the badges. */
+    var dw = b.merged ? b.w - 14 : b.lab.length*9;
+    var rx = x - dw/2, ry = y - 7;
+    for(var i = 0; i < nodes.length; i++){
+      var n = nodes[i];
+      var ox = Math.min(rx + dw, n.x + n.w) - Math.max(rx, n.x);
+      var oy = Math.min(ry + 14, n.y + n.h) - Math.max(ry, n.y);
+      if(ox > 0.5 && oy > 0.5) return true;
+    }
+    return false;
+  }
+  function gapPen(b, x, y, ox, oy, ow){
+    var gx = Math.abs(x - ox) - (b.w + ow)/2;
+    var gy = Math.abs(y - oy) - 24;
+    /* An actual overlap is a near-hard constraint: it must cost more than
+       any foreign-line saving, or badges fleeing crowded line crossings
+       would stack on top of each other. */
+    if(gx < 0 && gy < 0) return 5000 + Math.min(-gx, -gy) * 20;
+    if(gx < GAP && gy < GAP){
+      var m = Math.max(gx, gy);
+      var pen = 40 + (GAP - m) * 6;
+      /* Near-touch surcharge: under ~1.5 units of air the two pills read as
+         one blob at phone scale, so a hairline gap must cost about as much
+         as a busy line crossing, not the plain air rate. */
+      if(m < 1.5) pen += (1.5 - m) * 120;
+      return pen;
+    }
+    return 0;
+  }
+  /* Foreign-line penalty: a badge reads as belonging to the line it sits on
+     only when no other line passes through its pill. Sample points of every
+     other line inside the pill (points hidden behind an area frame do not
+     count, since neither the line nor that part of the pill shows there)
+     push the badge along its own line toward a cleaner stretch. The cost
+     does not depend on the other badges, so it is cached per candidate. */
+  var linePts = {};
+  Object.keys(samplesByKey).forEach(function(k){
+    linePts[k] = resamplePts(samplesByKey[k], 90).filter(function(p){
+      for(var i = 0; i < nodes.length; i++){
+        var n = nodes[i];
+        if(p[0] > n.x && p[0] < n.x + n.w && p[1] > n.y && p[1] < n.y + n.h) return false;
+      }
+      return true;
+    });
+  });
+  function ownKeys(b){ return b.merged ? [b.key1, b.key2] : [b.key]; }
+  function foreignPen(b, x, y){
+    var hw = b.w/2 + 1, own = ownKeys(b), pen = 0;
+    Object.keys(linePts).forEach(function(k){
+      if(own.indexOf(k) >= 0) return;
+      var pts = linePts[k], c = 0;
+      for(var i = 0; i < pts.length; i++){
+        if(Math.abs(pts[i][0] - x) < hw && Math.abs(pts[i][1] - y) < 13) c++;
+      }
+      pen += Math.min(c, 10) * 14;
+    });
+    /* Capped so line-crossing costs can never outweigh a pill sinking
+       across an area frame (1500+) or an actual badge overlap (5000). */
+    return Math.min(pen, 1100);
+  }
+  /* Pill-vs-frame penalty: the pill itself, not only its digits, must stay
+     off the area frames. Badges are drawn before the frames, so a pill that
+     reaches across a frame edge is half-buried behind the node and reads as
+     attached to that node, however clear its digits are. A hairline graze
+     (2 units or less on both axes) is free; deeper contact is charged by
+     contact area, steeply enough that a badge only accepts it when its line
+     offers no stretch in open space at all. */
+  function framePen(b, x, y){
+    var rx = x - b.w/2, ry = y - 12, pen = 0;
+    for(var i = 0; i < nodes.length; i++){
+      var n = nodes[i];
+      var ox = Math.min(rx + b.w, n.x + n.w) - Math.max(rx, n.x);
+      var oy = Math.min(ry + 24, n.y + n.h) - Math.max(ry, n.y);
+      if(ox > 2 && oy > 2) pen += (ox - 2) * (oy - 2) * 25;
+    }
+    return pen;
+  }
+  var baseCache = {};
+  function basePen(b, x, y){
+    var k = b.key + "|" + Math.round(x*2) + "," + Math.round(y*2);
+    if(baseCache[k] == null) baseCache[k] = (digitsHit(b, x, y) ? 10000 : 0) + framePen(b, x, y) + foreignPen(b, x, y);
+    return baseCache[k];
+  }
+  function penalty(b, x, y){
+    var p = basePen(b, x, y), i, o;
+    for(i = 0; i < badges.length; i++){
+      o = badges[i]; if(o === b) continue;
+      p += gapPen(b, x, y, o.x, o.y, o.w);
+    }
+    for(i = 0; i < fixed.length; i++){
+      o = fixed[i];
+      p += gapPen(b, x, y, o.x + o.w/2, o.y + 12, o.w);
+    }
+    return p;
+  }
+  badges.forEach(function(b){
+    b.x0 = (b.prefX != null ? b.prefX : b.x);
+    b.y0 = (b.prefY != null ? b.prefY : b.y);
+    var smp = resamplePts(b.samples || samplesByKey[b.key] || [[b.x, b.y]], 220);
+    var seen = {}, cands = [];
+    smp.forEach(function(p){
+      var cx = clampX(b, p[0]), cy = clampY(p[1]);
+      var k = Math.round(cx*2) + "," + Math.round(cy*2);
+      if(seen[k]) return;
+      seen[k] = 1;
+      cands.push({ x:cx, y:cy });
+    });
+    b.cands = cands;
+    /* A pinned badge keeps only the candidate nearest its hand-checked
+       point. Used where a line runs inside a fan of near-parallel lines
+       (here: the lines diving between the top-left area and the centre):
+       every stretch of such a line is crossed by the fan's other lines, so
+       the cost pass cannot tell its one fully-visible channel stretch from
+       the stretch where the frames swallow the pill's sides, and kept
+       wedging the badge between the two row-2 frames. The pinned point is
+       on the badge's own line, in the open channel above those frames. */
+    if(b.pin && cands.length){
+      var nb = null, nd = Infinity;
+      cands.forEach(function(c){
+        var dd = (c.x - b.pin[0])*(c.x - b.pin[0]) + (c.y - b.pin[1])*(c.y - b.pin[1]);
+        if(dd < nd){ nd = dd; nb = c; }
+      });
+      b.cands = [nb];
+    }
+    /* The starting point comes from the tuned offsets and is not guaranteed
+       to sit inside the viewBox (a pill centred on a margin route can spill
+       past the edge); clamp it like any candidate. */
+    b.x = clampX(b, b.x);
+    b.y = clampY(b.y);
+  });
+  function score(b, x, y){
+    var dx = x - b.x0, dy = y - b.y0;
+    return penalty(b, x, y) + (dx*dx + dy*dy) * 0.0005;
+  }
+  /* Greedy placement in a given order: badges are placed one at a time at
+     their best candidate given what is already placed (the self-count
+     badges and the fixed-anchor merged pills are obstacles from the
+     start), so a constrained badge can claim its clean stretch before a
+     flexible neighbour takes it. */
+  function greedyPlace(rest){
+    var placed = fixed.map(function(f){ return { x:f.x + f.w/2, y:f.y + 12, w:f.w }; });
+    badges.forEach(function(b){ if(b.fixedAnchor) placed.push(b); });
+    rest.forEach(function(b){
+      var best = null, bs = Infinity;
+      b.cands.forEach(function(c){
+        var s = basePen(b, c.x, c.y), i;
+        for(i = 0; i < placed.length; i++) s += gapPen(b, c.x, c.y, placed[i].x, placed[i].y, placed[i].w);
+        var dx = c.x - b.x0, dy = c.y - b.y0;
+        s += (dx*dx + dy*dy) * 0.0005;
+        if(s < bs - 0.001){ bs = s; best = c; }
+      });
+      if(best){ b.x = best.x; b.y = best.y; }
+      placed.push(b);
+    });
+  }
+  function descend(){
+    for(var iter = 0; iter < 500; iter++){
+      var order = badges.map(function(b, i){ return { b:b, i:i, p:penalty(b, b.x, b.y) }; });
+      order.sort(function(p, q){ return (q.p - p.p) || (p.i - q.i); });
+      var moved = false;
+      order.forEach(function(en){
+        var b = en.b;
+        var cur = score(b, b.x, b.y);
+        if(cur < 1) return;
+        var best = null, bs = cur;
+        for(var ci = 0; ci < b.cands.length; ci++){
+          var c = b.cands[ci], s = score(b, c.x, c.y);
+          if(s < bs - 0.001){ bs = s; best = c; }
+        }
+        if(best){ b.x = best.x; b.y = best.y; moved = true; }
+      });
+      if(!moved) break;
+    }
+  }
+  /* Several deterministic attempts, best total wins. Greedy order decides
+     who claims the contested stretches in the crowded channels, and the
+     descent alone deadlocks: two badges whose only clean stretches block
+     each other can never swap, because every single move is scored against
+     the other's current position and looks worse. Running the greedy +
+     descent under a few fixed orders (most-constrained first, freest
+     first, route order, reverse route order) and keeping the best total
+     breaks most of those deadlocks without any randomness. Two adaptive
+     rounds follow, re-ordering by the previous attempt's penalties. */
+  (function(){
+    var restAll = badges.filter(function(b){ return !b.fixedAnchor; });
+    restAll.forEach(function(b){
+      b.free = 0;
+      b.cands.forEach(function(c){ if(basePen(b, c.x, c.y) < 400) b.free++; });
+    });
+    function idx(a, b2){ return badges.indexOf(a) - badges.indexOf(b2); }
+    var orders = [
+      restAll.slice().sort(function(a, b2){ return (a.free - b2.free) || idx(a, b2); }),
+      restAll.slice().sort(function(a, b2){ return (b2.free - a.free) || idx(a, b2); }),
+      restAll.slice(),
+      restAll.slice().reverse()
+    ];
+    var bestTotal = Infinity, bestPos = null;
+    function attempt(rest){
+      greedyPlace(rest);
+      descend();
+      var t = 0;
+      badges.forEach(function(b){ t += penalty(b, b.x, b.y); });
+      if(t < bestTotal - 0.001){
+        bestTotal = t;
+        bestPos = badges.map(function(b){ return [b.x, b.y]; });
+      }
+      return t;
+    }
+    orders.forEach(attempt);
+    /* Adaptive rounds: badges that ended an attempt badly are placed
+       first in the next one, so a badge that was squeezed out of its only
+       clean stretch gets to claim that stretch before its neighbours do. */
+    for(var round = 0; round < 2; round++){
+      var byPen = restAll.slice().sort(function(a, b2){
+        return (penalty(b2, b2.x, b2.y) - penalty(a, a.x, a.y)) || idx(a, b2);
+      });
+      attempt(byPen);
+    }
+    /* Trouble-first rounds: the worst remaining deadlocks are rotations
+       of three or more badges (one badge's clean stretch is another's
+       second choice, whose own fallback is a third badge's spot), which
+       no single greedy order guarantees to find. Give each badly-placed
+       badge of the best attempt so far one round placed first, the rest
+       following in most-constrained order; a round only survives if its
+       total beats the best so far. Capped at six rounds. */
+    if(bestPos){
+      badges.forEach(function(b, i){ b.x = bestPos[i][0]; b.y = bestPos[i][1]; });
+      var trouble = restAll.filter(function(b){ return penalty(b, b.x, b.y) > 400; });
+      trouble.sort(function(a, b2){
+        return (penalty(b2, b2.x, b2.y) - penalty(a, a.x, a.y)) || idx(a, b2);
+      });
+      trouble.slice(0, 6).forEach(function(first){
+        var rest = [first].concat(restAll.filter(function(b){ return b !== first; }).sort(function(a, b2){
+          return (a.free - b2.free) || idx(a, b2);
+        }));
+        attempt(rest);
+      });
+    }
+    if(bestPos) badges.forEach(function(b, i){ b.x = bestPos[i][0]; b.y = bestPos[i][1]; });
+  })();
+  badges.forEach(function(b){
+    if(b.fixedAnchor) return;
+    if(b.merged){ b.anchor = [b.x, b.y]; return; }
+    var smp = samplesByKey[b.key];
+    if(smp && smp.length){
+      var best = null, bd = 1e18;
+      smp.forEach(function(p){
+        var dx = p[0]-b.x, dy = p[1]-b.y, d = dx*dx + dy*dy;
+        if(d < bd){ bd = d; best = p; }
+      });
+      if(best) b.anchor = best;
+    }
+  });
+}
+function renderMap(svgId, L){
+  var svg = document.getElementById(svgId);
+  if(!svg) return;
+  if(L.vb) svg.setAttribute("viewBox", "0 0 " + L.vb[0] + " " + L.vb[1]);
+  var centers = {}, order = {};
+  D.areas.forEach(function(a, i){
+    var p = L.pos[a.id];
+    centers[a.id] = [p[0] + L.nw/2, p[1] + L.nh/2];
+    order[a.id] = i;
+  });
+  var html = "";
+  var lineChunks = [], badgeObjs = [];
+  var samplesByKey = {}, mergedPending = [], partnerOf = {};
+  if(L.merge) Object.keys(L.merge).forEach(function(k){ partnerOf[L.merge[k]] = k; });
+  /* Self-count badge positions, shared by the area drawing below and by the
+     mobile de-overlap pass (where they are fixed obstacles). On mobile, a
+     badge on an area that has a neighbour to its right is kept inside its own
+     area's span, so it cannot bridge the channel toward that neighbour. */
+  var selfPos = {};
+  D.areas.forEach(function(a){
+    var self = pairMap[a.id + "|" + a.id];
+    if(!self) return;
+    var p = L.pos[a.id];
+    var bw = String(self.count).length*9 + 16;
+    var bx = p[0] + L.nw - 4, by = p[1] + (L.selfDy != null ? L.selfDy : 4);
+    if(L.badgeFix){
+      var hasRight = D.areas.some(function(o2){ var q = L.pos[o2.id]; return q[1] === p[1] && q[0] > p[0]; });
+      var hasLeft = D.areas.some(function(o3){ var q3 = L.pos[o3.id]; return q3[1] === p[1] && q3[0] < p[0]; });
+      /* On mobile the self badge of a left-column area sits on that area's
+         outer (left) top corner instead of the inner corner: at the inner
+         corner it blocked the vertical channel the neighbouring lines run
+         through, and its lower edge clipped the top of the area name's last
+         glyph. selfDy lifts every self badge by the same amount so the
+         pill's lower edge clears the name's glyph tops. */
+      if(L.selfOuter && !hasLeft) bx = p[0] + bw/2 - 4;
+      else if(hasRight) bx = Math.min(bx, p[0] + L.nw - 2 - bw/2);
+      if(L.selfDx && L.selfDx[a.id]) bx += L.selfDx[a.id];
+    }
+    selfPos[a.id] = { x:bx, y:by, w:bw };
+  });
+  function qpt(A, C, B, t){ var u = 1 - t; return [u*u*A[0] + 2*u*t*C[0] + t*t*B[0], u*u*A[1] + 2*u*t*C[1] + t*t*B[1]]; }
+  pairList.forEach(function(pr){
+    if(pr.src === pr.tgt) return;
+    var key = pr.src + "|" + pr.tgt;
+    var chunk = "";
+    var o = (L.ov && L.ov[key]) || {};
+    var A = centers[pr.src], B = centers[pr.tgt];
+    var dx = B[0]-A[0], dy = B[1]-A[1];
+    var len = Math.sqrt(dx*dx + dy*dy) || 1;
+    var sign = order[pr.src] < order[pr.tgt] ? 1 : -1;
+    var bow = len * (o.bowF != null ? o.bowF : 0.16) * sign;
+    var C = [(A[0]+B[0])/2 + (-dy/len)*bow, (A[1]+B[1])/2 + (dx/len)*bow];
+    var d = 'M'+A[0]+','+A[1]+' Q'+C[0].toFixed(1)+','+C[1].toFixed(1)+' '+B[0]+','+B[1];
+    /* waypoint route (mobile layout only, for lines whose curve would pass
+       behind another area's frame): the line runs through the open channels
+       between the frames instead, so it stays visible end to end. */
+    var smp = null, smpCum = null, smpTotal = 1;
+    if(o.via){
+      var P = [A].concat(o.via).concat([B]);
+      var segs = [], curP = P[0];
+      for(var vi = 1; vi < P.length - 1; vi++){
+        var midP = [(P[vi][0]+P[vi+1][0])/2, (P[vi][1]+P[vi+1][1])/2];
+        segs.push([curP, P[vi], midP]);
+        curP = midP;
+      }
+      segs.push([curP, [(curP[0]+B[0])/2, (curP[1]+B[1])/2], B]);
+      d = 'M'+A[0]+','+A[1];
+      smp = [];
+      segs.forEach(function(sg){
+        d += ' Q'+sg[1][0]+','+sg[1][1]+' '+sg[2][0]+','+sg[2][1];
+        for(var si = 0; si <= 48; si++){
+          var sp = qpt(sg[0], sg[1], sg[2], si/48);
+          if(smp.length && Math.abs(sp[0]-smp[smp.length-1][0])<0.001 && Math.abs(sp[1]-smp[smp.length-1][1])<0.001) continue;
+          smp.push(sp);
+        }
+      });
+      smpCum = [0];
+      for(var ci = 1; ci < smp.length; ci++){
+        var cdx = smp[ci][0]-smp[ci-1][0], cdy = smp[ci][1]-smp[ci-1][1];
+        smpCum.push(smpCum[ci-1] + Math.sqrt(cdx*cdx + cdy*cdy));
+      }
+      smpTotal = smpCum[smpCum.length-1] || 1;
+    }
+    if(L.onLine){
+      var rawS = smp;
+      if(!rawS){
+        rawS = [];
+        for(var qi = 0; qi <= 96; qi++) rawS.push(qpt(A, C, B, qi/96));
+      }
+      samplesByKey[key] = rawS;
+    }
+    chunk += '<path class="map-line" data-pair="'+key+'" d="'+d+'"/>';
+    chunk += '<path class="map-line-hit" data-pair="'+key+'" d="'+d+'"><title>'+esc(areaById[pr.src].label)+' → '+esc(areaById[pr.tgt].label)+'：登録済みの関係 '+pr.count+'件</title></path>';
+    /* direction marker: an arrowhead where the curve reaches the target area's frame.
+       It only shows the direction of registration, not a causal direction. */
+    var tp = L.pos[pr.tgt], tip = null, tt = 1, tan = null;
+    if(smp){
+      for(var ti = smp.length - 1; ti >= 0; ti--){
+        var pt2 = smp[ti];
+        var inside2 = pt2[0] > tp[0]+2 && pt2[0] < tp[0]+L.nw-2 && pt2[1] > tp[1]+2 && pt2[1] < tp[1]+L.nh-2;
+        if(!inside2){
+          tip = pt2;
+          var pj = smp[Math.max(0, ti-3)];
+          tan = [tip[0]-pj[0], tip[1]-pj[1]];
+          break;
+        }
+      }
+    } else {
+      for(tt = 1; tt >= 0.5; tt -= 0.004){
+        var pt = qpt(A, C, B, tt);
+        var inside = pt[0] > tp[0]+2 && pt[0] < tp[0]+L.nw-2 && pt[1] > tp[1]+2 && pt[1] < tp[1]+L.nh-2;
+        if(!inside){ tip = pt; break; }
+      }
+      if(tip) tan = [2*(1-tt)*(C[0]-A[0]) + 2*tt*(B[0]-C[0]), 2*(1-tt)*(C[1]-A[1]) + 2*tt*(B[1]-C[1])];
+    }
+    if(tip && tan){
+      var tl = Math.sqrt(tan[0]*tan[0] + tan[1]*tan[1]) || 1;
+      var ux = tan[0]/tl, uy = tan[1]/tl;
+      var bcx = tip[0] - ux*15, bcy = tip[1] - uy*15;
+      chunk += '<polygon class="map-arrow" data-pair="'+key+'" points="'
+        + tip[0].toFixed(1)+','+tip[1].toFixed(1)+' '
+        + (bcx - uy*6.5).toFixed(1)+','+(bcy + ux*6.5).toFixed(1)+' '
+        + (bcx + uy*6.5).toFixed(1)+','+(bcy - ux*6.5).toFixed(1)+'"/>';
+    }
+    /* count badge: bidirectional pairs are separated along the curve (desktop)
+       or across it with a leader line (mobile), so the two numbers never stack.
+       Waypoint (via) routes get the same treatment as single curves: the badge
+       is placed by arc length along the sampled route and, for a bidirectional
+       pair, shifted across the route's direction at that point (the reverse
+       route runs the other way, so its badge lands on the opposite side). */
+    var rev = !!pairMap[pr.tgt + "|" + pr.src];
+    var t = o.t != null ? o.t : 0.5;
+    var lp, anchor;
+    if(smp){
+      var want = t * smpTotal, ai = 1;
+      while(ai < smpCum.length - 1 && smpCum[ai] < want) ai++;
+      var segL = (smpCum[ai] - smpCum[ai-1]) || 1;
+      var afr = (want - smpCum[ai-1]) / segL;
+      anchor = [smp[ai-1][0] + (smp[ai][0]-smp[ai-1][0])*afr, smp[ai-1][1] + (smp[ai][1]-smp[ai-1][1])*afr];
+      lp = anchor;
+      if(rev && L.sep === "perp"){
+        var tix = Math.min(smp.length - 1, Math.max(1, Math.round(t * (smp.length - 1))));
+        var tvx = smp[tix][0] - smp[tix-1][0], tvy = smp[tix][1] - smp[tix-1][1];
+        var tvl = Math.sqrt(tvx*tvx + tvy*tvy) || 1;
+        lp = [lp[0] + (-tvy/tvl)*(L.perpOff || 17), lp[1] + (tvx/tvl)*(L.perpOff || 17)];
+      }
+    } else {
+      lp = qpt(A, C, B, t); anchor = lp;
+      if(rev && o.t == null && L.sep === "t"){ t = 0.36; lp = qpt(A, C, B, t); anchor = lp; }
+      else if(rev && o.t == null && L.sep === "perp"){ lp = [lp[0] + (-dy/len)*(L.perpOff || 17), lp[1] + (dx/len)*(L.perpOff || 17)]; }
+    }
+    if(o.dx != null || o.dy != null) lp = [lp[0] + (o.dx || 0), lp[1] + (o.dy || 0)];
+    lineChunks.push(chunk);
+    if(L.merge && partnerOf[key]){
+      /* this direction's badge is merged into its pair's single badge */
+    } else if(L.merge && L.merge[key]){
+      mergedPending.push({ key:key, partner:L.merge[key] });
+    } else if(L.onLine){
+      /* start on the line itself; the tuned offset point survives only as
+         the placement search's preference */
+      badgeObjs.push({ key:key, lab:String(pr.count), anchor:anchor, x:anchor[0], y:anchor[1], prefX:lp[0], prefY:lp[1], pin:o.pin || null });
+    } else {
+      badgeObjs.push({ key:key, lab:String(pr.count), anchor:anchor, x:lp[0], y:lp[1] });
+    }
+  });
+  /* One badge for a merged bidirectional pair: both counts, each with an
+     arrow pointing toward the area it flows into (left/top area's count on
+     the left half, right/bottom area's on the right half). Each half stays
+     separately tappable with its own direction's data-pair. The badge's
+     sliding locus is the midpoint between the two lines, so it stays
+     between the pair's lines wherever it settles. */
+  function mergedInfo(key){
+    var a1 = pairMap[key].src, a2 = pairMap[key].tgt;
+    var c1 = centers[a1], c2 = centers[a2];
+    var horiz = Math.abs(c2[0]-c1[0]) >= Math.abs(c2[1]-c1[1]);
+    var firstIsA1 = horiz ? (c1[0] <= c2[0]) : (c1[1] <= c2[1]);
+    var first = firstIsA1 ? a1 : a2, second = firstIsA1 ? a2 : a1;
+    var cntF = pairMap[second+"|"+first].count, cntS = pairMap[first+"|"+second].count;
+    return {
+      text1:(horiz ? "←" : "↑") + cntF, key1:second+"|"+first, cnt1:cntF,
+      text2:cntS + (horiz ? "→" : "↓"), key2:first+"|"+second, cnt2:cntS,
+      w:(String(cntF).length + String(cntS).length)*9 + 44,
+      lab:String(cntF) + "/" + String(cntS)
+    };
+  }
+  function mergedBadge(key, partnerKey){
+    var o2 = (L.ov && L.ov[key]) || {};
+    var info = mergedInfo(key);
+    var b = { merged:true, key:key, key2:partnerKey, w:info.w, text1:info.text1, text2:info.text2,
+              key1:info.key1, key2:info.key2, cnt1:info.cnt1, cnt2:info.cnt2, lab:info.lab };
+    if(o2.mbAt){
+      b.x = o2.mbAt[0]; b.y = o2.mbAt[1];
+      b.samples = [[b.x, b.y]];
+      b.anchor = o2.mbAnchor || [b.x, b.y];
+      b.fixedAnchor = true;
+    } else {
+      var sA = resamplePts(samplesByKey[key] || [], 97);
+      var sB = resamplePts(samplesByKey[partnerKey] || [], 97);
+      var mid = [];
+      for(var mi = 0; mi < 97; mi++){
+        var pa = sA[mi], pb = sB[96 - mi];
+        mid.push([(pa[0]+pb[0])/2, (pa[1]+pb[1])/2]);
+      }
+      b.samples = mid;
+      var i0 = Math.round((o2.mbT != null ? o2.mbT : 0.5) * 96);
+      b.x = mid[i0][0]; b.y = mid[i0][1];
+      b.anchor = [b.x, b.y];
+    }
+    return b;
+  }
+  mergedPending.forEach(function(mp){ badgeObjs.push(mergedBadge(mp.key, mp.partner)); });
+  function badgeChunk(b){
+    var s = "";
+    if(Math.abs(b.x - b.anchor[0]) > 6 || Math.abs(b.y - b.anchor[1]) > 6){
+      s += '<line class="map-leader" data-pair="'+b.key+'" x1="'+b.anchor[0].toFixed(1)+'" y1="'+b.anchor[1].toFixed(1)+'" x2="'+b.x.toFixed(1)+'" y2="'+b.y.toFixed(1)+'"/>';
+    }
+    if(b.merged){
+      var mw = b.w, mx1 = b.x - mw/2;
+      function halfTitle(k, cnt){
+        var p = k.split("|");
+        return esc(areaById[p[0]].label)+' → '+esc(areaById[p[1]].label)+'：登録済みの関係 '+cnt+'件';
+      }
+      s += '<g class="map-merged">'
+        + '<rect class="mm-pill" x="'+mx1.toFixed(1)+'" y="'+(b.y-12).toFixed(1)+'" width="'+mw+'" height="24" rx="12"/>'
+        + '<text style="text-anchor:end" x="'+(b.x-4).toFixed(1)+'" y="'+(b.y+5).toFixed(1)+'">'+esc(b.text1)+'</text>'
+        + '<text style="text-anchor:start" x="'+(b.x+4).toFixed(1)+'" y="'+(b.y+5).toFixed(1)+'">'+esc(b.text2)+'</text>'
+        + '<rect class="mm-hit" data-pair="'+b.key1+'" x="'+mx1.toFixed(1)+'" y="'+(b.y-12).toFixed(1)+'" width="'+(mw/2).toFixed(1)+'" height="24"><title>'+halfTitle(b.key1, b.cnt1)+'</title></rect>'
+        + '<rect class="mm-hit" data-pair="'+b.key2+'" x="'+b.x.toFixed(1)+'" y="'+(b.y-12).toFixed(1)+'" width="'+(mw/2).toFixed(1)+'" height="24"><title>'+halfTitle(b.key2, b.cnt2)+'</title></rect>'
+        + '</g>';
+      return s;
+    }
+    var wdt = b.lab.length*9 + 16;
+    s += '<g class="map-count" data-pair="'+b.key+'"><rect x="'+(b.x-wdt/2).toFixed(1)+'" y="'+(b.y-12).toFixed(1)+'" width="'+wdt+'" height="24" rx="12"/><text x="'+b.x.toFixed(1)+'" y="'+(b.y+5).toFixed(1)+'">'+b.lab+'</text></g>';
+    return s;
+  }
+  if(L.badgeFix){ if(L.onLine) slideBadges(badgeObjs, L, selfPos, samplesByKey); else solveBadges(badgeObjs, L, selfPos); }
+  if(L.badgeFix){
+    html += lineChunks.join("");
+    badgeObjs.forEach(function(b){ html += badgeChunk(b); });
+  } else {
+    badgeObjs.forEach(function(b, bi){ html += lineChunks[bi] + badgeChunk(b); });
+  }
+  D.areas.forEach(function(a){
+    var p = L.pos[a.id], cx = p[0] + L.nw/2;
+    var wrap = L.nameWrap && L.nameWrap[a.id];
+    html += '<g class="map-node" data-area-node="'+a.id+'" tabindex="0" role="button" aria-label="'+esc(a.label)+'（領域の詳細へ）">'
+      + '<rect x="'+p[0]+'" y="'+p[1]+'" width="'+L.nw+'" height="'+L.nh+'" rx="14"/>';
+    if(wrap){
+      wrap.forEach(function(line, i){
+        html += '<text class="map-name" x="'+cx+'" y="'+(p[1] + L.nh/2 + L.wrapNameDy[i])+'" font-size="'+L.nameSize+'">'+esc(line)+'</text>';
+      });
+    } else {
+      html += '<text class="map-name" x="'+cx+'" y="'+(p[1] + L.nh/2 + (L.nameDy != null ? L.nameDy : (L.nameSize===17 ? -10 : 5)))+'" font-size="'+L.nameSize+'">'+esc(a.label)+'</text>';
+    }
+    if(L.nameSize === 17 || L.subSize){
+      var subDy = wrap && L.wrapSubDy ? L.wrapSubDy : L.subDy;
+      (AREA_Q[a.id]||[]).forEach(function(line, i){
+        /* On mobile the longest sub-line (「売上から、誰のどの期間の」,
+           12 full-width glyphs) spans all but ~2 units of the frame and
+           its end glyphs read as clipped against the borders. Compress
+           just that line a few percent with textLength so both ends keep
+           clear air inside the frame; shorter lines are left alone. */
+        var tl = "";
+        if(L.subSize && line.length * L.subSize > L.nw - 12){
+          tl = ' textLength="' + (L.nw - 12) + '" lengthAdjust="spacingAndGlyphs"';
+        }
+        html += '<text class="map-sub" x="'+cx+'" y="'+(p[1] + L.nh/2 + (subDy ? subDy[i] : 13 + i*16))+'"'+(L.subSize ? ' style="font-size:'+L.subSize+'px"' : '')+tl+'>'+esc(line)+'</text>';
+      });
+    }
+    html += '</g>';
+    var self = pairMap[a.id + "|" + a.id];
+    if(self){
+      var bx = selfPos[a.id].x, by = selfPos[a.id].y;
+      var lab2 = String(self.count);
+      var bw = selfPos[a.id].w;
+      html += '<g class="map-count" data-pair="'+a.id+'|'+a.id+'"><title>'+esc(a.label)+'（領域内）：登録済みの関係 '+self.count+'件</title><rect x="'+(bx-bw/2).toFixed(1)+'" y="'+(by-12).toFixed(1)+'" width="'+bw+'" height="24" rx="12"/><text x="'+bx+'" y="'+(by+5).toFixed(1)+'">'+lab2+'</text></g>';
+    }
+  });
+  svg.innerHTML = html;
+  Array.prototype.forEach.call(svg.querySelectorAll("[data-pair]"), function(el){
+    el.addEventListener("click", function(){
+      var k = el.getAttribute("data-pair").split("|");
+      selectPair(k[0], k[1]);
+    });
+  });
+  Array.prototype.forEach.call(svg.querySelectorAll("[data-area-node]"), function(el){
+    function go(){ selectMapArea(el.getAttribute("data-area-node")); }
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+  });
+}
+function markPair(key){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pair]"), function(el){
+    el.classList.toggle("selected", !!key && el.getAttribute("data-pair")===key);
+  });
+}
+function channelsForPair(src, tgt){
+  return D.channels.filter(function(ch){
+    return ch.path_ids.some(function(pid){
+      var p = pathById[pid]; if(!p) return false;
+      return p.relation_ids.some(function(rid){
+        var r = relById[rid];
+        return r && r.source_area===src && r.target_area===tgt;
+      });
+    });
+  });
+}
+function selectPair(src, tgt){
+  markPair(src + "|" + tgt);
+  var pr = pairMap[src + "|" + tgt]; if(!pr) return;
+  var A = areaById[src], B = areaById[tgt];
+  var html = '<h3>'+esc(A.label)+' → '+esc(B.label)+'</h3>';
+  if(src === tgt) html += '<p>同じ領域の中で登録されている関係である。</p>';
+  html += '<p>この線が束ねる登録済みの関係は <b>'+pr.count+'件</b>ある（束 '+pr.bundles.length+'件）。線は案内であり、経済的な矢印ではない。関係を選ぶと、「掘り下げる」で条件と根拠を確認できる。</p>';
+  html += pr.bundles.map(function(b){
+    return '<div class="step"><span class="tag accent">'+esc(famLabel(b.family))+'</span> <span class="small">登録済みの関係 '+b.member_count+'件</span><br>'
+      + b.member_relation_ids.map(function(rid){
+          var r = relById[rid];
+          return '<button class="btn" data-open-rel="'+esc(rid)+'">'+esc(r ? r.label : rid)+'</button>';
+        }).join(" ") + '</div>';
+  }).join("");
+  var chs = channelsForPair(src, tgt);
+  if(chs.length){
+    html += '<h3 style="margin-top:16px;">この線に関わる伝達チャネル</h3><ul class="list">'
+      + chs.map(function(ch){ return '<li><button class="btn" data-open-channel="'+ch.id+'">'+esc(ch.label)+'</button> <span class="small">'+esc(ch.why||"")+'</span></li>'; }).join("")
+      + '</ul>';
+  }
+  var panel = document.getElementById("map-panel");
+  panel.innerHTML = html;
+  bindOpeners(panel);
+  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function selectMapArea(aid){
+  markPair(null);
+  var a = areaById[aid]; if(!a) return;
+  function pairBtn(pr, arrow, other){
+    return '<button class="btn" data-pair-btn="'+pr.src+'|'+pr.tgt+'">'+arrow+' '+esc(other)+'：登録済みの関係 '+pr.count+'件</button>';
+  }
+  var outs = pairList.filter(function(pr){ return pr.src===aid && pr.tgt!==aid; });
+  var ins = pairList.filter(function(pr){ return pr.tgt===aid && pr.src!==aid; });
+  var self = pairMap[aid + "|" + aid];
+  var html = '<h3>'+esc(a.label)+'</h3>'
+    + '<p class="small">含むもの：'+esc(a.contents)+'<br>問い：'+esc(a.question)+'</p>'
+    + '<p><button class="btn" data-dig-area="'+aid+'">この領域を掘り下げる（項目・束・チャネルの一覧）</button></p>'
+    + '<h3 style="margin-top:16px;">この領域から出る線</h3><div class="btnrow">'
+    + (outs.length ? outs.map(function(pr){ return pairBtn(pr, "→", areaById[pr.tgt].label); }).join("") : '<span class="small">登録された線はない。</span>')
+    + '</div><h3>この領域へ入る線</h3><div class="btnrow">'
+    + (ins.length ? ins.map(function(pr){ return pairBtn(pr, "←", areaById[pr.src].label); }).join("") : '<span class="small">登録された線はない。</span>')
+    + '</div>'
+    + (self ? '<h3>領域の中の関係</h3><div class="btnrow">'+pairBtn(self, "↻", a.label + "（領域内）")+'</div>' : '');
+  var panel = document.getElementById("map-panel");
+  panel.innerHTML = html;
+  bindOpeners(panel);
+  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+renderMap("map-desktop", MAP_DESKTOP);
+renderMap("map-mobile", MAP_MOBILE);
+
+/* channels (overview list, layer 1: names and meanings only) */
+document.getElementById("channels").innerHTML = D.channels.map(function(ch){
+  return '<div class="card" style="margin-bottom:10px;"><b>'+esc(ch.label)+'</b>' +
+    '<p class="small" style="margin:4px 0;">'+esc(ch.why||"")+'</p>' +
+    '<p class="small" style="margin:0;">指す経路：' + ch.path_ids.map(function(pid){
+      var p = pathById[pid];
+      return '<button class="btn" data-open-path="'+esc(pid)+'">'+esc(p ? pathDisplayName(p) : pid)+'</button>';
+    }).join(" ") + '</p></div>';
+}).join("");
+
+/* loops (registered relation sequences only) */
+document.getElementById("loops").innerHTML = D.loops.map(function(l){
+  var seq = [l.steps[0].source_label];
+  l.steps.forEach(function(s){ seq.push(s.target_label); });
+  var chips = seq.map(function(n, i){
+    return (i ? '<span class="loop-arrow" aria-hidden="true">→</span>' : '') + '<span class="loop-node">'+esc(n)+'</span>';
+  }).join("");
+  var steps = l.steps.map(function(s, i){
+    return '<div class="step"><span class="small">'+(i+1)+' ・ 関係 <span class="mono">'+esc(s.relation_id)+'</span>（'+esc(s.kind)+'）</span><br>' +
+      '<span class="arrow-line">'+esc(s.source_label)+' → '+esc(s.target_label)+'</span><br>' +
+      '<span>'+esc(s.label)+'</span><br>' +
+      '<button class="btn" data-open-rel="'+esc(s.relation_id)+'">この関係の詳細を開く</button></div>';
+  }).join("");
+  return '<div class="card" style="margin-bottom:12px;"><h3>'+esc(l.name)+'</h3>' +
+    '<div class="loop-chain">'+chips+'</div>' +
+    '<p class="small">これは登録済みの関係列だけで閉じる「条件付きの循環の型」である。まだ証明されていない点：'+l.not_proven.map(esc).join("、")+'。</p>' +
+    '<details><summary>登録済みの関係列で確認する</summary><div class="body">' +
+    '<p class="small">状態：'+esc(l.status)+'（条件付きの循環の型として登録）</p>' + steps + '</div></details></div>';
+}).join("");
+
+/* cycle diagram (guide only, demoted) */
 var stages = [
   { lines:["需要・生産・雇用","と供給能力"], area:"real_activity" },
   { lines:["物価・賃金・所得"], area:"prices_income" },
@@ -358,42 +1499,6 @@ Array.prototype.forEach.call(document.querySelectorAll(".cycle-step"), function(
   a.addEventListener("click", function(e){ e.preventDefault(); selectArea(a.getAttribute("data-area")); scrollToId("area-detail"); });
 });
 
-/* areas */
-var areaNodeCount = {};
-D.nodes.forEach(function(n){ areaNodeCount[n.area]=(areaNodeCount[n.area]||0)+1; });
-document.getElementById("areas").innerHTML = D.areas.map(function(a){
-  return '<button class="card clickable" data-area="'+a.id+'">' +
-    '<span class="area-name">'+esc(a.label)+'</span>' +
-    '<p class="small" style="margin:6px 0 2px;">含むもの：'+esc(a.contents)+'</p>' +
-    '<p class="small" style="margin:0 0 2px;">問い：'+esc(a.question)+'</p>' +
-    '<p class="small" style="margin:0;">項目数：'+(areaNodeCount[a.id]||0)+'</p></button>';
-}).join("");
-Array.prototype.forEach.call(document.querySelectorAll("#areas [data-area]"), function(b){
-  b.addEventListener("click", function(){ selectArea(b.getAttribute("data-area")); scrollToId("area-detail"); });
-});
-
-/* channels (overview list) */
-document.getElementById("channels").innerHTML = D.channels.map(function(ch){
-  return '<div class="card" style="margin-bottom:10px;"><b>'+esc(ch.label)+'</b>' +
-    '<p class="small" style="margin:4px 0;">'+esc(ch.why||"")+'</p>' +
-    '<p class="small" style="margin:0;">指す経路：' + ch.path_ids.map(function(pid){
-      return '<button class="btn" data-open-path="'+esc(pid)+'">'+esc(pathDisplayName(pathById[pid]||{id:pid,first_node:"",last_node:""}))+' <span class="mono">'+esc(pid)+'</span></button>';
-    }).join(" ") + '</p></div>';
-}).join("");
-
-/* loops */
-document.getElementById("loops").innerHTML = D.loops.map(function(l){
-  var steps = l.steps.map(function(s,i){
-    return '<div class="step"><span class="small">'+(i+1)+' ・ 関係 <span class="mono">'+esc(s.relation_id)+'</span>（'+esc(s.kind)+'）</span><br>' +
-      '<span class="arrow-line">'+esc(s.source_label)+' → '+esc(s.target_label)+'</span><br>' +
-      '<span>'+esc(s.label)+'</span><br>' +
-      '<button class="btn" data-open-rel="'+esc(s.relation_id)+'">この関係の詳細を開く</button></div>';
-  }).join("");
-  return '<details><summary>'+esc(l.name)+' <span class="mono small">'+esc(l.id)+'</span></summary><div class="body">' +
-    '<p class="small">状態：'+esc(l.status)+'</p>' +
-    '<p class="small">未証明の点：'+l.not_proven.map(esc).join("、")+'</p>' + steps + '</div></details>';
-}).join("");
-
 /* ---------- area detail ---------- */
 var areaChannels = {};
 D.channels.forEach(function(ch){
@@ -434,7 +1539,7 @@ function selectArea(aid){
     '<p class="small">束は「登録済み関係の索引」であり、歩ける経済の線ではない。束の関係件数は、強さ・重要度・支持の数ではない。</p><ul class="list">' +
     bundles.map(function(b){
       var dir = b.source_area===aid && b.target_area===aid ? "領域内" : (b.source_area===aid ? "出る束 → "+esc((areaById[b.target_area]||{}).label||b.target_area) : "入る束 ← "+esc((areaById[b.source_area]||{}).label||b.source_area));
-      return '<li><span class="tag accent">'+esc(famLabel(b.family))+'</span> '+dir+'<br><span class="small">関係件数：'+b.member_count+'件 ／ 束ID <span class="mono">'+esc(b.id)+'</span><br>関係：'+
+      return '<li><span class="tag accent">'+esc(famLabel(b.family))+'</span> '+dir+'<br><span class="small">関係件数：'+b.member_count+'件 ／ 束ID <span class="mono">'+esc(b.id)+'</span><br>関係：' +
         b.member_relation_ids.map(function(rid){ return '<button class="btn" data-open-rel="'+esc(rid)+'">'+esc(rid)+'</button>'; }).join(" ") + '</span></li>';
     }).join("") + '</ul>' +
     '<h3 style="margin-top:20px;">この領域に関わる伝達チャネル（'+chs.length+'件）</h3><ul class="list">' +
@@ -447,7 +1552,7 @@ function selectArea(aid){
 </script>
 <script>
 "use strict";
-/* ---------- shared detail renderers ---------- */
+/* ---------- shared detail renderers (dig layer first, evidence inside) ---------- */
 function relDetailHTML(r){
   var ann = annByRel[r.id];
   var req = reqByRel[r.id];
@@ -456,42 +1561,47 @@ function relDetailHTML(r){
     '<p>'+esc(r.label)+'</p>' +
     (ann ? '<p class="small">表示ラベルの補足（元の表示ラベルがIDだけだった関係への説明）：'+esc(ann.plain_label)+'。この説明文を新たな因果関係として扱わない。</p>' : '') +
     '<dl class="kv">' +
-    '<dt>関係ID</dt><dd><span class="mono">'+esc(r.id)+'</span></dd>' +
-    '<dt>出発項目</dt><dd><button class="btn" data-open-node="'+esc(r.source)+'">'+esc(r.source_label)+'</button> <span class="mono small">'+esc(r.source)+'</span></dd>' +
-    '<dt>到達項目</dt><dd><button class="btn" data-open-node="'+esc(r.target)+'">'+esc(r.target_label)+'</button> <span class="mono small">'+esc(r.target)+'</span></dd>' +
-    '<dt>種類</dt><dd>'+esc(famLabel(r.family))+'（display_family：<span class="mono">'+esc(r.family)+'</span> ／ semantic_kind：<span class="mono">'+esc(r.kind)+'</span>）</dd>' +
+    '<dt>種類</dt><dd>'+esc(famLabel(r.family))+'</dd>' +
     '<dt>領域</dt><dd>'+esc((areaById[r.source_area]||{}).label||r.source_area)+' → '+esc((areaById[r.target_area]||{}).label||r.target_area)+'</dd>' +
-    '<dt>条件</dt><dd>'+esc(condText(r.condition_ids))+'</dd>' +
+    '<dt>条件</dt><dd>'+esc(condPlain(r.condition_ids))+'</dd>' +
     '<dt>時間差</dt><dd>'+esc(r.timing||"記載なし")+'</dd>' +
     '<dt>ブレーキ</dt><dd>'+esc(r.brake||"記載なし")+'</dd>' +
     '<dt>次に見る情報</dt><dd>'+(r.next_checks&&r.next_checks.length? r.next_checks.map(esc).join("、") : "記載なし")+'</dd>' +
+    '</dl>' +
+    '<p class="small">種類が定義・会計、モデル、統計、著者の見方、予想の前提などの場合は、その種類のまま読む。一般的な因果法則として表示はしない。線に数値尺度がないため、影響の規模は未推定である。</p>' +
+    '<details class="evidence"><summary>根拠を確認する（ID・資料・箇所）</summary><div class="body"><dl class="kv">' +
+    '<dt>関係ID</dt><dd><span class="mono">'+esc(r.id)+'</span></dd>' +
+    '<dt>出発項目</dt><dd><button class="btn" data-open-node="'+esc(r.source)+'">'+esc(r.source_label)+'</button> <span class="mono small">'+esc(r.source)+'</span></dd>' +
+    '<dt>到達項目</dt><dd><button class="btn" data-open-node="'+esc(r.target)+'">'+esc(r.target_label)+'</button> <span class="mono small">'+esc(r.target)+'</span></dd>' +
+    '<dt>元の種類コード</dt><dd>display_family：<span class="mono">'+esc(r.family)+'</span> ／ semantic_kind：<span class="mono">'+esc(r.kind)+'</span></dd>' +
+    '<dt>条件ID</dt><dd>'+esc(condText(r.condition_ids))+'</dd>' +
     '<dt>必要な追加入力</dt><dd>'+(r.required_inputs&&r.required_inputs.length? esc(JSON.stringify(r.required_inputs)) : "なし")+'</dd>' +
     (req ? '<dt>追加入力の索引</dt><dd>役割：'+esc(req.role)+' ／ '+req.required_inputs.map(function(x){ return esc((x.node_id||x.context_id||"")+"（"+x.role+"）"); }).join("、")+'</dd>' : '') +
     '<dt>資料</dt><dd>'+(r.source_ids&&r.source_ids.length? r.source_ids.map(function(s){return '<span class="mono">'+esc(s)+'</span>';}).join("、") : "記載なし")+'</dd>' +
     '<dt>箇所</dt><dd>'+(r.point_ids&&r.point_ids.length? r.point_ids.map(function(s){return '<span class="mono">'+esc(s)+'</span>';}).join("、") : "記載なし")+'</dd>' +
     '<dt>層</dt><dd><span class="mono">'+esc(r.layer)+'</span></dd>' +
-    '</dl>' +
-    '<p class="small">種類が定義・会計、モデル、統計、著者の見方、予想の前提などの場合は、その種類のまま読む。一般的な因果法則として表示はしない。線に数値尺度がないため、影響の規模は未推定である。</p></div>';
+    '</dl></div></details></div>';
   return html;
 }
 function nodeDetailHTML(n){
   var out = D.relations.filter(function(r){ return r.source===n.id; });
   var inn = D.relations.filter(function(r){ return r.target===n.id; });
-  function relLine(r, otherLabel, otherId){
+  function relLine(r, otherLabel){
     return '<li><button class="btn" data-open-rel="'+esc(r.id)+'">'+esc(r.label)+'</button><br>' +
-      '<span class="small">関係 <span class="mono">'+esc(r.id)+'</span> ／ 種類：'+esc(famLabel(r.family))+'（<span class="mono">'+esc(r.kind)+'</span>） ／ 相手：'+esc(otherLabel)+'（<span class="mono">'+esc(otherId)+'</span>）<br>条件：'+esc(condText(r.condition_ids))+'</span></li>';
+      '<span class="small">種類：'+esc(famLabel(r.family))+' ／ 相手：'+esc(otherLabel)+'<br>条件：'+esc(condPlain(r.condition_ids))+'</span></li>';
   }
   return '<div class="card"><h3>項目の詳細</h3>' +
     '<p class="arrow-line">'+esc(n.label)+'</p>' +
     '<dl class="kv">' +
-    '<dt>項目ID</dt><dd><span class="mono">'+esc(n.id)+'</span></dd>' +
     '<dt>所属領域</dt><dd>'+esc((areaById[n.area]||{}).label||n.area)+'</dd>' +
-    '<dt>分野の面</dt><dd>'+n.facets.map(esc).join("、")+'</dd>' +
-    '<dt>層</dt><dd><span class="mono">'+esc(n.layer)+'</span></dd></dl>' +
+    '<dt>分野の面</dt><dd>'+n.facets.map(esc).join("、")+'</dd></dl>' +
     '<h3>出る関係（'+out.length+'件）</h3><ul class="list">' +
-    (out.length? out.map(function(r){ return relLine(r, r.target_label, r.target); }).join("") : '<li class="small">登録された出る関係はない。</li>') + '</ul>' +
+    (out.length? out.map(function(r){ return relLine(r, r.target_label); }).join("") : '<li class="small">登録された出る関係はない。</li>') + '</ul>' +
     '<h3>入る関係（'+inn.length+'件）</h3><ul class="list">' +
-    (inn.length? inn.map(function(r){ return relLine(r, r.source_label, r.source); }).join("") : '<li class="small">登録された入る関係はない。</li>') + '</ul></div>';
+    (inn.length? inn.map(function(r){ return relLine(r, r.source_label); }).join("") : '<li class="small">登録された入る関係はない。</li>') + '</ul>' +
+    '<details class="evidence"><summary>根拠を確認する（ID・層）</summary><div class="body"><dl class="kv">' +
+    '<dt>項目ID</dt><dd><span class="mono">'+esc(n.id)+'</span></dd>' +
+    '<dt>層</dt><dd><span class="mono">'+esc(n.layer)+'</span></dd></dl></div></details></div>';
 }
 function condStateGloss(v){
   if(v==="unknown_for_current_market") return "現在の市場で条件が成立するかは未判定";
@@ -507,33 +1617,55 @@ function targetName(id){
   if(typeof targetById!=="undefined" && targetById[id]) return targetById[id].label;
   return "";
 }
+function fcValueText(f){
+  var v = f.value; if(!v) return "";
+  if(Array.isArray(v.value)) return v.value.join(" – ");
+  if(v.value && typeof v.value==="object") return JSON.stringify(v.value);
+  return String(v.value);
+}
 function pathDetailHTML(p){
   var steps = p.relation_ids.map(function(rid, i){
     var r = relById[rid];
     if(!r) return '<div class="step"><span class="mono">'+esc(rid)+'</span>（関係が見つからない）</div>';
-    return '<div class="step"><span class="small">'+(i+1)+' ・ 関係 <span class="mono">'+esc(r.id)+'</span></span><br>' +
-      '<span class="arrow-line">'+esc(r.source_label)+' → '+esc(r.target_label)+'</span>' +
-      ' <span class="mono small">（'+esc(r.source)+' → '+esc(r.target)+'）</span><br>' +
+    return '<div class="step"><span class="small">'+(i+1)+'</span><br>' +
+      '<span class="arrow-line">'+esc(r.source_label)+' → '+esc(r.target_label)+'</span><br>' +
       '<span>'+esc(r.label)+'</span><br>' +
-      '<span class="small">種類：'+esc(famLabel(r.family))+'（<span class="mono">'+esc(r.kind)+'</span>）<br>' +
-      '条件：'+esc(condText(r.condition_ids))+'<br>' +
-      '必要な追加入力：'+(r.required_inputs&&r.required_inputs.length? esc(JSON.stringify(r.required_inputs)) : "なし")+'<br>' +
+      '<span class="small">種類：'+esc(famLabel(r.family))+'<br>' +
+      '条件：'+esc(condPlain(r.condition_ids))+'<br>' +
+      '必要な追加入力：'+(r.required_inputs&&r.required_inputs.length? "あり（根拠で確認）" : "なし")+'<br>' +
       '時間差：'+esc(r.timing||"記載なし")+' ／ ブレーキ（反対寄与）：'+esc(r.brake||"記載なし")+'<br>' +
       '次に見る情報：'+(r.next_checks&&r.next_checks.length? r.next_checks.map(esc).join("、") : "記載なし")+'</span><br>' +
       '<button class="btn" data-open-rel="'+esc(r.id)+'">この関係の詳細を開く</button></div>';
   }).join("");
+  var relFcs = forecastsByPath[p.id] || [];
+  var fcBlock = "";
+  if(relFcs.length){
+    fcBlock = '<h3 style="margin-top:16px;">この経路に対応する予想（'+relFcs.length+'件）</h3><ul class="list">' +
+      relFcs.map(function(f){
+        return '<li><button class="btn" data-open-forecast="'+esc(f.id)+'">'+esc(f.issuer)+' ・ '+esc(f.target_date_or_period)+'：'+esc(fcValueText(f))+'</button></li>';
+      }).join("") + '</ul>' +
+      '<p class="small">対応は部分対応であり、著者の数値計算を完全に再現した意味ではない。</p>';
+  }
   return '<div class="card"><h3>'+esc(pathDisplayName(p))+'</h3>' +
-    '<p class="mono small">経路ID：'+esc(p.id)+(p.label? "" : "（元の見出しがないため、最初の項目 → 最後の項目と経路IDで表示）")+'</p>' +
+    (p.label ? '' : '<p class="small">元の見出しがないため、最初の項目 → 最後の項目で表示している。</p>') +
     '<dl class="kv">' +
     '<dt>開始 → 終端</dt><dd>'+esc(nodeLabel(p.first_node))+' → '+esc(nodeLabel(p.last_node))+'</dd>' +
-    '<dt>条件の状態</dt><dd>'+(p.condition_state? esc(condStateGloss(p.condition_state))+'（元の値：<span class="mono">'+esc(p.condition_state)+'</span>）' : "記載なし")+'</dd>' +
+    '<dt>条件の状態</dt><dd>'+(p.condition_state? esc(condStateGloss(p.condition_state)) : "記載なし")+'</dd>' +
     '<dt>追加条件</dt><dd>'+(p.additional_conditions&&p.additional_conditions.length? p.additional_conditions.map(esc).join("、") : "なし")+'</dd>' +
-    '<dt>終端の状態</dt><dd>'+(p.terminal_status? esc(termStateGloss(p.terminal_status))+'（元の値：<span class="mono">'+esc(p.terminal_status)+'</span>）' : "記載なし")+'</dd>' +
+    '<dt>終端の状態</dt><dd>'+(p.terminal_status? esc(termStateGloss(p.terminal_status)) : "記載なし")+'</dd>' +
     '<dt>不足する橋</dt><dd>'+esc(p.missing_bridge||"記載なし")+'</dd>' +
     '<dt>次に見る情報</dt><dd>'+(p.next_checks&&p.next_checks.length? p.next_checks.map(esc).join("、") : "記載なし")+'</dd>' +
-    '<dt>対象</dt><dd>'+(p.target_ids&&p.target_ids.length? p.target_ids.map(function(t){ var nm=targetName(t); return (nm? esc(nm)+"（" : "")+'<span class="mono">'+esc(t)+'</span>'+(nm? "）" : ""); }).join("、") : "なし")+'</dd>' +
+    '<dt>対象</dt><dd>'+(p.target_ids&&p.target_ids.length? p.target_ids.map(function(t){ var nm=targetName(t); return nm? esc(nm) : '<span class="mono">'+esc(t)+'</span>'; }).join("、") : "なし")+'</dd>' +
+    '</dl>' + steps + fcBlock +
+    '<details class="evidence"><summary>根拠を確認する（ID・資料）</summary><div class="body"><dl class="kv">' +
+    '<dt>経路ID</dt><dd><span class="mono">'+esc(p.id)+'</span></dd>' +
+    '<dt>関係IDの列</dt><dd><span class="mono">'+p.relation_ids.map(esc).join("、")+'</span></dd>' +
+    '<dt>条件の状態（元の値）</dt><dd><span class="mono">'+esc(p.condition_state||"記載なし")+'</span></dd>' +
+    '<dt>終端の状態（元の値）</dt><dd><span class="mono">'+esc(p.terminal_status||"記載なし")+'</span></dd>' +
+    '<dt>対象ID</dt><dd>'+(p.target_ids&&p.target_ids.length? p.target_ids.map(function(t){return '<span class="mono">'+esc(t)+'</span>';}).join("、") : "なし")+'</dd>' +
     '<dt>資料</dt><dd>'+(p.source_ids&&p.source_ids.length? p.source_ids.map(function(s){return '<span class="mono">'+esc(s)+'</span>';}).join("、") : "記載なし")+'</dd>' +
-    '</dl>' + steps + '</div>';
+    '<dt>層</dt><dd><span class="mono">'+esc(p.layer)+'</span></dd>' +
+    '</dl></div></details></div>';
 }
 function showDetail(html, scroll){
   var panel = document.getElementById("detail-panel");
@@ -543,12 +1675,12 @@ function showDetail(html, scroll){
 }
 function openNode(id){ var n=nodeById[id]; if(n) showDetail(nodeDetailHTML(n), true); }
 function openRel(id){ var r=relById[id]; if(r) showDetail(relDetailHTML(r), true); }
-function openPath(id){
+function openPath(id, quiet){
   var p=pathById[id]; if(!p) return;
   document.getElementById("path-body").innerHTML = pathDetailHTML(p);
   bindOpeners(document.getElementById("path-body"));
   document.getElementById("path-select").value = id;
-  scrollToId("path-body");
+  if(!quiet) scrollToId("path-body");
 }
 function bindOpeners(root){
   if(!root) return;
@@ -564,9 +1696,22 @@ function bindOpeners(root){
   Array.prototype.forEach.call(root.querySelectorAll("[data-open-channel]"), function(b){
     b.addEventListener("click", function(){ selectChannel(b.getAttribute("data-open-channel")); scrollToId("paths"); });
   });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-open-forecast]"), function(b){
+    b.addEventListener("click", function(){ if(typeof openForecast==="function") openForecast(b.getAttribute("data-open-forecast")); });
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-pair-btn]"), function(b){
+    b.addEventListener("click", function(){ var k=b.getAttribute("data-pair-btn").split("|"); selectPair(k[0], k[1]); });
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-dig-area]"), function(b){
+    b.addEventListener("click", function(){ selectArea(b.getAttribute("data-dig-area")); scrollToId("area-detail"); });
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-scroll-to]"), function(b){
+    b.addEventListener("click", function(){ scrollToId(b.getAttribute("data-scroll-to")); });
+  });
 }
 bindOpeners(document.getElementById("channels"));
 bindOpeners(document.getElementById("loops"));
+bindOpeners(document.getElementById("topics"));
 
 /* ---------- paths section ---------- */
 document.getElementById("channel-tabs").innerHTML = D.channels.map(function(ch){
@@ -575,7 +1720,7 @@ document.getElementById("channel-tabs").innerHTML = D.channels.map(function(ch){
 Array.prototype.forEach.call(document.querySelectorAll("[data-channel-tab]"), function(b){
   b.addEventListener("click", function(){ selectChannel(b.getAttribute("data-channel-tab")); });
 });
-function selectChannel(cid){
+function selectChannel(cid, quiet){
   Array.prototype.forEach.call(document.querySelectorAll("[data-channel-tab]"), function(b){
     b.classList.toggle("active", b.getAttribute("data-channel-tab")===cid);
   });
@@ -587,7 +1732,7 @@ function selectChannel(cid){
       return '<button class="btn" data-open-path="'+esc(pid)+'">'+esc(p? pathDisplayName(p): pid)+' <span class="mono">'+esc(pid)+'</span></button>';
     }).join("");
   bindOpeners(document.getElementById("path-tabs"));
-  if(ch.path_ids.length) openPath(ch.path_ids[0]);
+  if(ch.path_ids.length) openPath(ch.path_ids[0], quiet);
 }
 var pathSelect = document.getElementById("path-select");
 pathSelect.innerHTML = D.paths.map(function(p){
@@ -617,6 +1762,96 @@ searchInput.addEventListener("input", function(){
     '<p class="small">一致する項目・関係・経路はない。</p>';
   bindOpeners(box);
 });
+
+/* ---------- topics: one event, many registered effects ---------- */
+function chainItemsFromSteps(steps){
+  var items = [];
+  steps.forEach(function(s){
+    if(!items.length){ items.push({t:'n', label:s.fromLabel}); }
+    else {
+      var last = items[items.length-1];
+      if(last.label !== s.fromLabel){ items.push({t:'gap'}); items.push({t:'n', label:s.fromLabel}); }
+    }
+    items.push({t:'e', label:s.relLabel, brake:s.brake});
+    items.push({t:'n', label:s.toLabel});
+  });
+  return items;
+}
+function chainRender(items){
+  var html = '<div class="chain">';
+  items.forEach(function(it){
+    if(it.t==='n') html += '<div class="chain-node">'+esc(it.label)+'</div>';
+    else if(it.t==='gap') html += '<div class="chain-gap">途中の対応が未確認</div>';
+    else html += '<div class="chain-edge"><span class="chain-arrow" aria-hidden="true">↓</span><span class="chain-rel">'+esc(it.label)+'</span>'+(it.brake ? '<span class="small">ブレーキ（反対寄与）：'+esc(it.brake)+'</span>' : '')+'</div>';
+  });
+  return html + '</div>';
+}
+function pathNotesHTML(p){
+  var notes = [];
+  if(p.condition_state === "unknown_for_current_market") notes.push("条件が不明：この経路の条件が現在の市場で成立するかは未判定。");
+  else if(p.condition_state) notes.push("条件の状態：" + condStateGloss(p.condition_state) + "。");
+  if(p.missing_bridge) notes.push("途中の対応が未確認：" + p.missing_bridge);
+  var html = "";
+  if(notes.length) html += '<p class="small">'+notes.map(esc).join("<br>")+'</p>';
+  html += '<p style="margin:8px 0 0;"><button class="btn" data-open-path="'+esc(p.id)+'">この経路を掘り下げる</button></p>';
+  return html;
+}
+function branchHTML(pid, caption){
+  var p = pathById[pid]; if(!p) return "";
+  var steps = p.relation_ids.map(function(rid){
+    var r = relById[rid];
+    return r ? { fromLabel:r.source_label, toLabel:r.target_label, relLabel:r.label, brake:r.brake } : null;
+  }).filter(function(x){ return x; });
+  return '<div class="branch"><h3>'+esc(caption)+'</h3>' +
+    '<p class="small" style="margin:0 0 4px;">登録済みの経路：'+esc(pathDisplayName(p))+'</p>' +
+    chainRender(chainItemsFromSteps(steps)) + pathNotesHTML(p) + '</div>';
+}
+function walkBranchHTML(br, caption){
+  var p = pathById[br.path_id];
+  var steps = br.steps.map(function(s){
+    return { fromLabel:nodeLabel(s.from_id), toLabel:nodeLabel(s.to_id), relLabel:s.plain, brake:s.brake };
+  });
+  return '<div class="branch"><h3>'+esc(caption)+'</h3>' +
+    '<p class="small" style="margin:0 0 4px;">登録済みの経路：'+esc(p ? pathDisplayName(p) : br.path_id)+'</p>' +
+    chainRender(chainItemsFromSteps(steps)) + (p ? pathNotesHTML(p) : "") + '</div>';
+}
+var AI_BRANCHES = [
+  ["core_loop_research::ai_macro_policy", "設備投資から需要・物価・政策へ"],
+  ["core_loop_research::ai_investment_demand_policy", "当面の投資需要から需給と政策へ"],
+  ["core_loop_research::ai_adoption_cost_index", "業務効率化から費用・利益・指数へ"],
+  ["core_loop_research::ai_service_cost_index", "サービス利用費用から同じ利益への反対寄与"],
+  ["core_loop_research::ai_saving_demand", "雇用不安と予備的貯蓄から消費・需要へ"],
+  ["core_loop_research::ai_expected_income_index", "将来所得への期待から消費・利益予想・指数へ"],
+  ["AI_financing::af48_service", "案件の資金から設備・サービス・売上へ"],
+  ["core_loop_research::ai_index", "利益改訂から指数へ"]
+];
+document.getElementById("topic-ai").innerHTML = AI_BRANCHES.map(function(b){ return branchHTML(b[0], b[1]); }).join("");
+var afOthers = D.paths.filter(function(p){ return p.id.indexOf("AI_financing::")===0 && p.id!=="AI_financing::af48_service"; });
+document.getElementById("topic-ai-financing").innerHTML = afOthers.map(function(p){
+  return '<button class="btn" data-open-path="'+esc(p.id)+'">'+esc(pathDisplayName(p))+'</button>';
+}).join("");
+var oilWalk = null;
+D.walkthroughs.forEach(function(w){ if(w.id==="walk_oil_income") oilWalk = w; });
+var oilCaptions = {
+  "core_loop_research::oil_policy": "物価・政策への経路",
+  "core_loop_research::oil_income": "所得・消費への経路"
+};
+var oilHTML = "";
+if(oilWalk && oilWalk.branches){
+  oilHTML = oilWalk.branches.map(function(br){ return walkBranchHTML(br, oilCaptions[br.path_id] || "登録済みの経路"); }).join("");
+}
+oilHTML += branchHTML("core_loop_research::fx_policy_differential", "為替レートが決まる側");
+document.getElementById("topic-oil").innerHTML = oilHTML;
+document.getElementById("topic-policy").innerHTML = [
+  ["core_loop_research::forecast_inflation_policy_level", "物価・景気から政策判断へ"],
+  ["core_loop_research::policy_equity_discount", "政策の実施・情報・期待から市場へ"],
+  ["core_loop_research::forecast_scenario_policy_component_ten_year", "政策経路の予想と10年金利の成分"]
+].map(function(b){ return branchHTML(b[0], b[1]); }).join("");
+document.getElementById("topic-rates").innerHTML = [
+  ["core_loop_research::equity_rates_multiple_scenario", "評価の側：金利低下が評価を支える経路"],
+  ["core_loop_research::equity_macro_expected_profit_index", "利益の側：景気悪化が利益予想を下げる経路"]
+].map(function(b){ return branchHTML(b[0], b[1]); }).join("");
+bindOpeners(document.getElementById("topics"));
 </script>
 <script>
 "use strict";
@@ -641,8 +1876,8 @@ document.getElementById("walk-list").innerHTML = D.walkthroughs.map(function(w){
         return '<div class="step"><span class="small">'+(i+1)+' ・ 関係 <span class="mono">'+esc(s.relation_id)+'</span></span><br>' +
           '<span class="arrow-line">'+esc(nodeLabel(s.from_id))+' → '+esc(nodeLabel(s.to_id))+'</span><br>' +
           '<span>'+esc(s.plain)+'</span><br>' +
-          '<span class="small">条件：'+esc(condText(s.original_condition_ids))+'<br>' +
-          '必要な追加入力：'+(s.required_inputs&&s.required_inputs.length? esc(JSON.stringify(s.required_inputs)) : "なし")+'<br>' +
+          '<span class="small">条件：'+esc(condPlain(s.original_condition_ids))+'<br>' +
+          '必要な追加入力：'+(s.required_inputs&&s.required_inputs.length? "あり（関係の詳細で確認）" : "なし")+'<br>' +
           'ブレーキ（反対寄与）：'+esc(s.brake||"記載なし")+' ／ 時間差：'+esc(s.timing||"記載なし")+'<br>' +
           '次に見る情報：'+(s.next_checks&&s.next_checks.length? s.next_checks.map(esc).join("、") : "記載なし")+'</span><br>' +
           '<button class="btn" data-open-rel="'+esc(s.relation_id)+'">この関係の詳細を開く</button></div>';
@@ -652,8 +1887,9 @@ document.getElementById("walk-list").innerHTML = D.walkthroughs.map(function(w){
     }).join("");
   }
   inner += '<p class="small" style="margin-top:12px;">残る点：'+(w.remaining||[]).map(esc).join("、")+'</p>' +
-    '<p class="small">純方向が確立していない：現在の市場での純方向は確立していない（current_net_direction_established = false）。</p>';
-  return '<details><summary>'+esc(w.question)+' <span class="mono small">'+esc(w.id)+'</span></summary><div class="body">'+inner+'</div></details>';
+    '<p class="small">純方向が確立していない：現在の市場での純方向は確立していない（current_net_direction_established = false）。</p>' +
+    '<p class="small">具体例ID：<span class="mono">'+esc(w.id)+'</span></p>';
+  return '<details><summary>'+esc(w.question)+'</summary><div class="body">'+inner+'</div></details>';
 }).join("");
 bindOpeners(document.getElementById("walk-list"));
 
@@ -680,9 +1916,33 @@ function fmtForecastValue(v){
   else main = String(v.value);
   var extra = [];
   Object.keys(v).forEach(function(k){
-    if(k!=="kind" && k!=="value") extra.push(k+"："+(typeof v[k]==="object"? JSON.stringify(v[k]) : v[k]));
+    if(k!=="kind" && k!=="value" && k!=="scenario") extra.push(k+"："+(typeof v[k]==="object"? JSON.stringify(v[k]) : v[k]));
   });
   return '<span class="fc-value">'+esc(main)+'</span> <span class="small">（値の種類：'+esc(v.kind)+(extra.length? " ／ "+extra.map(esc).join(" ／ ") : "")+'）</span>';
+}
+function scenarioGloss(f){
+  var s = f.value && f.value.scenario;
+  if(!s) return "";
+  if(s==="baseline") return "基本シナリオ";
+  if(s==="preliminary_baseline") return "基本シナリオ（暫定）";
+  if(s==="base_resilience") return "基本シナリオ（強靱性を見る区分）";
+  return "条件付きシナリオ";
+}
+function decompositionNote(tid){
+  var equity = ["target_topix","target_nikkei225","target_sp500","target_nasdaq_composite","target_nasdaq100"];
+  if(equity.indexOf(tid)>=0){
+    return '<div class="note"><p>株価は、利益の側（景気から利益予想へ）と評価の側（金利から評価倍率へ）を分けて見る。金利低下と株安のように、異なる比較基準の見方が両立することもあり、一つの結論へは統合しない。</p><p style="margin-top:8px;"><button class="btn" data-open-path="core_loop_research::equity_macro_expected_profit_index">利益の側の経路を開く</button> <button class="btn" data-open-path="core_loop_research::equity_rates_multiple_scenario">評価の側の経路を開く</button></p></div>';
+  }
+  if(tid==="target_jgb10" || tid==="target_ust10"){
+    return '<div class="note"><p>長期金利は、予想短期金利成分と期間プレミアムに分けて見る。登録済みの経路で確認できるのは予想短期金利成分の側であり、期間プレミアムを含む著者の全数値モデルは未復元である。</p><p style="margin-top:8px;"><button class="btn" data-open-path="core_loop_research::forecast_scenario_policy_component_ten_year">政策経路予想と10年金利の成分の経路を開く</button></p></div>';
+  }
+  if(tid==="target_usdjpy"){
+    return '<div class="note"><p>為替は、日米両国の政策経路の差と、ヘッジやリスクの要素を分けて見る。各入力の対応がなければ、その日の為替方向は不明である。</p><p style="margin-top:8px;"><button class="btn" data-open-path="core_loop_research::fx_policy_differential">日米予想差からドル円の経路を開く</button></p></div>';
+  }
+  if(tid==="target_boj_path" || tid==="target_fed_path"){
+    return '<div class="note"><p>政策金利の予想は、物価の持続性と景気を見た政策判断の経路とあわせて読む。実施済み政策、将来の政策への市場の期待、金融機関の政策予想は異なる対象である。</p><p style="margin-top:8px;"><button class="btn" data-open-path="core_loop_research::forecast_inflation_policy_level">物価の持続性と政策判断の経路を開く</button></p></div>';
+  }
+  return "";
 }
 function selectTarget(tid){
   Array.prototype.forEach.call(document.querySelectorAll("[data-target-tab]"), function(b){
@@ -695,49 +1955,84 @@ function selectTarget(tid){
   if(tid==="target_nasdaq_composite") note = '<div class="note"><p>Nasdaq総合は直接の登録予想が0件である。Nasdaq100は別対象で1件ある。両者を同じ対象として扱わない。</p></div>';
   if(tid==="target_nasdaq100") note = '<div class="note"><p>Nasdaq100はNasdaq総合とは別対象であり、登録予想は1件である。</p></div>';
   if(tid==="target_tse_reit_index") note = '<div class="note"><p>東証REIT指数は追加の対象であり、標準的な数値予想の所有者（forecast_path_inventory_v15）には含まれない。</p></div>';
+  note += decompositionNote(tid);
   if(cov) note += '<p class="small">対象の登録状況：'+esc(cov.meaning)+' ／ '+esc(cov.explanation)+' ／ 不足：'+esc(cov.missing)+'</p>';
   document.getElementById("target-note").innerHTML = note;
+  bindOpeners(document.getElementById("target-note"));
   document.getElementById("forecast-list").innerHTML = list.length ? list.map(function(f){
     var linked = f.path_link_status !== "mechanism_path_not_yet_linked";
     var sr = f.source_ref || {};
-    return '<div class="card" style="margin-bottom:12px;"><h3>'+esc(f.issuer)+' ・ '+esc(f.target_date_or_period)+'</h3>' +
-      '<p>'+fmtForecastValue(f.value)+' <span class="small">単位：'+esc(f.unit)+' ／ 量の定義：<span class="mono">'+esc(f.quantity_definition)+'</span></span></p>' +
+    var sg = scenarioGloss(f);
+    var pathBtns = (f.path_ids||[]).map(function(pid){
+      var full = resolvePathId(pid);
+      var p = full ? pathById[full] : null;
+      return p ? '<button class="btn" data-open-path="'+esc(full)+'">'+esc(pathDisplayName(p))+'</button>' : '<span class="mono small">'+esc(pid)+'</span>';
+    }).join(" ");
+    return '<div class="card fc-card" id="fc-'+esc(f.id)+'" style="margin-bottom:12px;"><h3>'+esc(f.issuer)+' ・ '+esc(f.target_date_or_period)+'</h3>' +
+      '<p>'+fmtForecastValue(f.value)+' <span class="small">単位：'+esc(f.unit)+'</span></p>' +
+      (sg ? '<p class="small">シナリオ区分：'+esc(sg)+'。これは実績ではなく予想である。</p>' : '<p class="small">これは実績ではなく予想である。</p>') +
+      '<p style="margin:10px 0 2px;"><b>なぜこの水準か</b></p>' +
       '<dl class="kv">' +
+      '<dt>前提</dt><dd>'+(f.premises&&f.premises.length? f.premises.map(esc).join("、") : "記載なし")+'</dd>' +
+      '<dt>想定する政策経路</dt><dd>'+esc(f.assumed_policy_path||"記載なし")+'</dd>' +
+      '<dt>反対寄与</dt><dd>'+(f.opposing&&f.opposing.length? f.opposing.map(esc).join("、") : "記載なし")+'</dd>' +
+      '<dt>比較の基準</dt><dd>'+esc(f.comparison_baseline)+'</dd>' +
+      '<dt>次に見る情報</dt><dd>'+(f.next_observations&&f.next_observations.length? f.next_observations.map(esc).join("、") : "記載なし")+'</dd>' +
+      '</dl>' +
+      '<p class="small">'+(linked ? '対応する経路（部分対応であり、著者の数値計算を完全に再現した意味ではない）：' : '仕組みへの経路は未接続。')+pathBtns+'</p>' +
+      '<details class="evidence"><summary>根拠を確認する（ID・資料・時点）</summary><div class="body"><dl class="kv">' +
       '<dt>予想ID</dt><dd><span class="mono">'+esc(f.id)+'</span></dd>' +
       '<dt>見方の種類</dt><dd><span class="mono">'+esc(f.view_type)+'</span></dd>' +
       '<dt>資料ID</dt><dd><span class="mono">'+esc(f.report_id)+'</span></dd>' +
       '<dt>公表時点</dt><dd>'+esc(f.publication_time)+'（情報時点：'+esc(f.information_as_of)+'）</dd>' +
       '<dt>対象期間</dt><dd>'+esc(f.target_date_or_period)+'</dd>' +
-      '<dt>比較の基準</dt><dd>'+esc(f.comparison_baseline)+'</dd>' +
-      '<dt>前提とする政策経路</dt><dd>'+esc(f.assumed_policy_path||"記載なし")+'</dd>' +
-      '<dt>前提</dt><dd>'+(f.premises&&f.premises.length? f.premises.map(esc).join("、") : "記載なし")+'</dd>' +
-      '<dt>反対寄与</dt><dd>'+(f.opposing&&f.opposing.length? f.opposing.map(esc).join("、") : "記載なし")+'</dd>' +
-      '<dt>次に見る情報</dt><dd>'+(f.next_observations&&f.next_observations.length? f.next_observations.map(esc).join("、") : "記載なし")+'</dd>' +
-      '<dt>経路への対応</dt><dd>'+(linked? '部分対応（著者の数値計算を完全に再現した意味ではない）' : '仕組みへの経路は未接続')+' ／ <span class="mono">'+esc(f.path_link_status)+'</span>'+(f.path_ids&&f.path_ids.length? ' ／ 経路：'+f.path_ids.map(function(p){return '<span class="mono">'+esc(p)+'</span>';}).join("、") : '')+'</dd>' +
+      '<dt>量の定義</dt><dd><span class="mono">'+esc(f.quantity_definition)+'</span></dd>' +
+      (f.value && f.value.scenario ? '<dt>シナリオ（元の値）</dt><dd><span class="mono">'+esc(f.value.scenario)+'</span></dd>' : '') +
+      '<dt>経路への対応</dt><dd><span class="mono">'+esc(f.path_link_status)+'</span>'+(f.path_ids&&f.path_ids.length? ' ／ 経路ID：'+f.path_ids.map(function(p){return '<span class="mono">'+esc(p)+'</span>';}).join("、") : '')+'</dd>' +
       (f.revision_of ? '<dt>改訂元</dt><dd><span class="mono">'+esc(typeof f.revision_of==="object"? JSON.stringify(f.revision_of): f.revision_of)+'</span></dd>' : '') +
       '<dt>資料</dt><dd>'+(sr.url? '<a href="'+esc(sr.url)+'" target="_blank" rel="noopener">'+esc(sr.url)+'</a>' : 'URLの記載なし')+(sr.locator? '<br><span class="small">箇所：'+esc(sr.locator)+'</span>' : '')+'</dd>' +
-      '</dl></div>';
+      '</dl></div></details></div>';
   }).join("") : '<p class="small">この対象に直接の登録予想はない。</p>';
+  bindOpeners(document.getElementById("forecast-list"));
+}
+function openForecast(fid){
+  var f = fcById[fid]; if(!f) return;
+  selectTarget(f.target_id);
+  var el = document.getElementById("fc-" + fid);
+  if(el){
+    setTimeout(function(){
+      el.scrollIntoView({behavior:"smooth", block:"start"});
+      el.classList.add("fc-highlight");
+      setTimeout(function(){ el.classList.remove("fc-highlight"); }, 2600);
+    }, 60);
+  }
 }
 selectTarget("target_topix");
 
 /* scenarios */
+function probText(x){
+  if(typeof x === "number") return (x <= 1 ? Math.round(x*1000)/10 : x) + "%";
+  return String(x);
+}
 document.getElementById("scenarios").innerHTML = D.scenarios.map(function(s){
-  var name = s.id.indexOf("sub1")>=0 ? "物価の二次波及シナリオ" : (s.id.indexOf("sub2")>=0 ? "AI規制シナリオ" : s.id);
+  var name = s.id.indexOf("sub1")>=0 ? "sub1 インフレの二次波及シナリオ" : (s.id.indexOf("sub2")>=0 ? "sub2 AI規制シナリオ" : s.id);
   var cells = s.cells.map(function(cell){
-    return '<li><span class="mono small">'+esc(cell.forecast_id)+'</span><br><span class="small">対象：'+esc((targetById[cell.target_id]||{}).label||cell.target_id)+' ／ 期間：'+esc(cell.period)+' ／ 対応の役割：'+esc(cell.link_role)+'</span></li>';
+    var f = fcById[cell.forecast_id];
+    return '<li><button class="btn" data-open-forecast="'+esc(cell.forecast_id)+'">'+esc((targetById[cell.target_id]||{}).label||cell.target_id)+' ・ '+esc(cell.period)+(f ? '：'+esc(fcValueText(f)) : '')+'</button><br><span class="small">対応の役割：研究側の部分対応（著者の数値計算の完全な再現ではない） ／ セルに対応する予想ID <span class="mono">'+esc(cell.forecast_id)+'</span></span></li>';
   }).join("");
   return '<details><summary>'+esc(name)+'（'+esc(s.issuer)+'）</summary><div class="body">' +
+    '<p class="small">著者の共同シナリオであり、現在の実現値ではない。セルは共同シナリオ単位の見通しで、独立した票ではない。</p>' +
     '<dl class="kv">' +
     '<dt>シナリオID</dt><dd><span class="mono">'+esc(s.id)+'</span></dd>' +
     '<dt>資料ID</dt><dd><span class="mono">'+esc(s.report_id)+'</span> ／ 公表時点：'+esc(s.publication_time)+'</dd>' +
-    '<dt>役割</dt><dd><span class="mono">'+esc(s.role)+'</span></dd>' +
-    '<dt>著者確率</dt><dd>'+esc(s.author_probability)+'（このシナリオに一度だけ付く値。確率の範囲：<span class="mono">'+esc(s.probability_scope)+'</span>）</dd>' +
+    '<dt>役割</dt><dd><span class="mono">'+esc(s.role)+'</span>（条件付きの代替シナリオ）</dd>' +
+    '<dt>著者確率</dt><dd>'+esc(probText(s.author_probability))+'（このシナリオ全体に一度だけ付く値。確率の範囲：<span class="mono">'+esc(s.probability_scope)+'</span>）</dd>' +
     '<dt>前提</dt><dd>'+(s.premises||[]).map(esc).join("、")+'</dd>' +
     '<dt>反対寄与</dt><dd>'+(s.opposing||[]).map(esc).join("、")+'</dd>' +
     '<dt>セル数</dt><dd>'+s.cells.length+'件（共同シナリオ単位。独立した票ではない）</dd></dl>' +
     '<ul class="list">'+cells+'</ul></div></details>';
 }).join("");
+bindOpeners(document.getElementById("scenarios"));
 
 /* valuation assumptions */
 document.getElementById("valuations").innerHTML = '<ul class="list">' + D.valuation_assumptions.map(function(v){
@@ -772,8 +2067,12 @@ document.getElementById("term-list").innerHTML = D.terms.map(function(t){
     '<p class="small">これらは重ね表示だけの層であり、本体の関係として接続はしない。</p>' +
     '<h3 style="margin-top:18px;">追加の対象</h3><p class="small">経路の対象として追加されているもの：'+cov.additional_path_target_ids.map(function(x){ return '<span class="mono">'+esc(x)+'</span>（'+esc((targetById[x]||{}).label||"")+'）'; }).join("、")+'</p>' +
     '<h3 style="margin-top:18px;">仕組みへの経路が未接続の予想（'+cov.unlinked_forecast_ids.length+'件）</h3><ul class="list">' +
-    cov.unlinked_forecast_ids.map(function(id){ return '<li><span class="mono">'+esc(id)+'</span></li>'; }).join("") + '</ul>' +
+    cov.unlinked_forecast_ids.map(function(id){
+      var f = fcById[id];
+      return '<li>'+(f ? '<button class="btn" data-open-forecast="'+esc(id)+'">'+esc(f.issuer)+' ・ '+esc(f.target_date_or_period)+'</button> ' : '')+'<span class="mono">'+esc(id)+'</span></li>';
+    }).join("") + '</ul>' +
     '<p class="small">あわせて、SNAの営業余剰・混合所得（経済全体の所得項目）と会社の利益・EPSは別の量であり、分類上近くに置いたことを理由に同じ値として接続しない。</p>';
+  bindOpeners(document.getElementById("coverage"));
   var u = D.update_contract;
   document.getElementById("update-contract").innerHTML =
     '<dl class="kv">' +
@@ -785,9 +2084,9 @@ document.getElementById("term-list").innerHTML = D.terms.map(function(t){
     '<dt>追加の扱い</dt><dd>'+esc(u.additions)+'（経路・資料・予想が増えても、最初の全体像の粒度を無制限に増やさない）</dd></dl>';
 })();
 
-/* initial area */
+/* initial area / channel */
 selectArea("real_activity");
-selectChannel("ch_prices_policy");
+selectChannel("ch_prices_policy", true);
 </script>
 </body>
 </html>
