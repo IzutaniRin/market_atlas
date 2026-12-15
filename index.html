@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-dark","")}catch(e){}</script>
 <title>ニュースと市場のつながり</title>
 <style>:root{color-scheme:light dark;--bg:#fbfaf7;--card:#fff;--ink:#1a1a18;--mut:#6b675f;--acc:#8a3324;--cool:#2456a6;--warm:#b3541e;--chip:#f1ede1;--node:#fff;--edge:#8a8171;--line:var(--edge)}@media(prefers-color-scheme:dark){:root{--bg:#141311;--card:#25221e;--ink:#ece8de;--mut:#a49d8f;--acc:#e08a72;--cool:#8db4ec;--warm:#eda26b;--chip:#302c26;--node:#2b2823;--edge:#7e7767;--line:var(--edge)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}nav{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--ink);z-index:20}nav .wrap{display:flex;gap:4px;align-items:center;padding-top:8px;padding-bottom:8px;overflow-x:auto;white-space:nowrap}nav a{padding:8px 12px;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;min-height:44px}nav a.on{background:var(--ink);color:var(--bg)}nav .date{margin-left:auto;color:var(--mut);font-size:13px;padding-left:12px}@media(max-width:640px){nav .date{display:none}nav a{padding:8px 5px}nav .wrap{gap:2px}}h1{font-size:24px;line-height:1.45;margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}h2{font-size:24px;line-height:1.45;margin:48px 0 16px;min-height:44px;display:flex;align-items:center}h3{font-size:17px;margin:0 0 8px}p{margin:0 0 12px}.small{font-size:13px;color:var(--mut);line-height:1.6}.tag{display:inline-block;font-size:13px;font-weight:400;color:var(--mut);letter-spacing:.04em}.src{font-size:13px;color:var(--mut)}.dateline{font-size:13px;color:var(--mut);margin:10px 0 0}.stale{color:var(--acc);margin:10px 0 0;font-weight:700;font-size:17px;line-height:1.5}.checksdate{margin:0 0 8px}.searchmeta{display:block;margin-top:2px}.concl{font-size:17px;font-weight:400}.strength p{font-size:17px}.however{border-left:3px solid var(--acc);padding:2px 0 2px 13px;margin:12px 0}.however p{margin:0}.newsback{margin:0}.newssrc{margin:8px 0}.newsintro{margin:0 0 8px}.newsconcl{margin:8px 0}h2.newsdiagramhead{margin-top:16px}.however b{color:var(--acc)}.hero{display:grid;grid-template-columns:1fr 1.05fr;grid-template-areas:"main tree" "note tree";gap:8px 36px;padding:4px 0 4px;border-bottom:1px solid var(--line)}.hero-main{grid-area:main}.hero-tree{grid-area:tree}.hero-note{grid-area:note}@media(max-width:860px){.hero{grid-template-columns:1fr;grid-template-areas:"main" "tree" "note"}}.hero h1{font-size:24px;margin:4px 0 6px}.hero .src{margin:0 0 6px}.hero .concl{line-height:1.6;margin:0}.hero .concl{font-size:17px}.numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 12px}@media(min-width:900px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1200px){.numbers{grid-template-columns:repeat(6,minmax(0,1fr))}}.numbers>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;min-width:0}.numbers b{display:block;font-size:24px;line-height:1.35;white-space:nowrap;letter-spacing:-.05em;margin:2px 0 4px}.numbers span{font-size:13px;color:var(--mut);line-height:1.55}.numbers .numdesc{margin-top:auto;padding-top:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:900px){.newsgrid,.discgrid{grid-template-columns:1fr 1fr 1fr}}@media(max-width:720px){.grid{grid-template-columns:1fr}}.card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px;display:block}.card:hover{border-color:var(--mut)}.card .concl{margin-top:8px}@media(max-width:860px){}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--chip);border-radius:999px;padding:10px 14px;font-size:13px;display:inline-block;min-height:44px;line-height:24px}.chip b{color:var(--acc)}.diagram{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;margin:16px 0}.diagram .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 8px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}.diagram .bar span{flex:1 1 auto;min-width:0}.diagram button{flex:0 0 auto;white-space:nowrap;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font-size:17px;cursor:pointer}.diagram svg{display:block;width:100%;height:auto;max-height:600px;touch-action:none;cursor:grab}.diagram svg:active{cursor:grabbing}.nodebox{fill:var(--node);stroke:var(--edge);rx:12}.nodebox.sel{stroke:var(--acc);stroke-width:2}.nodetext{fill:var(--ink);font-size:13px}.edge{fill:none;stroke:var(--edge);stroke-width:2}.edge.sel{stroke:var(--acc);stroke-width:2;opacity:1}.arrowhead{fill:var(--edge)}.arrowhead-acc{fill:var(--acc)}.arealabel{fill:var(--mut);font-size:13px;font-weight:700;pointer-events:none}.panel{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:12px 0}.path{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:12px 0}.rank{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;margin-right:8px;vertical-align:middle}.reason{font-size:13px;background:var(--chip);border-radius:999px;padding:2px 10px;margin-right:6px;display:inline-block}.chain{margin:10px 0;line-height:2}.chain .n{background:var(--chip);border-radius:12px;padding:2px 8px}.chain .ar{color:var(--mut);margin:0 4px}details{margin-top:8px}summary{cursor:pointer;font-size:13px;color:var(--cool);padding:12px 0;min-height:44px}.fcrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}input[type=search]{width:100%;padding:12px 16px;font-size:17px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.result{display:block;width:100%;text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:17px;margin:8px 0;cursor:pointer;min-height:44px}.toc{font-size:13px;color:var(--mut);margin:12px 0}.toc a{color:var(--cool);text-decoration:underline;display:inline-block;padding:10px 14px 10px 0;min-height:44px}h2[id]{scroll-margin-top:64px}.article p{max-width:44em}.toggle{display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.toggle button{min-width:72px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:17px;cursor:pointer}.foot{margin-top:48px;border-top:1px solid var(--line);padding-top:16px}.checks{max-width:46em}.checks h2{margin:48px 0 8px}.checksorder{margin:0 0 8px}.check{border-bottom:1px solid var(--line);margin:0}.check summary{font-size:17px;color:var(--ink);font-weight:700;padding:12px 0;min-height:44px;line-height:1.6;max-width:46em}.checkmeta{display:block;font-size:13px;color:var(--mut);font-weight:400;line-height:1.6;margin-top:2px}.check p{margin:0 0 10px;max-width:46em}.check .checklink{font-size:13px;line-height:1.6}.check .checklink a{color:var(--cool);text-decoration:underline;display:inline-block;padding:10px 2px;min-height:44px}.check .src{margin-bottom:16px;line-height:1.6}.ext{color:var(--cool);text-decoration:underline}.herotree{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:4px}.tnode{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px;font-size:13px;line-height:1.55;font-weight:700}.tnode.origin{grid-column:1/-1;font-size:17px;border-color:var(--acc);text-align:center}.tnode.origin span{display:block;font-size:13px;color:var(--acc)}.tnode.end{border-color:var(--acc);color:var(--acc);margin-top:auto}.tarrow{display:block;text-align:center;color:var(--mut);font-size:13px;line-height:12px;height:12px;padding:0}.tree-main,.tree-side{display:flex;flex-direction:column}.tree-side .tnode{margin-bottom:12px}.tree-side .tnode.end{margin-bottom:0}.herohowever{font-size:13px;color:var(--mut);line-height:1.55;margin:12px 0 4px}.hero p:last-child{margin:0}.heromore{font-size:13px;color:var(--cool);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 0}.words{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px}@media(max-width:720px){.words{grid-template-columns:1fr}}.word{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;align-items:baseline}.word b{font-size:17px}.wordcount{font-size:17px;color:var(--mut);white-space:nowrap}.wbar{grid-column:1/-1;height:8px;background:var(--chip);border-radius:4px;overflow:hidden}.wbar i{display:block;height:100%;background:var(--mut);border-radius:4px}.fccard{max-width:640px}.big{font-size:24px;font-weight:700;line-height:1.4}.diagram{position:relative}.maplabel{fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-linejoin:round}.maplabel.sel{fill:var(--acc);font-weight:700}.arealabel{fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-linejoin:round}.nodehit,.maphit{fill:transparent;pointer-events:all;cursor:pointer}.chipbtn{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;min-height:44px;color:var(--ink);cursor:pointer;font-family:inherit}.minimap{position:absolute;top:64px;right:12px;width:72px;height:72px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:6;touch-action:none;cursor:pointer}.minimap svg{display:block;width:100%;height:100%}@media(max-width:640px){.minimap{top:94px;width:64px;height:64px}}.mappanel{position:absolute;left:8px;right:8px;bottom:8px;max-height:320px;overflow:auto;z-index:7;margin:0;box-shadow:0 4px 24px rgba(0,0,0,.18);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}.nodebtn{background:none;border:none;border-radius:12px;padding:6px 8px;margin-left:-8px;font-size:17px;font-weight:700;color:var(--cool);text-decoration:underline;cursor:pointer;font-family:inherit;text-align:left;min-height:44px}.morebtn{display:block;width:100%;text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--cool);font-size:17px;font-weight:700;margin:8px 0;cursor:pointer;min-height:44px;font-family:inherit}.closepanel{float:right;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font-size:17px;cursor:pointer}.fcgrid{display:grid;gap:12px;margin:16px 0 0}@media(min-width:900px){.fcgrid{grid-template-columns:1fr 1fr}}.fctarget{margin:0;height:100%}.fctarget h2{margin:0;min-height:0;display:block}.fcspread{font-weight:700;margin:8px 0 0}.fctarget .fcconcl{font-weight:400;margin:8px 0 0}.fccountline{margin:8px 0 0}.fcsub{margin:-8px 0 16px}.fcsub.excl,.fcnote.excl{border-left:3px solid var(--acc);padding-left:13px}.fcnote{margin:16px 0}.fcsame{margin:8px 0}.tag2{display:inline-block;font-size:13px;font-weight:700;background:var(--chip);border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:middle}.fcrow2{padding:16px 0;border-bottom:1px solid var(--line)}.fcrow2.fc-unconf{border-left:3px solid var(--acc);padding-left:13px}.fcrowhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.fcrowhead>span{flex:0 1 auto;min-width:0}.fcrowhead .fcval{flex:1 1 auto;font-size:17px;text-align:right}.fcrow2 p{margin:8px 0 0}.discfc h3{margin:24px 0 8px}.discfc h3:first-child{margin-top:0}.discfc .fcrow2:last-of-type{border-bottom:none}.strength .small{margin-top:8px;font-size:13px}.fcbandwrap{margin:16px 0 8px}.axisends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:0 8px}.fcband{position:relative;height:56px;margin:0 8px}.fcband:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}.fcband .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}.fcband .dot.end{background:var(--acc)}.fcband .seg{position:absolute;height:12px;min-width:12px;background:var(--acc);border-radius:2px;transform:translateY(-50%)}.fcband .seg:before,.fcband .seg:after{content:"";position:absolute;top:-3px;width:3px;height:18px;background:var(--acc)}.fcband .seg:before{left:0}.fcband .seg:after{right:0}details.fcAll summary{font-size:17px;color:var(--ink);font-weight:700;padding:12px 0;min-height:44px}details.fcAll[open]>summary{position:sticky;top:62px;background:var(--bg);z-index:5}.fcgroup h3{margin:24px 0 8px}.result .small{display:block}.diagram .bar>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mapg line{stroke-width:var(--maplw,2)}#mapg circle.mappoint{r:var(--mapr,5)}#mapg circle.mappoint.selpt{r:var(--maprs,5.5)}#mapg circle.maphit{r:var(--maprh,62)}#mapg.has-sel circle.mappoint{opacity:.3}#mapg.has-sel circle.mappoint.hot{opacity:1}.mapsearch{position:relative}#mapresults{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:9;background:var(--card);border:1px solid var(--line);border-radius:12px;max-height:52vh;overflow:auto;padding:8px 12px;box-shadow:0 4px 24px rgba(0,0,0,.18)}#mapresults:empty{display:none}.article h3{margin:20px 0 6px}.far{border-top:1px solid var(--line);color:var(--mut);font-size:13px;margin:24px 0 12px;padding-top:8px}.pathlist{margin:0 0 16px;padding-left:20px;max-width:44em}.pathlist li{margin:0 0 8px}details.branch{margin:12px 0;border-top:1px solid var(--line);padding-top:4px}details.branch summary{font-size:17px;color:var(--ink);font-weight:700;min-height:44px}.searchbox{margin:24px 0 0;scroll-margin-top:calc(var(--navh,64px) + 8px)}.searchresults{margin-top:8px;position:relative}.searchjumps{margin:8px 0}.searchgroup{scroll-margin-top:calc(var(--navh,64px) + 8px)}.searchclearrow{margin:0}.searchclear{position:absolute;top:8px;right:0}.hero-note>.herolinks{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.searchresults:empty{display:none}.searchgroup{margin:18px 0}.searchgroup h3{margin:0 0 4px}.result{text-decoration:none;font-family:inherit}.result .snippet{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.areafilter{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.areafilter .chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.endnav{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}.endlinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.endlinks a{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;line-height:1.5;display:inline-flex;align-items:center;min-height:44px}.sectionmore{margin:12px 0 0;font-weight:700}.discnews{margin:0 0 8px}.artnote{margin:8px 0 0}.sectionmore a{color:var(--cool);display:inline-flex;align-items:center;min-height:44px;padding:6px 0}h2 a{display:inline-flex;align-items:center;min-height:44px}h2 a:hover{text-decoration:underline}.numbers b{letter-spacing:-.07em}.numbers{gap:8px}main .numbers>div{padding-left:6px;padding-right:6px}@media(max-width:640px){.hero-note>p{display:inline}.hero-note .heromore{min-height:0;padding:0 0 0 8px}.hero h1{line-height:1.22}.hero .concl{line-height:1.4}.tnode{padding-top:3px;padding-bottom:3px}.tarrow{line-height:1}.herohowever{line-height:1.4}.numbers{margin-top:2px}.numbers>div{padding-top:6px}.dateline{margin:4px 0 0}.hero{padding-top:0}.hero h1{margin:0}.hero .src{margin:0}.hero .concl{margin:2px 0 4px}.numbers>div>span:first-child{line-height:1.3}.numbers b{line-height:1.2}nav .wrap{padding-top:0;padding-bottom:0}.numbers>div{padding-top:4px}.tnode{padding-top:2px;padding-bottom:2px}.dateline{line-height:1.4}}@media(max-width:640px){.dateline{margin:6px 0 0}.hero h1{line-height:1.28}.hero .src{line-height:1.4}.hero .concl{line-height:1.45}.tnode{padding:4px 10px;line-height:1.4}.tarrow{line-height:1.2}.tree-side .tnode{margin-bottom:4px}.herohowever{line-height:1.45}}@media(max-width:720px){}.notfound{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:16px 0}.fcempty{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:12px 0}h1:focus{outline:none}a.nowrap{white-space:nowrap}.nodebox.end{stroke:var(--acc);stroke-width:2}.nodebox.srcnode{stroke:var(--ink);stroke-width:2}.diagram svg{max-height:none}#app.searching>*:not(.searchbox):not(.foot){display:none}.searchhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0;padding-right:124px;min-height:44px}.searchhead h2{margin:0;border:none;padding:0}.mappanel{border-top:3px solid var(--acc)}.minimap{opacity:.95}@media(max-width:640px){.diagram .bar.mapbar{flex-wrap:wrap}.diagram .bar.mapbar>span:first-child{flex:1 1 100%}}details.foldsec{border-top:1px solid var(--line);margin:20px 0 0;padding-top:4px}details.foldsec>summary{font-size:17px;color:var(--ink);font-weight:700;min-height:44px;padding:10px 0;scroll-margin-top:64px}.word b{font-size:17px;white-space:nowrap}.diagram-note{margin:8px 0 0;line-height:1.65}.itemlinks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:8px 0 16px}.itemlinks .result{margin:6px 0}@media(max-width:720px){.itemlinks{grid-template-columns:1fr}}.taplink,.backlink{display:inline-block;min-height:44px;padding:6px 0;line-height:1.5;overflow-wrap:anywhere}.othertoc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}@media(max-width:720px){.othertoc{grid-template-columns:1fr 1fr}}.othertoc a{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;line-height:1.5;display:inline-flex;align-items:center;min-height:44px}.plainlist{margin:0 0 16px;padding-left:20px;max-width:46em}.plainlist li{margin:0 0 8px}.toggle .small{display:block}summary[id]{scroll-margin-top:64px}.roleline{max-width:46em}.srclink{display:inline-block;padding:13px 4px;margin:-13px -4px}.article-polish h2.newsdiagramhead{margin-top:16px}@media(max-width:720px){.article-polish h2.newsdiagramhead{margin-top:12px}}.article-polish .toc{margin:16px 0 0}.article-polish h3{margin:24px 0 8px}.article-polish .pathlist{padding-left:16px}.article-polish details.foldsec>summary{font-size:24px;line-height:1.45;padding:8px 0;min-height:44px}.article-polish details.branch summary{padding:12px 0}.article-polish .diagram{margin:16px 0}.article-polish .panel{padding:16px;border-radius:12px}#mapsvg{aspect-ratio:1/1;max-height:min(640px,54vh)}.diagram{scroll-margin-top:64px}.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.panelhead{font-size:17px;font-weight:700;margin:20px 0 8px}.mappanel .panelhead{position:sticky;top:-16px;background:var(--card);padding:3px 0;margin-top:2px;z-index:2}.panel[data-nodepanel] p{margin-bottom:4px}.panel[data-nodepanel] .small{line-height:1.5}#mapresults p{margin-bottom:6px}.mappanel .nodebtn,.mappanel .morebtn{white-space:normal}.mappanel .nodebtn{border:none;background:none}.nodepaneltitle{font-size:24px;line-height:1.45;margin:0 0 4px}.reldesc{font-size:17px;line-height:1.5;color:var(--ink);margin:0 0 4px}.maplinkbtn{background:none;border:none;border-radius:12px;color:var(--cool);font-size:17px;font-family:inherit;font-weight:700;cursor:pointer;padding:6px 8px;margin-left:-8px;min-height:44px;text-decoration:underline;text-align:left}.chain .n.nsel{border:1px solid var(--acc);color:var(--acc);font-weight:700}.chain .ellipsis{color:var(--mut);margin:0 4px}.ranknote{font-size:13px;line-height:1.7;margin:0 0 12px}.ranknote a{color:var(--cool);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 0}.path .reasons{font-size:13px;color:var(--mut);line-height:1.6;margin:4px 0 0}.path .pathareas{font-size:13px;color:var(--mut);line-height:1.6;margin:8px 0 0}.path .sharednews{margin:8px 0 0}.path .sharednews a{color:var(--cool);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 0}.chain .n.end{font-weight:700}.pathpreview{display:flex;gap:12px;align-items:center;margin:8px 0 0;font-size:13px;line-height:1.6}.pathpreview span{flex:1;min-width:0}.pathpreview a{color:var(--cool);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 0;flex:none}.panel .path.pinned{border-color:var(--acc)}.mappanel:after{content:"";position:sticky;bottom:-16px;display:block;height:24px;margin:0 -16px -16px;background:linear-gradient(transparent,var(--card));pointer-events:none}#mapresults:after{content:"";position:sticky;bottom:-8px;display:block;height:24px;margin:0 -12px -8px;background:linear-gradient(transparent,var(--card));pointer-events:none}#areaq{margin:12px 0 0}@media(max-width:899px){.diagram.panel-open #mapsvg{height:600px;max-height:none;aspect-ratio:auto}}@media(min-width:900px){#mapsvg{height:640px;max-height:none;aspect-ratio:auto}.mappanel{left:auto;right:8px;bottom:8px;top:64px;width:400px;max-height:none}.diagram.panel-open #mapsvg{width:calc(100% - 416px)}.diagram.panel-open .minimap{right:424px}}@media(max-width:640px){#allitems .areafilter{display:grid;grid-template-columns:1fr 1fr;gap:8px}#allitems .areafilter .chipbtn{text-align:left;line-height:1.45;padding:6px 12px}}.extsrc{padding:14px 0;margin:-14px 0}.discsrc{margin:8px 0 0}@media(max-width:640px){nav .wrap{padding-top:2px;padding-bottom:2px}nav .wrap.longdate a{font-size:13px;padding:8px 4px}.stale{margin-top:2px;line-height:1.35}.hero{padding:8px 0 4px;gap:6px 36px}.hero h1{margin:2px 0 4px;line-height:1.38}.hero .src{margin:0 0 4px}.hero .concl{line-height:1.5}.tnode{padding:6px 12px}.tree-side .tnode{margin-bottom:8px}.herohowever{margin:8px 0 2px}.numbers{margin:8px 0 12px}.numbers>div{padding:12px 16px}.newsbackrow{display:flex;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap}.newsback{flex:1 1 auto;min-width:0}.newsback .backlink{white-space:normal;min-height:44px}.newstag{margin-left:auto;text-align:right;line-height:1.6;min-width:0}h1.newsh1{line-height:1.32}.newssrc{margin:2px 0;line-height:1.45}.newsintro{margin:0 0 4px;line-height:1.5}.newsconcl{margin:4px 0;line-height:1.5}.newshowever{margin:4px 0}.newshowever p{line-height:1.5}.pathpreview{margin-top:4px}h2.newsfirsthead{margin-top:4px;min-height:30px;line-height:1.3}}.searchbox.homesearch{margin:10px 0 0}.result{min-height:72px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#mapresults .areafilter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}#mapresults .areafilter::-webkit-scrollbar{display:none}#mapresults .areafilter .chipbtn{flex:0 0 auto;white-space:nowrap}.mapreshead{display:flex;gap:8px;align-items:flex-start}.mapreshead p{flex:1 1 auto;min-width:0;margin:0 0 6px}.mapreshead .chipbtn{flex:0 0 auto}.fcfilter{margin:16px 0 0}.searchresume{margin:8px 0 0}.searchbox>h2{margin:36px 0 12px}.backlink{white-space:normal;text-align:left}.panelnote{margin:8px 0 0}.endnav .backlink{font-weight:700}.fcfilter #fccount{margin:8px 0 0}@media(max-width:640px){.searchbox.homesearch{margin:8px 0 0}.hero{padding-top:6px}.tnode{padding:5px 12px}.tree-side .tnode{margin-bottom:6px}.herohowever{margin:6px 0 2px}.numbers{margin-top:6px}}.stale{font-size:13px;line-height:1.6}.numbers>div{padding-left:10px;padding-right:10px}.numbers .numdesc{margin-top:0;padding-top:0}.numnote{margin:0 0 4px}.words{grid-template-columns:1fr;max-width:640px}@media(max-width:640px){.stale{line-height:1.5}.searchbox.homesearch{margin-top:4px}.hero{padding-top:2px;gap:2px 36px}.herohowever{margin-top:2px}.numbers{margin-top:4px}.numbers>div{padding-top:8px;padding-bottom:8px}}.diagram .bar{flex-wrap:nowrap}.diagram .bar .bartitle{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.diagram .bar .bartitle.longtitle{white-space:normal;overflow:visible}.diagram .bar .zoomlab{flex:0 0 auto;min-width:46px;text-align:right}.diagram button:disabled{opacity:.35;cursor:default}.diagram[data-ctx]{overflow:visible}.diagram[data-ctx] .bar{position:sticky;top:62px;z-index:6;background:var(--card);border-radius:12px 12px 0 0}.diagram .svgwrap{overflow:hidden;border-radius:0 0 12px 12px}.diagram[data-ctx] svg{touch-action:pan-y}.diagram[data-ctx].zoomed svg{touch-action:none}.nodebox.nb{stroke:var(--acc);stroke-width:2}.nodebox.sel{fill:var(--chip)}g[data-node]:focus{outline:none}g[data-node]:focus .nodebox{stroke:var(--acc);stroke-width:2}.diagram-note.above{margin:0 0 8px;color:var(--ink)}.endnotes{font-size:13px;line-height:1.65;color:var(--mut);margin:10px 0 0}.endnotes h3{font-size:13px;color:var(--ink);margin:0 0 4px}.endnotes p{margin:0 0 4px}.endnotes b{color:var(--ink)}.diagram.zoomed .minimap{opacity:.72}@media(max-width:640px){.minimap{top:64px;width:56px;height:56px}.diagram .bar.mapbar{flex-wrap:nowrap}.diagram .bar.mapbar>span:first-child{flex:1 1 auto}}nav .wrap{flex-wrap:wrap;overflow-x:visible;white-space:normal;row-gap:4px}nav a{flex:0 0 auto}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cool);outline-offset:2px}#app h1:focus-visible{outline:none}g[data-node]:focus{outline:none}g[data-node]:focus .nodebox{stroke:var(--cool);stroke-width:3}#mapsvg:focus-visible{outline:3px solid var(--cool);outline-offset:-3px}input[type=search]::placeholder{color:var(--mut);opacity:1}.fcband .dot.end{width:16px;height:16px;border:2px solid var(--bg)}.panel{position:relative}.closepanel{position:absolute;top:12px;right:12px;float:none;z-index:3}.nodepaneltitle{padding-right:52px}h2.nodepaneltitle{min-height:0;display:block}.diagram[data-ctx] .bar{top:max(62px,calc(var(--navh,50px) + 2px))}details.fcAll[open]>summary{top:max(62px,calc(var(--navh,50px) + 2px))}h2[id],summary[id],.diagram,details.foldsec>summary{scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}.sectionmore a,.ranknote a,.pathpreview a,.path .sharednews a,.heromore{text-decoration:underline;text-underline-offset:3px}@media(max-width:340px){nav a{font-size:13px;padding:8px 4px;justify-content:center}.diagram .bar,.diagram .bar.mapbar{flex-wrap:wrap;gap:6px}.diagram .bar .bartitle,.diagram .bar.mapbar>span:first-child{flex:1 1 calc(100% - 58px)}.diagram .bar button{flex:1 1 0}.word{grid-template-columns:minmax(0,1fr) auto}.word b{white-space:normal;overflow-wrap:anywhere}.numbers{grid-template-columns:1fr}.numbers b{white-space:normal}.othertoc{grid-template-columns:1fr}.herotree{grid-template-columns:1fr}.chain .n{display:inline-block;max-width:100%;overflow-wrap:anywhere}.card,.result,.endlinks a,.chipbtn{max-width:100%;overflow-wrap:anywhere}.areafilter .chipbtn{white-space:normal;text-align:left}#mapresults .areafilter{flex-wrap:wrap;overflow-x:visible}.toggle{flex-wrap:wrap;gap:8px}.fcrowhead{flex-wrap:wrap}.fcrowhead .fcval{text-align:left}input[type=search]{padding:12px}}.areadetail{border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;background:var(--card);padding:16px;margin:0 0 16px}.areadetail[hidden]{display:none}h2.areahead{font-size:24px;line-height:1.45;margin:0 0 4px;min-height:0;display:block}.areaquestion{font-size:17px;margin:0 0 4px}.areacontents{margin:0}.areadetail .concl{margin:12px 0 8px}.areadetail .however{margin:8px 0}.areadetail .panelhead{margin:20px 0 8px}.areadetail p{max-width:46em}.arealabel{fill:var(--cool);pointer-events:all;cursor:pointer}.arealabel:focus{fill:var(--acc)}#mapg.has-area circle.mappoint{opacity:.16}#mapg.has-area circle.mappoint.inarea{opacity:.9}#mapg.has-sel.has-area circle.mappoint{opacity:.16}#mapg.has-sel circle.mappoint.hot{opacity:1}.chipbtn:focus-visible,.diagram button:focus-visible,.morebtn:focus-visible,.maplinkbtn:focus-visible{outline:3px solid var(--cool);outline-offset:2px}@media(min-width:900px){#mapsvg{height:532px}}#guides{scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}.guide{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:12px 0;scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}.guide p{max-width:46em}.guide .concl{margin:12px 0 8px}.guide .however{margin:8px 0}.guide .panelhead{margin:20px 0 8px}.guiderep{font-weight:700;margin:0 0 4px}.guideline{margin:8px 0 0}.guidelink{color:var(--cool);text-decoration:underline;overflow-wrap:anywhere}.ranknote a.guidelink{display:inline;min-height:0;padding:0}.guideconnreason{display:block}.guidefc a{display:inline-block;min-height:44px;padding:6px 0;line-height:1.5}a.guidechip{display:inline-flex;align-items:center;text-decoration:none}#loops{scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}.loop{scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}h3.loophead{font-size:24px;line-height:1.45;margin:4px 0 8px}.loop .tag{display:block}.loop details summary{min-height:44px;padding:10px 0}.loop .loopconn a{overflow-wrap:anywhere}#experts{scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}.expert{overflow-wrap:anywhere}.expert .tag{display:block}.expertchain{font-size:13px;line-height:1.6;margin:0 0 12px;padding-left:20px;max-width:46em}.expertchain li{margin:0 0 12px}.expertchain p{margin:2px 0 0}.expertconn a{overflow-wrap:anywhere}.pathlist a{display:block;min-height:44px;padding:6px 0;color:var(--cool);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.pathmeta{display:block;color:var(--mut);text-decoration:none}.wordsline{margin:12px 0}.wordsline a{color:var(--cool);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:6px 0}.expertgloss{margin:8px 0}@media(max-width:640px){h1.detailh1,.article-polish h1{line-height:1.35}.concl.detailconcl,.article-polish>.concl{line-height:1.5;margin:6px 0}.however.detailhowever,.article-polish>.however{margin:6px 0}.however.detailhowever p,.article-polish>.however p{line-height:1.5}h2.newsdiagramhead{margin-top:8px;min-height:36px}.article-polish h2.newsdiagramhead{margin-top:8px}}.hh{margin:36px 0 10px}.herochips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.herochip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--chip);font-size:13px;color:var(--mut)}.herochip b{font-size:17px;color:var(--ink)}.tnode{font-size:17px;padding:8px 12px;line-height:1.45}.tnode.origin span{font-size:17px}h2.numbershead{margin:20px 0 8px;min-height:0}.numbers{margin:8px 0 10px}.minichain{display:block;margin:8px 0;line-height:2.1}.minichain .mn{background:var(--chip);border-radius:12px;padding:3px 10px;font-weight:700}.minichain .mn.end{border:1px solid var(--acc);color:var(--acc);background:var(--card)}.minichain .mar{color:var(--mut);margin:0 5px;font-weight:700}.homecard .cardline{margin:6px 0 0}.homecard .cardhw{margin:6px 0 0}.checks h2{margin:36px 0 8px}.checkgroup{margin:18px 0 2px;font-size:17px}.check summary{padding:9px 0}.checkwhen{color:var(--acc);margin-right:8px}.forkline{margin:0 0 6px;line-height:1.6}.forkline .mar{color:var(--mut);margin:0 5px;font-weight:700}.searchbox.homesearch{margin:36px 0 0}.cardmeta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0}.cardmeta .src{font-size:13px}.newsgrid .card{padding:12px 2px}.newsgrid h3{margin:4px 0 6px}.newsgrid .card .concl{margin-top:0}.fcaxis{position:relative;margin:10px 6px 2px;height:108px}.fcaxis:before{content:"";position:absolute;left:0;right:0;top:46px;height:2px;background:var(--line)}.fcaxis .fcdot{position:absolute;top:46px;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}.fcaxis .fcdot.end{background:var(--acc);width:14px;height:14px;border:2px solid var(--card)}.fcaxis .fcvlab{position:absolute;top:2px;transform:translateX(-50%);font-size:17px;font-weight:700;white-space:nowrap}.fcaxis .fcvlab.first{transform:none}.fcaxis .fcvlab.last{transform:translateX(-100%)}.fcaxis .fcname{position:absolute;top:58px;transform:translateX(-50%);font-size:13px;color:var(--mut);text-align:center;line-height:1.5;white-space:nowrap}.fcaxis .fcname.first{transform:none;text-align:left}.fcaxis .fcname.last{transform:translateX(-100%);text-align:right}.word{padding:2px 0;gap:0 10px}.wbar{height:6px}.areatags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.areatag{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}.mapcard .big{font-size:17px;line-height:1.6}@media(max-width:640px){.hero h1{line-height:1.35}.tnode{padding:7px 10px}.herochips{margin:6px 0 0}}.herochips{flex-wrap:nowrap}.herochip{flex:1 1 0;justify-content:center;padding:6px 4px;text-align:center}.tnode{line-height:1.35;padding:6px 10px}.tnode.origin span{display:inline}.tnode.origin span:before{content:"　"}h2.numbershead{font-size:17px;line-height:1.45;margin:16px 0 6px}.numbers span{letter-spacing:-.02em}.minichain{line-height:1.95;margin:6px 0}.minichain .mn{padding:2px 8px}.discgrid .card{padding:12px 2px}.discgrid h3{margin:2px 0 4px}.areatags{gap:6px;margin:10px 0 2px}.areatag{padding:4px 10px}@media(max-width:640px){.hero{gap:4px 36px;padding:6px 0 4px}.herochips{margin:6px 0 2px}}.discgrid{align-items:start}.newsgrid h3,.discgrid h3{line-height:1.45}.newsgrid .concl{line-height:1.55}h2.numbershead{margin:10px 0 4px}.numbers{margin-top:6px}@media(max-width:640px){.dateline{margin-top:4px}.hero{padding-bottom:2px}.tnode{line-height:1.3;padding-top:5px;padding-bottom:5px}h2.numbershead{margin-top:6px}.numbers>div{padding-top:6px;padding-bottom:6px}}.herochip b{white-space:nowrap}.herochip:first-child{flex:.82 1 0}.herochip:last-child{flex:1.18 1 0}.numbers .numdesc{word-break:keep-all}.fcaxis{height:64px;margin-bottom:0}.fcaxis:before{top:40px}.fcnames{display:grid;grid-template-columns:repeat(4,1fr);margin:2px 6px 10px;font-size:13px;color:var(--mut);line-height:1.5;text-align:center}.fcnames span:first-child{text-align:left}.fcnames span:last-child{text-align:right}@media(min-width:861px){.herotree{height:100%;align-content:space-between}}.mapviewtoggle{display:flex;gap:8px;margin:12px 0}.mapviewtoggle button{flex:1 1 0;white-space:nowrap;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;padding:8px}.mapviewtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mapviewtoggle button:first-child{flex:.75 1 0}.mapviewtoggle button:last-child{flex:1.25 1 0}.aggwrap{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);height:400px;overflow:hidden;margin:0 0 8px}.aggwrap svg{position:absolute;inset:0;width:100%;height:100%}.aggarrow{fill:none;stroke:var(--edge);stroke-width:1.3}.agghead{fill:var(--edge)}.aggtile{font-size:17px;position:absolute;transform:translate(-50%,-50%);width:108px;height:64px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-family:inherit;cursor:pointer;padding:6px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}.aggtile b{font-size:13px;line-height:1.45}.aggtile span{display:none;font-size:13px;line-height:1.45;color:var(--mut)}.aggtile[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}@media(min-width:900px){.aggwrap{height:532px}.aggtile{width:188px;height:88px}.aggtile b{font-size:17px}.aggtile b br{display:none}.aggtile span{display:block}}.aggintro{margin:24px 0 8px}.aggcards{display:grid;grid-template-columns:1fr;gap:12px;grid-auto-rows:1fr}@media(min-width:900px){.aggcards{grid-template-columns:1fr 1fr}}.aggcard{font-size:17px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:6px;height:100%;width:100%}.aggcard[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.aggcard .acname{font-size:17px;font-weight:700;line-height:1.5}.aggcard .acq,.aggcard .accontents,.aggcard .acrep,.aggcard .acinout{font-size:13px;line-height:1.6;color:var(--mut)}.aggcard .acq{color:var(--ink)}.aggcard .acconcl{font-size:17px;font-weight:700;line-height:1.6}@media(min-width:900px){.aggcard .acinout{margin-top:auto}}.maplinks{margin:12px 0}.minimap{display:none}.diagram.zoomed .minimap{display:block}.arealabel{fill:var(--ink);font-weight:700}.areasublabel{fill:var(--mut);pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-linejoin:round}.mappanel{position:static;left:auto;right:auto;bottom:auto;top:auto;width:auto;max-height:none;overflow:visible;box-shadow:none;margin:12px 0;padding-bottom:16px}.mappanel:after{display:none}.mappanel .panelhead{position:static}.mappanel{scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}@media(max-width:899px){.diagram.panel-open #mapsvg{height:auto;max-height:min(640px,54vh);aspect-ratio:1/1}}@media(min-width:900px){.diagram.panel-open #mapsvg{width:100%;height:532px}.diagram.panel-open .minimap{right:12px}}@media(max-width:360px){.mapviewtoggle button{font-size:13px}.aggwrap{height:520px}.aggtile{width:128px}.aggtile[data-areatile="real_activity"]{left:25%!important;top:12%!important}.aggtile[data-areatile="prices_income"]{left:75%!important;top:12%!important}.aggtile[data-areatile="monetary"]{left:25%!important;top:37%!important}.aggtile[data-areatile="market_prices"]{left:75%!important;top:37%!important}.aggtile[data-areatile="financial_system"]{left:25%!important;top:62%!important}.aggtile[data-areatile="corporate"]{left:75%!important;top:62%!important}.aggtile[data-areatile="production_networks"]{left:25%!important;top:87%!important}.aggtile[data-areatile="public_external"]{left:75%!important;top:87%!important}}#app p a:not(.card),#app li a:not(.card),#app .reasons a{display:inline-block;min-height:44px;padding-top:10px;padding-bottom:10px;line-height:1.5;vertical-align:middle}#app .pathlist li a{display:block;padding-top:6px;padding-bottom:6px}#app p.sectionmore a,#app p.wordsline a,#app .ranknote a,#app p.pathpreview a,#app p.sharednews a{display:inline-flex;align-items:center}#app p.herochips a{display:inline-flex;align-items:center;padding-top:6px;padding-bottom:6px}.hero-note .heromore{min-height:44px;padding:10px 0 10px 8px}.word{min-height:44px;padding:6px 0;align-content:center}.extsrc{display:inline-block;min-height:44px;padding:10px 2px;margin:0}.srclink{min-height:44px;padding:10px 4px;margin:0}.areahit{fill:transparent;pointer-events:all;cursor:pointer}.arealabel{pointer-events:none}.noroute{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 10px;line-height:1.55;white-space:nowrap}.origheadline{margin:2px 0 6px;line-height:1.55;overflow-wrap:anywhere}.discsrc{margin:8px 0}.article-polish .diagram{margin:8px 0 16px}.guide.detail,.loop.detail,.expert.detail{border:none;background:none;padding:0;margin:0}.guide.detail h1,.loop.detail h1,.expert.detail h1{line-height:1.35;margin:4px 0 8px}.listintro{max-width:46em}.hhrow{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin:14px 0 4px}.hhrow .hh{margin:0}.hhrow .checkslink{color:var(--cool);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}.maplabel{pointer-events:all;cursor:pointer}.maplabelhit{fill:transparent;pointer-events:all;cursor:pointer}#mapg line.edge{opacity:var(--edgeop,1)}#mapg.has-area line.edge{opacity:.16}#mapg.has-area line.edge.inarea{opacity:1}#mapg.has-sel line.edge,#mapg.has-sel.has-area line.edge{opacity:.16}#mapg.has-sel line.edge.sel,#mapg.has-sel.has-area line.edge.sel{opacity:1}.panel .closepanel{position:sticky;top:calc(var(--navh,50px) + 8px);float:right;z-index:5;margin:0 0 8px 12px}#itemnote{line-height:1.5;margin:8px 0 0}#areamapnote{margin:8px 0 0}@media(min-width:900px){#mapsvg{height:720px}.diagram.panel-open #mapsvg{height:720px;width:100%}}.chain .n{border:1px solid var(--line);padding:1px 7px}.reason{border:1px solid var(--line);padding:1px 9px}.tag2{border:1px solid var(--line);padding:0 9px}.areatag{border:1px solid var(--line);padding:3px 9px}.minichain .mn{border:1px solid var(--line);padding:1px 7px}.herochip{background:var(--card)}.aggtile{background:var(--card)}.aggarrow{stroke:var(--mut)}.agghead{fill:var(--mut)}.minimap,.diagram.zoomed .minimap{opacity:1}#mapg.has-area line.edge{opacity:.4}#mapg.has-sel line.edge,#mapg.has-sel.has-area line.edge{opacity:.4}#mapg.has-area circle.mappoint{opacity:.4}#mapg.has-sel.has-area circle.mappoint{opacity:.4}#mapg.has-sel circle.mappoint{opacity:.45}.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}.fcband .dot{border:2px solid var(--bg)}.fcaxis .fcdot{border:2px solid var(--card)}.nodebox.sel{stroke-width:3}#mapg.has-sel circle.mappoint.hot{opacity:1}#mapg.has-sel line.edge.sel,#mapg.has-sel.has-area line.edge.sel{opacity:1}.mapreturnrow{min-height:44px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:8px 0 0}
 .mapreturnrow[hidden]{display:none}
@@ -223,9 +224,268 @@ nav .wrap{padding-top:0;padding-bottom:0}
 .newsgrid .noroute{padding-top:0;padding-bottom:0;line-height:1.4}
 .newsgrid .card h3{margin-top:2px}
 }
-</style></head><body>
-<nav><div class="wrap" id="nav"><a href="#/" data-nav-home class="on" aria-current="page" aria-label="12月15日のニュース">12月15日</a><a href="#/discoveries">発見</a><a href="#/articles">記事</a><a href="#/map">全体図</a><a href="#/forecasts">予想</a><a href="#/other">その他</a></div></nav><div id="stickyback" hidden></div>
-<main class="wrap" id="app"><!--hero-prerender:start--><div id="prerender"><p class="dateline datelinerow"><span data-freshness data-fetched="2026-12-15T07:50+09:00">ニュース取得：12月15日7:50（日本時間）</span><a class="mktanchor" href="#/" data-sec="home-market">主要相場↓</a></p><section class="hero"><div class="hero-main"><h1><a href="#/news/oracle-q2">Oracle、売上38％増でも資金負担は重い</a></h1><p class="src">Common Sense Desk・12月15日6時30分（日本時間）・見出しは翻訳</p><p class="concl heroconcl">AI需要が実際の売上に変わったことはAI・半導体株の買い戻しを支えますが、フリーキャッシュフロー244億ドルの赤字を外部資金で賄う間は、調達条件の悪化で投資計画が抑えられます。</p></div><div class="hero-tree"><a class="herotree" href="#/news/oracle-q2" tabindex="-1" aria-label="このニュースの先"><span class="tnode origin">Oracle決算<span>売上高221億ドル・クラウド基盤100億ドル（146％増）</span></span><span class="tree-main"><span class="tarrow">↓</span><span class="tnode">AI需要が売上に変わる</span><span class="tarrow">↓</span><span class="tnode end">AI・半導体株の買い戻し</span></span><span class="tree-side"><span class="tarrow">↓</span><span class="tnode">フリーキャッシュフロー244億ドル赤字</span><span class="tarrow">↓</span><span class="tnode end">投資計画の抑制</span></span></a></div><div class="hero-note"><p class="herolinks"><a class="heromore" href="#/news/oracle-q2" tabindex="-1">このニュースの先 →</a><button class="chipbtn" data-search-jump="home">言葉で探す</button></p></div></section></div><!--hero-prerender:end--><noscript><!--static-index:start--><section><h2>12月15日のニュース（15件）</h2><ul><li><h3><a href="#/news/eu-ev-japan">高市首相、欧州EV優遇「日本除外に懸念」　EU・イタリア首脳と会談</a></h3><p class="src">日本経済新聞・12月15日7時03分<p>EUの産業加速法案が域内組み立てのEVだけを優遇する形で決まれば、日本から輸出するEVは補助金の分だけ価格で不利になります。年明けからの日EU協議で同等扱いが認められるかどうかが、日本勢の欧州販売の前提を決めます。<p class="small">経路は付けていません。<li><h3><a href="#/news/g20-xi">G20で米中首脳が隣席、15日午後に夕食会　貿易休戦の期限は1月10日</a></h3><p class="src">朝鮮日報・12月15日1時45分（タイムゾーン未確認）<p class="small">原文見出し：G20で習近平氏だけを厚遇したトランプ氏、隣席も初発言も譲る<p>12月15日午後の米中首脳夕食会が焦点で、1月10日期限の貿易休戦の延長が示されれば関税の上乗せは先送りされます。示されなければ、期限に向けて関税が戻る前提で価格改定が進みます。<li><h3><a href="#/news/katayama-funding">片山財務相、日本版DOGEで「税外収入は兆円規模」　消費減税法成立</a></h3><p class="src">日本経済新聞・12月14日18時16分（日本時間）<p>片山財務相は消費減税の財源を歳出見直しや税外収入で賄い、赤字国債に頼らない考えを示しました。その形で国債の追加発行を抑えられれば、民間が吸収すべき国債の量は増えず、長期金利への上昇圧力は限られます。<li><h3><a href="#/news/panasonic-blueyonder">パナソニックＨＤ、ブルーヨンダー上場方針撤回　グループ内連携へ戦略転換</a></h3><p class="src">ロイター・12月14日16時08分配信<p>パナソニックHDは約8,600億円を投じたブルーヨンダーの上場を取り下げ、外部から資金を集める道を閉じて、グループの機器やサービスと組み合わせて収益を立てる方針に切り替えました。2029年度までに300億円の利益改善を見込むかどうかが、買収の回収を測る物差しになります。<p class="small">経路は付けていません。<li><h3><a href="#/news/nikkei-ai">東証大引け　日経平均は反発　AI投資の持続性を警戒　売買代金は8カ月ぶり低水準</a></h3><p class="src">日本経済新聞・12月14日15時54分（タイムゾーン未確認）<p>14日の東京では米半導体株の反発を受けて日経平均が1.94％上がりましたが、その後のニューヨークで半導体指数が3.07％下がったため、15日の東京で買い戻しは続きにくくなります。<li><h3><a href="#/news/copper-smelters">中国の銅製錬会社、10％以上の減産を提案（SMM）</a></h3><p class="src">Mining Weekly・見出しは翻訳・12月14日8時31分（UTC+2、日本時間15時31分）<p class="small">原文見出し：Chinese copper smelters propose trimming output by 10%, SMM says<p>中国の銅製錬会社が設計能力の10％以上の減産を提案したとSMMが伝えました。実行されれば精鉱への需要が減って加工料のマイナス幅は縮み、製錬の採算悪化に歯止めがかかります。<li><h3><a href="#/news/boj-hike">日銀は利上げへ、植田総裁の会見が握るドル円の命運｜OANDAマーケットニュース</a></h3><p class="src">OANDAマーケットニュース・12月14日15時01分（日本時間）<p>利上げそのものは織り込みが進んでいるため、12月17〜18日の会合後の会見で次の利上げに前向きと受け止められればドル円は円高方向に、慎重と受け止められれば円安方向に動きやすくなります。<li><h3><a href="#/news/copper-price">銅建値、5万円下げ　亜鉛は1万8000円上げ - 日本経済新聞</a></h3><p class="src">日本経済新聞・12月14日14時42分（17時03分更新、タイムゾーン未確認）<p>銅の建値は202万円に下がり、下流企業の調達費用は軽くなる方向に働きます。利益への圧迫は、契約への反映が進むにつれて和らぎます。<li><h3><a href="#/news/shipping-nomura">日本郵船－野村が目標株価引き上げ コンテナ船やタンカーの運賃を反映</a></h3><p class="src">トレーダーズ・ウェブ・12月14日11時31分<p>コンテナ船の運賃が下がる前提でも海運大手の利益予想が上がるのは、原油タンカーなどエネルギー関連船の運賃が高止まりし、自動車船の値上げが進むためです。野村証券は日本郵船の経常利益予想を2027年3月期4,259億円に増額しましたが、2028年3月期は3,528億円へ下がる見通しで、好調が続く期間には限りがあります。<li><h3><a href="#/news/ny-summary">NY市場、米10年債利回り4.855％へ低下　半導体株は下落</a></h3><p class="src">ロイター・公表日時は未確認（12月14日のニューヨーク市場）<p class="small">原文見出し：ＮＹ市場サマリー（14日）ドル小幅高、利回り低下　半導体など株下落<p>米10年債利回りが4.855％へ下がってもドル円が161円79銭前後にとどまる間は、FRBの追加利上げ観測が円売りを支える構図が続きます。<li><h3><a href="#/news/us-stocks">米国株式市場＝下落、半導体株に売り　ＡＩ巡る懸念根強く</a></h3><p class="src">ロイター・公表日時は未確認（12月14日の米国株式市場）<p>SOXが3.07％下がった流れは、12月15日の東京市場でAI・半導体関連株の買い戻しを止める側に働きます。<li><h3><a href="#/news/oil-ttf">湾岸の原油輸出が停滞、イランのタンカー攻撃範囲拡大</a></h3><p class="src">ロイター・12月14日（公表時刻未確認）<p>イランのタンカー攻撃がオマーン湾へ広がり、湾岸の原油輸出は船間積み替えの減少で頭打ちになっています。供給の回復が止まる間、原油価格の下押しは需要の弱さだけでは進みにくくなります。<li><h3><a href="#/news/greer-chip">首脳会談前、米貿易代表は半導体規制を譲らないと表明</a></h3><p class="src">聯合新聞網・見出しは翻訳・12月14日（公表時刻未確認）<p class="small">原文見出し：川習會前 美貿易代表表態：晶片管制不退讓<p>半導体の輸出規制が維持される間は、中国向けの先端半導体の販売機会は限られ、関連企業の売上見通しには下押しが残ります。<li><h3><a href="#/news/tankan">大企業製造業の景況感、7期連続改善で35年ぶり水準　日銀12月短観</a></h3><p class="src">日本経済新聞・公表日時は未確認（12月14日発表の12月短観）<p class="small">仕組みの話はまだありません<p>日銀が12月14日に発表した12月短観で、大企業製造業の業況判断指数はプラス27と7期連続で改善し、約35年ぶりの水準になった。</ul><h2>発見</h2><h3>意外な波及</h3><ul><li><h4><a href="#/discovery/ai-memory">AI需要がメモリを逼迫させると、耐久財の購入価格に届く</a></h4><p>実行される海外AI関連需要が、供給余力の限られた半導体メモリ等を逼迫させると、対象メモリ部品の国際・企業間価格に上昇圧力がかかります。部品高が転嫁されれば、その部品を使う耐久財の家計購入価格が上がる側に働きます。<li><h4><a href="#/discovery/copper">銅の逆説</a></h4><p>銅の需要が増えて供給と在庫が追いつかなければ精製した銅の価格は支えられ、製錬の副産物の収入は製錬会社の採算を補いますが、銅高は銅を使う下流企業の費用として利益を圧迫します。<li><h4><a href="#/discovery/electric">電気料金の値引きは、物価の数字と買える量を逆に動かす</a></h4><p>電気料金の値引きは物価の数字を押し下げますが、同じ手取りで買える量は増えるので消費を支える側にも働き、電気を使う企業の費用も下がって本業の利益を支えます。<li><h4><a href="#/discovery/pension">年金の現金要求が、社債売りを経て借入金利に届く場合</a></h4><p>年金の運用側で、保有に不利な金利の変化で損失が出ると、期限付きの追加出資要求（追加のお金を出すよう求められること）から解約と社債売却へ進み、期限内の買い手が吸収できなければ金利の上乗せ（利回り差）が広がって企業の借入金利を押し上げます。<li><h4><a href="#/discovery/insurer">生保が国債を買っても、償還が上回れば残高は減る</a></h4><p>生命保険会社が国債を買っても、同じ期間の償還元本（戻ってくる元本）が買い越しを上回れば円債の保有残高は減り、買う年限は保険金の支払時期に合わせるため、買ったという事実だけではその年限の利回りの低下は決まりません。<li><h4><a href="#/discovery/breadth">上がった会社の方が多くても、日経平均は下がることがある</a></h4><p>上がった会社の数が多くても、指数への寄与額（その銘柄が日経平均を動かした金額）の大きい銘柄の下げの合計が他の銘柄の上げを上回れば、日経平均は下がります。</ul><h3>逆向きの力</h3><ul><li><h4><a href="#/discovery/crude">原油高の二つの顔</a></h4><p>原油高が続き、費用の増加を売値に上乗せする動きが広がれば、物価を押し上げて、中央銀行が利上げを続ける判断につながります。<li><h4><a href="#/discovery/ai">AIの両方向</a></h4><p>AIの利用で業務の効率が上がれば、同一品質の成果1単位当たりの人件費が減って利益が支えられ、AIへの投資需要は当面の需要を作ります。<li><h4><a href="#/discovery/cut">利下げでも株安</a></h4><p>利下げで評価に使う金利が下がっても、景気の悪化で利益予想の下げ幅の方が大きければ、株価は押し下げられる側に働きます。<li><h4><a href="#/discovery/guidance">会社が利益予想を増額しても、株価は下がることがある</a></h4><p>会社が利益予想を前回より増額しても、発表前のアナリスト予想集計（発表前に集めた予想）を下回れば投資家の利益見通しは下がり、株価を押し下げる側に働きます。<li><h4><a href="#/discovery/rate">利上げの利息は、借り手の負担であると同時に銀行の収益になる</a></h4><p>政策金利が上がって変動金利（見直しで変わる金利）の借入の支払額が増えると、借り手の負担と銀行の貸出収益は同時に増えますが、預金金利を引き上げて預金費用が増えれば銀行の利益の増加は相殺され、株式市場全体では、同じ予想利益に対する倍率が抑えられます。<li><h4><a href="#/discovery/premium">次の利上げ予想が弱まっても、長く貸すための上乗せが増えれば対象国の10年国債の金利は上がる</a></h4><p>次の利上げ予想が弱まっても、長く貸すための上乗せの増加が、政策金利の先行きが織り込まれた分の低下を上回れば、対象国の10年国債の金利は上がります。利益期待が同じなら株価の評価を押し下げ、新規調達と借換えの借入金利を重くする側に働きます。<li><h4><a href="#/discovery/diesel">軽油の採算が高いと、同じ精製工程で増えたガソリンが冬季の需要を上回って価格を押し下げることがある</a></h4><p>米国で軽油の精製採算（精製して得られる採算）が高く精製業者の稼働が増えると、同じ精製工程でガソリンの供給も増えます。冬季の需要を上回る分は在庫に積み上がり、ガソリンの価格と精製採算を押し下げる側に働きます。</ul><h3>時間差と帰還</h3><ul><li><h4><a href="#/discovery/reit">金利が評価額に届く速さと、賃料に届く速さの違い</a></h4><p>金利が上がると、市場で求められる収益率は政策見通しですぐに上がって、投資口の評価額を押し下げる側に働きます。<li><h4><a href="#/discovery/fxloop">為替を固定する費用の戻り</a></h4><p>ドル資産を持つ円の投資家が、ドルを円に戻す為替予約の費用が下がって実際に予約を増やすと、その需要自体が費用を押し戻します。条件がそろえば一周して戻る経路の型で、証明済みではありません。<li><h4><a href="#/discovery/wheat">小麦の政府売渡価格が平均で下がっても、薄力粉の業務用価格は上がることがある</a></h4><p>輸入小麦の政府売渡価格（政府が製粉会社へ売り渡す価格）が平均で下がっても、製粉会社が原料と加工・輸送費を見て用途別に決める業務用価格では、薄力粉の業務用価格が上がることがあります。家庭用製品と店頭の価格は、政府売渡価格と同じ向きとは限りません。<li><h4><a href="#/discovery/boj-etf">日銀のETF処分は、決めた日ではなく適用月から売りになり、売却益は後で国庫に届く</a></h4><p>日銀がETFの処分ペースの増額を決めても、実際の売りは適用月から始まります。投資口や株式の価格を押し下げるのは、売却の時点で買い注文が吸収しきれない場合です。売却益は決算の後、他の損益等が同じなら国庫納付金（国庫へ納めるお金）の一部になり、つなぎ国債の返済に充てられる場合があります。</ul><h2>記事</h2><h3>今日の材料と並べて読む（7話題）</h3><ul><li><h4><a href="#/article/4">中央銀行が利上げを決めた</a></h4><p>中央銀行が決める政策金利が上がり、銀行が調達費用の上昇を新規の貸出や変動金利（見直しで変わる金利）の見直しに反映すると、その借入では利息の負担が増えます。利息が増えて採算が合わなくなると、企業は借入金に依存する投資を先送りしやすくなります。<li><h4><a href="#/article/7">原油価格に上がる圧力がかかった</a></h4><p>原油価格に上昇圧力がかかると、米国では燃料と投入費の上昇を通じて物価の上振れが警戒されます。投資家が米国債により高い利回りを求めれば利回りが上がり、日本との金利差が広がれば円が安くなって、ドルで輸入する原油の円での輸入単価も上がります。<li><h4><a href="#/article/5">米国債の利回りが上がった</a></h4><p>米国債の利回りが上がり、日本国債の利回りの上昇がそれより小さい場合、米国と日本の金利差は広がります。ドルで運用する利息が増えるとドルを買って円を売る注文が増えて円が安くなり、ドル建ての単価が変わらなければ、ドルで輸入する品物の円での単価も上がります。<li><h4><a href="#/article/1">銅が上がった（金属の話）</a></h4><p>銅の基準価格が上がり、精錬費などの控除額（差し引く額）が変わらなければ、価格に連動する契約では銅製品の販売価格も上がります。その銅製品を使う製造業者では、同じ量を調達するための費用が増えます。<li><h4><a href="#/article/6">日銀が国債の買い入れを減らした</a></h4><p>日銀が国債の買い入れを減らし、減った分を民間の投資家が同じ価格で買わなければ、日本国債の価格に下押し圧力がかかり、利回り（国債の金利）には上昇圧力がかかります。予想分配金利回りが変わらなければ、その利回りと日本の10年国債の利回りの差は縮みます。<li><h4><a href="#/article/3">工場や建設で銅を使う見通しが弱まった</a></h4><p>製造、建設、電力投資で使う銅の量の見通しが減り、供給の見通しが同じ程度まで減らなければ、予想される需要に対して供給が上回ります。売り手が在庫を抱え、在庫を積み増す買い手やほかの用途の需要が余りを埋めなければ、売り手が在庫を減らすために販売価格を引き下げる動きが出て、銅価格には下落圧力がかかります。<li><h4><a href="#/article/2">金属の値段が上がった</a></h4><p>金属の基準価格が上がり、精錬費などの控除額（差し引く額）が変わらなければ、価格に連動する契約では製品の販売価格も上がります。その製品を使う部門では、同じ量を調達するための費用が増えます。</ul><h3>市場の仕組みとして読む（19話題）</h3><ul><li><h4><a href="#/article/8">天然ガスの値段が上がった</a></h4><p>天然ガスの調達価格が上がると、ガスを原料にするアンモニアの生産費用が増えます。販売価格が変わらなければ生産1単位当たりの採算が悪化し、生産を止める方が有利な水準になれば生産を減らす工場が出て、同じ輸入先へ供給できる窒素肥料の量が減ります。供給が減ると、窒素肥料の価格に上がる圧力が強まります。<li><h4><a href="#/article/15">米国のLNG液化設備が止まった</a></h4><p>米国のLNG液化設備が止まり、他の基地が輸出の穴を埋めきれなければ、米国内のガス価格に下押し圧力がかかり、同じ輸入先へ届く米国産液化天然ガス（LNG）が減って、その輸入地域のガス価格には上向きの圧力がかかります。輸入先のアンモニア工場では生産費用が増え、米国の工場では原料費が下がります。<li><h4><a href="#/article/16">天然ガスが高くなって石炭火力が増えた</a></h4><p>同じ系統・同じ時間帯で天然ガスの調達価格が上がり、ガス火力の費用が石炭火力の費用を上回って発電の順位が実際に逆転すると、石炭火力の発電量が増えます。同じ電力量でも石炭火力はガス火力より二酸化炭素の排出が多いため、排出枠を追加で買う必要量が増え、排出枠の価格に上向きの圧力がかかります。<li><h4><a href="#/article/22">航路を迂回することになった</a></h4><p>対象の船社・航路に安全上の制約がかかり航路を迂回すると、航海距離と日数が増えます。同じ期間に運べる量が減れば、荷量と競争が同じ場合、スポット貨物運賃に上向きの圧力がかかります。部材の工場到着も遅れ、在庫と代替で補えなければ、工場で生産できる製品の数量が減ります。<li><h4><a href="#/article/9">建物の保険料が上がった</a></h4><p>建物の保険料が上がり、テナントなどに負担してもらう分が変わらなければ、所有者が自分で負担する保険費用が増え、物件の純賃料収入（費用を差し引いた賃料収入）が減ります。純賃料収入（費用を差し引いた賃料収入）が減ると担保評価額が下がり、担保の価値に対する借入残高の比率が上がって、満期の元本を借り換えで賄いにくくなります。<li><h4><a href="#/article/17">大きな損失で再保険の引受余力が減った</a></h4><p>大きな損失で自己資金が減り、同じリスク条件で追加の引受に使える余力が実際に拘束されると、同じ危険・同じ補償条件の新規再保険の要求価格が上がります。元受会社が同じ補償量で更新を契約すれば再保険費が増え、契約更新の時期を経て物件の保険料に増加が届きます。<li><h4><a href="#/article/10">ホテルを訪れる旅行客が減った</a></h4><p>ホテルを訪れる旅行客が減り、国内客などほかの客層の予約で埋まらなければ、そのホテルで実際に売れる客室の泊数が減ります。運営損益に連動する契約ではホテルが支払う変動賃料の部分が減り、固定部分やほかの収入で埋まらなければ、物件を持つ側の純賃料収入（費用を差し引いた賃料収入）が減ります。<li><h4><a href="#/article/20">建築費が上がった</a></h4><p>同じ地域・同じ用途で建築の実費が増え、期待賃料や売却価値が変わらなければ、新設計画の期待採算が下がります。計画が延期・中止され、既着工分や補助で埋まらなければ、将来期に供用される新規の床が減ります。空室の余力が減り、借主の支払余力と交渉があれば既存物件の単位賃料が上がり、賃貸収入と分配の原資が増えます。<li><h4><a href="#/article/21">電力の接続待ちでデータセンターの新設が遅れた</a></h4><p>新設データセンター案件で系統接続（電力の系統につなぐこと）を得るまでの期間が延び、代替電源や既存の受電枠が間に合わなければ、営業稼働できる時点が遅くなります。他社の供給や需要減で埋められなければ稼働可能枠が不足し、支払余力を伴う入居希望があれば新規・更新契約の利用料が上がって、既存施設の賃貸収入が増えます。<li><h4><a href="#/article/18">低い固定金利を捨てられない家計が増えた</a></h4><p>低い固定金利（契約の間変わらない金利）で借りている家計は、新しく提示される固定ローン金利が上がると、住み替えで借り直す追加の資金費用が増えます。住み替えを控える世帯が増え、買手が売手を上回る市場では買手と売手の比率が上がり、賃貸に残る世帯が増えます。空室や新供給で吸収できなければ新規・更新の賃料が上がります。<li><h4><a href="#/article/19">住宅ローンを借り換えた</a></h4><p>同じ借手に実際に提示される固定ローンの借換え金利が下がり、同じ元本・同じ残期間で借換えを実際に完了すると、毎回の元利支払額（元本と利息を合わせた支払額）が減り、その家計が他の用途に使える現金が増えます。増えた現金を当期の財・サービスに実際に支出すれば、その家計の消費支出が増えます。<li><h4><a href="#/article/12">社債とCDSの取引コストが上がった</a></h4><p>社債と信用保護（CDS）を合わせて買う取引では、資金費用が増えると、費用を差し引いた後に残る収益が減ります。続ける価値が解消費用を下回れば取引は縮み、社債の売りが吸収されなければ価格が下がって利回りの上乗せ幅が広がり、信用保護の料率は下がります。<li><h4><a href="#/article/13">ローンが低格付けに落とされた</a></h4><p>ローンが低格付けに落とされ、契約で認められた上限を超えると、超えた分は担保の計算で額面より低く評価され、担保として数えられる額が減ります。担保比率（担保として数えられる額の割合）が契約の基準を下回ってテストが不合格になると、下の階層へ回る分は上の階層の返済に振り替えられます。<li><h4><a href="#/article/14">先物の証拠金が引き上げられた</a></h4><p>先物の証拠金（取引を維持するために必要なお金）が引き上げられ、余っている担保や追加の資金で増えた必要額を埋められなければ、現物の買いと先物の売りを組み合わせた取引で維持できる量は減ります。縮める過程で米国債の売りが増え、買い手や中央銀行の買い入れで吸収しきれなければ、米国債の価格に下がる圧力がかかります。<li><h4><a href="#/article/23">ETFが売られた</a></h4><p>個別のETFに売り注文が出ても、そのETFをそのまま保有する別の買い手がいれば、中身の株は売られません。中身の株が売られるのは、ETFの価格が株の束より安くなり、費用を引いても価格差が残る買いが入って、交換で株の束を受け取った側が新たに売る場合です。<li><h4><a href="#/article/24">円を借りて米株を持つ側が縮小した</a></h4><p>円で借りてドル資産を持つ側では、円金利の上昇で利払いが増え、採算が悪化してリスクの枠を超えると、保有を縮小する場合があります。米株の値下がりで担保の維持条件に触れ、追加担保を出せない場合も同じです。米大型株の現物を売れば米株への売り注文が増え、返済のためにドルを売って円に戻す分はドル売り・円買いになります。<li><h4><a href="#/article/25">予想外に重い関税が発表された</a></h4><p>予想外に重い関税が発表されると、日本の金利には年限で逆向きの力がかかります。海外需要の下振れ懸念から次の利上げが遠のくとの見方が広がれば、10年国債の利回りには下押しの側に働きます。一方、価格変動が拡大して長期債を持てる金利リスクの余裕が減り、取引の解消が30年付近の追加売りになれば、利回りには上昇圧力がかかります。<li><h4><a href="#/article/0">燃料用に大豆油を買う動きが強まった</a></h4><p>大豆油の価格が上がると、大豆を加工して油を生産する工場の利益が増えます。利益が増えた工場は、大豆の処理量を増やしやすくなります。同じ値上がりでも、大豆油を買う燃料メーカーにとっては調達価格の上昇です。原料の大豆を売る生産者や集荷業者にとっては、工場の買い入れが増える話になります。ただし、工場が供給圏から買い入れる量が増えるのは、在庫や輸入、ほかの地域からの調達では追加分をまかなえない場合に限ります。その先も話は続くが、遠くなるほど影響は薄くなり、ほとんど関係なくなる。<li><h4><a href="#/article/11">大豆を加工して油を生産する工場の利益が増えた</a></h4><p>大豆を加工して残る差額が増えると、工場は大豆の処理量を増やしやすくなります。処理量が増えると副産物の大豆粕が増えて、その価格は下がります。</ul><h2>専門経路（56本）</h2><ul><li><h3><a href="#/articles/expert-0">原油：供給不安・先物・在庫取引</a></h3><p>供給が途絶える恐れが強まると原油価格に上昇圧力がかかり、先物の売値が保管などの費用を上回れば現物を買って保管する取引が増えて在庫が増える。<li><h3><a href="#/articles/expert-1">建玉：総数と参加者の差引残高</a></h3><p>先物の総建玉の増減と、特定の参加者区分の買いと売りの差の増減は、別の数字である。<li><h3><a href="#/articles/expert-2">金利：非金融企業の資産と負債</a></h3><p>金利が上がると、資産から受け取る利息と負債に払う利息は、契約が切り替わる速さの違いで、利益へ届く時期がずれる。<li><h3><a href="#/articles/expert-3">輸出単価・原油価格・交易条件</a></h3><p>輸出価格の値上がりは交易条件を上げ、輸入価格の値上がりは交易条件を下げる。<li><h3><a href="#/articles/expert-4">ガンマ・ヘッジと売りの連鎖</a></h3><p>株価が下がったとき、オプション帳簿のガンマが負なら売りが下げを強める方向に働き、正なら買いが下げを支える方向に働く。<li><h3><a href="#/articles/expert-5">商社の追証から現物供給へ</a></h3><p>原油在庫の評価額が上がっていても、売り先物の現金精算が先に必要になれば、商社は品物を届ける資金に詰まる。<li><h3><a href="#/articles/expert-6">米国債・IRSから通貨ベーシスへ</a></h3><p>米ドルのスワップスプレッドが縮むと、欧州の発行体によるドル債発行と通貨交換が減り、ドルの供給を通じて為替ヘッジの費用が上がる。<li><h3><a href="#/articles/expert-7">国債仲介とドル調達の分岐</a></h3><p>国債の供給が増えても、仲介業者が買い在庫を抱える場合はドル供給が圧迫され、売り在庫が減る場合は枠が空いて逆に働く。<li><h3><a href="#/articles/expert-8">国債供給から欧州の債券配分へ</a></h3><p>国債供給を受け止める負担は、ドル債発行と通貨交換を通じて、外国債への配分を減らす方向に届く。<li><h3><a href="#/articles/expert-9">投資口の買戻しと物件市場</a></h3><p>1口当たりの純資産を増やす買戻しでも、借入れの余地と物件取得は減り、1口当たりの分配原資は資金コスト次第で逆にも動く。<li><h3><a href="#/articles/expert-10">債券調達と借換え</a></h3><p>債券で調達できる入口が広がると、増資の代わりになる一方で利息負担が増え、同額の借換えでは期限を延ばせる。<li><h3><a href="#/articles/expert-11">ETPの倍率調整と追証</a></h3><p>対象の先物が上がると、買い型の上場商品は買い増し、売り型は売り持ちを減らす買い戻しとなり、両方が同じ先物の買いへ集まる。<li><h3><a href="#/articles/expert-12">限月入替から原油在庫へ</a></h3><p>先物の限月入替えは、近い月の売りと遠い月の買いを生み、遠い月の売値が保管などの費用を上回れば現物の保管と在庫増へつながる。<li><h3><a href="#/articles/expert-13">ドルと第三国間の貿易</a></h3><p>二国間の為替が変わらなくても、両通貨がドルに対して同じだけ下がり、価格がドルで固定されていれば、輸入品の自国通貨建て単価が上がって需要が減る。<li><h3><a href="#/articles/expert-14">ドルと輸出者の単価・費用</a></h3><p>自国通貨が安くなると、1単位当たりの売上の換算額と輸入投入費がともに増え、単位当たりの差額と総利益は別に動く。<li><h3><a href="#/articles/expert-15">貿易と銀行資金の循環</a></h3><p>ドルで払うための預金需要が増えると、ドル調達の費用上の優位が強まり、輸出者がドル価格固定を選ぶ誘因が強まって、将来必要なドル額へ戻る。<li><h3><a href="#/articles/expert-16">外貨の不整合と実物仕入</a></h3><p>安いドル資金で借りても、収入が自国通貨のままなら、自国通貨安と担保の追加差入れで現金不足となり、仕入や資産売却へ届く。<li><h3><a href="#/articles/expert-17">ガスから肥料と翌作期へ</a></h3><p>天然ガスが高くなると、アンモニア工場の操業が減って窒素肥料の価格が上がり、農場の投入が減って収穫期の作物価格へ届く。<li><h3><a href="#/articles/expert-18">ガス・石炭・排出枠</a></h3><p>ガスが高くなると石炭火力が増えて排出枠の価格が上がり、その排出枠の値段が炭素費用込みではガス火力を有利にしてガス需要へ戻る。<li><h3><a href="#/articles/expert-19">LNG停止と地域別の肥料採算</a></h3><p>米国の液化設備が止まると、米国内のガス価格には下押し、輸入先のガス価格には上向きの圧力がかかり、肥料の輸出を通じて両地域が再びつながる。<li><h3><a href="#/articles/expert-20">LNG差益と契約全体の採算</a></h3><p>1つの貨物で差益が出ても、既存契約を含む双方の採算が悪化すれば、仕向地の変更は合意できる量が減る。<li><h3><a href="#/articles/expert-21">航海日数・船腹・LNG採算</a></h3><p>迂回で航海が長くなると、船の時間と引き渡せる熱量を通じて、液化天然ガスの仕向地ごとの採算が変わる。<li><h3><a href="#/articles/expert-22">船主・借船者・荷主の分岐</a></h3><p>同じ船賃の変化でも、船主の改定契約の収入と、固定で借りている側の転貸収支、荷主の投入費は別々に動く。<li><h3><a href="#/articles/expert-23">年金・スワップ・担保の循環</a></h3><p>長期国債の利回りが急に上がると、年金全体の財務状態は改善しても、担保の追加差入れに迫られた運用は国債を売り、価格下落へ戻る。<li><h3><a href="#/articles/expert-24">別会計・期限・レポ返済</a></h3><p>親の年金に資産があっても、承認と送金が担保の期限に間に合わなければ、運用側は換金売りを迫られる。<li><h3><a href="#/articles/expert-25">米国債の現物・先物裁定</a></h3><p>証拠金（取引を維持するために必要なお金）や借換資金が拘束すると、現物買い・先物売りの裁定は縮み、現物は売り・先物は買い戻しに分かれて価格差が広がる。<li><h3><a href="#/articles/expert-26">裁定の資金と通貨ヘッジ</a></h3><p>裁定の資金不足で米国債の売りが仲介業者の買い在庫を拘束すると、合成ドル供給の枠が減って通貨ヘッジの費用へ届く。<li><h3><a href="#/articles/expert-27">CLOの担保テストと現金配分</a></h3><p>ローンの格下げで担保テストに落ちると、上位の後に支払われる側（劣後）への現金は減り、超過利息と元本回収金は上位ノートの返済へ回る。<li><h3><a href="#/articles/expert-28">CLOの共通保有とローン売却</a></h3><p>一つのローンの格下げは、同じローンを持つ別の組成商品の制約を通じて、別ローンの売却と価格下落へ届く場合がある。<li><h3><a href="#/articles/expert-29">CLOから銀行の裁定融資へ</a></h3><p>組成商品の再投資と発行が滞ると、引受銀行の在庫と倉庫融資の返済が遅れ、同じ銀行の担保融資枠を通じて別の裁定へ届く。<li><h3><a href="#/articles/expert-30">CDSと社債の価格差と裁定</a></h3><p>資金費用が増えて社債買い・保護買いの建玉を縮めると、社債売却と保護買いの解消が同じ負の価格差をさらに広げる。<li><h3><a href="#/articles/expert-31">MBSのオプション移転と金利への帰還</a></h3><p>借換え金利が上がると期限前返済が遅くなって住宅ローン証券の金利リスクが増え、延長リスクへの備えを買っても、そのリスクはオプションの売り手へ移る。<li><h3><a href="#/articles/expert-32">金利低下とローン管理権の資金制約</a></h3><p>借換え金利が下がって期限前返済が速くなると、ローン管理権の評価額が下がり、管理会社の担保融資が締まる場合がある。<li><h3><a href="#/articles/expert-33">借換えの月払と初期現金の逆方向</a></h3><p>借換えが完了すると毎回の支払いは減るが、決済日に自己資金を払い込む場合は、その日の手元資金は減る。<li><h3><a href="#/articles/expert-34">固定ローンと中古供給と建材需要</a></h3><p>提示金利が上がると住み替えが減り、買手が多い市場では住宅価格を下支えする方向に働く。<li><h3><a href="#/articles/expert-35">住宅の売買難と賃貸NOIと消費</a></h3><p>住み替えが減って賃貸に残る世帯が増えると、賃貸需要と賃料が上がり、物件の純収入へ届く場合がある。<li><h3><a href="#/articles/expert-36">再保険の資本と留置担保と価格</a></h3><p>損失がなくても、請求の不確実性で担保を返せなければ、再保険の引受余力（追加で引き受けられる余力）が減って次の補償の要求価格が上がる。<li><h3><a href="#/articles/expert-37">災害債券と支払期限の資金</a></h3><p>災害の損害、支払いが始まる条件の確認、投資家の損失、発行した側への入金は、同じ時点には起きない。<li><h3><a href="#/articles/expert-38">連続災害と共有補償と再填補</a></h3><p>補償を一度使えば、後続の損害に使える残りの補償は減り、再填補の権利を行使して追加保険料を払わない限り同じ額は残らない。<li><h3><a href="#/articles/expert-39">保険料から住宅審査とMBSとスワップ</a></h3><p>災害の保険費用が上がると、保険料込みの返済負担が審査の条件を満たしにくくなり、完了する借換えと期限前返済が減って金利ヘッジへ届く。<li><h3><a href="#/articles/expert-40">保険料とテナントと借換え</a></h3><p>保険費が増えたとき、貸主が負担すれば物件の純賃料収入（費用を差し引いた賃料収入）と担保評価が下がって借換えが難しくなり、テナントが負担すればテナントの利益が減る。<li><h3><a href="#/articles/expert-41">現物の値上がりと追証と銀行融資</a></h3><p>商品在庫の評価額が上がっていても、売り先物の追加証拠金（取引を維持するために必要なお金）は当日に必要になり、資金不足が続けば価格ヘッジと物理的な引渡しが減る。<li><h3><a href="#/articles/expert-42">先物から店頭へ移す担保と銀行リスク</a></h3><p>先物ヘッジを銀行との店頭取引へ移すと顧客の担保は軽くなるが、銀行側の追加証拠金（取引を維持するために必要なお金）と信用リスクは残る。<li><h3><a href="#/articles/expert-43">担保節約と相殺と残る地域・限月差</a></h3><p>担保を節約する方法には、同一清算の相殺で同じヘッジを保つ道と、別の地域や短い限月で代替して精度を落とす道がある。<li><h3><a href="#/articles/expert-44">ガスとコーンから副産物と飼料へ</a></h3><p>ガスやコーンの費用でエタノールの操業が減ると、副産物の飼料が減って、代替のコーンと大豆粕の購入需要が増える。<li><h3><a href="#/articles/expert-45">燃料原料需要と飼料代替の反対作用</a></h3><p>エタノールの処理量が増えると、原料コーンの購入需要が増える一方で、戻る副産物が飼料のコーンと大豆粕の需要を減らす。<li><h3><a href="#/articles/expert-46">燃料用大豆油と同時に増える大豆粕</a></h3><p>燃料用の大豆油の需要が増えて処理量が増えると、同時に生まれる大豆粕が増えてその価格が下がり、加工差額を押し戻す。<li><h3><a href="#/articles/expert-47">大豆処理の買入と基差と翌作期の面積</a></h3><p>地域の大豆買入が増えて現物価格と先物価格の差が上がり、窒素費も上がると、次の作付けはコーンより大豆へ寄る方向に働く。<li><h3><a href="#/articles/expert-48">加工採算と先物ヘッジと基差の残り</a></h3><p>現物の加工差額が改善しても、既存の大豆買い・製品売りの先物組合せには精算現金の支払いが生じる場合がある。<li><h3><a href="#/articles/expert-49">建築費から既存物件の賃料と分配原資へ</a></h3><p>建築費が上がると新設計画の採算が下がって将来の新規供給が減り、既存物件の賃料と分配の原資が増える方向に働く。<li><h3><a href="#/articles/expert-50">旅行需要からホテルと投資口の契約へ</a></h3><p>対象客層の旅行需要が減ると、販売客室泊数と宿泊部門売上が減り、変動賃料と物件の純賃料収入（費用を差し引いた賃料収入）が減る。<li><h3><a href="#/articles/expert-51">電力待ちが新設を遅らせ、既存DCの賃料へ届く条件</a></h3><p>系統接続（電力の系統につなぐこと）の待ち時間が延びると新設の稼働が遅れ、既存施設の利用料と賃貸収入が上がる方向に働く。<li><h3><a href="#/articles/expert-52">GPU高密度化の冷却投資とガス自家発電の現金負担</a></h3><p>ラックの電力密度が上がると、冷却・給電の設備投資とガス自家発電の費用が増え、施設の現金の余力が減る。<li><h3><a href="#/articles/expert-53">学習用途の地方立地と工場転用が供給へ合流する</a></h3><p>通信遅延の制約が緩い用途では別地域の立地が候補になり、既存の受電枠と建物の転用と合わせて、実際に稼働できる設備が増えて供給不足が和らぐ。<li><h3><a href="#/articles/expert-54">低LTVや第一順位だけでは決まらない回収損失</a></h3><p>債権の回収額は、換金資金、配分前に引く費用、先に払う請求、競合する請求、受取の遅れで決まり、担保比率の低さや順位だけでは決まらない。<li><h3><a href="#/articles/expert-55">回収仮定からCDSの評価と担保、裁定の資金負担へ</a></h3><p>回収率の仮定が下がると、信用保護の料率と買い手の前払いが増え、裁定の資金費用が増えて建玉を縮める方向に働く。</ul><h2>つながりの話（42件）</h2><ul><li><h3><a href="#/map/guide/ch_prices_policy">物価・景気から政策判断へ</a></h3><p>会合は、広がって続く物価の上昇圧力と一時的な要因を分け、情報とリスクを総合して政策の方針を決めます。<li><h3><a href="#/map/guide/ch_policy_markets">政策の実施・情報・期待から市場へ</a></h3><p>政策の実施と予想の変化は別で、株価指数へは構成銘柄と加重方法に従って寄与します。<li><h3><a href="#/map/guide/ch_credit_activity">信用・借入と投資から景気へ</a></h3><p>金融市場の変化が実体へ届くかどうかは条件次第で、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_fx_prices">日米の相対条件と為替・輸入費</a></h3><p>他の通貨需要が同じなら、ドル保有需要の増加はドル円を押し上げる側に働きます。<li><h3><a href="#/map/guide/ch_income_demand">価格と家計の購買力・消費</a></h3><p>価格水準と前年比、家計の所得の分布を分けて見ても、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_profit_equities">売上・費用・利益から株価指数へ</a></h3><p>利益に掛ける倍率の前提が同じなら、指数の予想利益の増加は評価計算の水準を上げます。<li><h3><a href="#/map/guide/ch_fiscal_real">税・移転・政府購入から需要へ</a></h3><p>税・移転・政府購入は段階と対象で分かれ、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_public_funding">政府の調達と長期金利</a></h3><p>政府調達の年限と民間の吸収を見て、10年債に固定した需給判断を10年利回りへ対応させます。<li><h3><a href="#/map/guide/ch_AI">AIの需要・供給・利益と政策</a></h3><p>AIの設備需要と将来の供給能力は別の経路で、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_REIT">賃料契約・借換えと不動産収益</a></h3><p>同じ将来分配でも、高い市場で求められる収益率で割り引くと投資口の評価は下がる側に働きます。<li><h3><a href="#/map/guide/ch_liquidity">担保・期限別現金・売却と買い手</a></h3><p>同じ10年債の将来支払いが同じなら、価格の低下は利回りの上昇に対応します。<li><h3><a href="#/map/guide/ch_logistics">航路・輸送力から企業利益と指数</a></h3><p>航路の制約は運賃・費用・在庫を通じて届き、倍率の前提が同じなら予想利益の増加は評価水準を上げます。<li><h3><a href="#/map/guide/ch_copper">銅の需要・製錬・下流企業</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_term_premium">長く貸すための上乗せと株価・投資・消費</a></h3><p>長く貸すための上乗せも、10年国債の利回りを動かします。<li><h3><a href="#/map/guide/ch_boj">日銀の国債買入れと長期金利</a></h3><p>買入額は保有の増加の一項目で、償還なども含めて日銀の保有の差し引きが決まります。<li><h3><a href="#/map/guide/ch_jp_equity">日経平均とTOPIXを動かす銘柄</a></h3><p>指数は各銘柄の寄与を合わせて決まり、他の銘柄の動きで逆転し得ます。<li><h3><a href="#/map/guide/ch_guidance">円相場と企業業績、株価に織り込まれた期待</a></h3><p>会社の増額と事前予想との差は別で、前回の会社予想を引いて増減額を確認します。<li><h3><a href="#/map/guide/ch_relative">予想を超えても売られるとき</a></h3><p>個別株の変化率から同じ期間のTOPIXの変化率を引いたものが、相対的な強さです。<li><h3><a href="#/map/guide/ch_release">物価と金融政策の発表が重なった日</a></h3><p>政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分の上昇は、10年国債の利回りを押す側に働きます。<li><h3><a href="#/map/guide/ch_fx61">円高を金利だけで説明できるか</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_pc62">円高は売値と利益、日銀にどう届く？</a></h3><p>円ベースの輸入物価の前月比から契約通貨ベースの前月比を引いた差で、為替の分を見ます。<li><h3><a href="#/map/guide/ch_ws63">賃上げで日銀は利上げに近づく？</a></h3><p>対応する物価指数が同じなら、名目賃金の増加は物価を差し引いた賃金の増加に入ります。<li><h3><a href="#/map/guide/ch_au64">日銀が据え置いても10年と30年で動きが違うのは？</a></h3><p>応札倍率の低下と価格差の拡大がそろえば、国債入札の買いが弱い可能性を点検します。<li><h3><a href="#/map/guide/ch_rp65">金利上昇で利益が増えるのは誰？ 株価にはどう響く？</a></h3><p>銀行と借り手の収支は別々に動き、投資口の数が同じなら分配総額の増加で1口当たり分配金は増えます。<li><h3><a href="#/map/guide/ch_cv66">物価の発表で、誰が何の予想を変えた？</a></h3><p>物価が下がりにくいとみれば、利下げを遅く、利上げを早く予想する余地が生まれます。<li><h3><a href="#/map/guide/ch_mw67">予想通りの政策でも市場が動くのは？</a></h3><p>予想通りでも次の見通しが変われば、政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分が動き、10年利回りを押します。<li><h3><a href="#/map/guide/ch_yb68">円相場は家計と企業にどう響く？</a></h3><p>輸入原価と海外売上は別々に動き、倍率の前提が同じなら予想利益の増加は評価水準を上げます。<li><h3><a href="#/map/guide/ch_ib69">上がった会社の方が多いのに日経平均は下落？</a></h3><p>日経平均の騰落率（上がり下がりの割合）は前日終値に対する変化率で見ます。<li><h3><a href="#/map/guide/ch_ut70">米半導体株の動きは翌日の東京にどこまで残る？</a></h3><p>米半導体の相対的な強さを、日本の始値と照らして見ます。<li><h3><a href="#/map/guide/ch_bs71">日銀が売ると株も不動産投信も下がる？</a></h3><p>発表と売却は別で、実施時点からETFの年間処分ペースが切り替わります。<li><h3><a href="#/map/guide/ch_et72">ETFが売られたら中身の株まで売られる？</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_vc73">同じ年末でも各社の見方はどこから分かれる？</a></h3><p>正の予想利益が同じなら、利益に掛ける倍率を高く置くほど評価水準は上がります。<li><h3><a href="#/map/guide/ch_iw74">株高でも株安でも投資口は売られる？ 指数予想の期限は？</a></h3><p>対象週の日中の高値・安値を、事前の予想幅と比べます。<li><h3><a href="#/map/guide/ch_fr75">投資口を売って株を買ったといえる？</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_fa76">投信の純資産減少は投資口の売りに届く？</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_ce77">米物価と金利が落ち着いても日米株が下がるのはなぜ？</a></h3><p>物価の新しい情報で、市場が先の政策金利の先行きを見直し得ます。<li><h3><a href="#/map/guide/ch_wo78">次の会合の見方はいつ変わった？</a></h3><p>発表前の予想と新しい資料を分け、政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分の上昇は10年利回りを押します。<li><h3><a href="#/map/guide/ch_cr79">米雇用と円高、日米株の下げはどうつながる？</a></h3><p>次の一回の変更幅と、その後の会合の見通しは分けて扱います。<li><h3><a href="#/map/guide/ch_ih80">生保が国債を買っても残高が減る？</a></h3><p>為替を固定する負担が下がれば、円から見た外債の相対的な利回りは上がります。<li><h3><a href="#/map/guide/ch_jt81">10年金利が下がっても30年は上がる？</a></h3><p>年限ごとの需給は別で、政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分の上昇は10年利回りを押します。<li><h3><a href="#/map/guide/ch_ta82">米国の関税で日米の物価と株はどう変わる？</a></h3><p>関税は輸入する国の店頭価格と輸出する国の投資へ別々に届き、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_pv83">速報の賃上げは消費や利上げにつながる？</a></h3><p>速報と改定は分けて見て、最後は会合が情報とリスクを総合して方針を決めます。</ul><h2>一周して戻る話（4本）</h2><ul><li><h3><a href="#/map/loop/core_loop_interest_demand">利上げが借入と投資を通じて物価へ戻る場合</a></h3><p>広がって続く物価の上昇圧力が引き締めの決定に進み、借入金利と実質的な借入負担が上がれば、企業・住宅投資を抑え、価格圧力を弱める向きで出発点へ戻ります。条件がそろえば一周して戻る型で、証明済みではありません。<li><h3><a href="#/map/loop/core_loop_expectations_equity">予想外の引き締めが株価と消費を通じて物価へ戻る場合</a></h3><p>広がって続く物価の上昇圧力を受け、決定・説明の予想外の部分が引き締め方向に進めば、政策金利の先行きと10年国債の金利が上がり、利益期待が同じなら株価の評価を押し下げ、保有資産と消費を通じて価格圧力を弱める向きで戻ります。条件がそろえば一周して戻る型で、証明済みではありません。<li><h3><a href="#/map/loop/core_loop_fx_cost">日本の政策予想が円と輸入費用を通じて物価へ戻る場合</a></h3><p>日本の物価の上昇圧力を受けて日銀の政策金利の先行きの見込みが上がり、米国側が同じなら日米の差（米国−日本）が縮んで円を持ちたい側に寄せ、ドル円が下がる側に進めば、固定していない輸入費用が軽くなり、売値への上乗せを弱める向きで戻ります。条件がそろえば一周して戻る型で、証明済みではありません。<li><h3><a href="#/map/loop/ih80_hedging_feedback">為替を固定する費用が下がって予約が増えると、費用が戻る場合</a></h3><p>ドル資産を持つ円の投資家が為替予約の費用低下で予約を増やし、仲介能力が限られれば、ドル売り・円買いの予約需要が先渡し条件への上乗せを広げ、費用を押し戻す向きで戻ります。条件がそろえば一周して戻る型で、証明済みではありません。</ul><h2>全体図</h2><p>8つの領域、914項目・965関係・539経路。つながりの話（案内）42件と、一周して戻る話（帰還経路）4本があります。帰還経路は条件がそろえば一周して戻る型で、証明済みではありません。専門経路は56本です。</p></section><!--static-index:end--></noscript></main>
+</style>
+<style id="atlas-ui">
+/* MarketAtlas sample adoption (supervision 04/05): home, branch diagram/sheet,
+   news list/detail, market board/page, navigation. Map page keeps prior look. */
+:root{color-scheme:light;--paper:#fff;--bg:#fff;--card:#fff;--ink:#121e36;--mut:#62718a;--line:#e4e9f2;--light:#f5f7fb;--b:#285aee;--soft:#edf3ff;--sea:#008479;--s2:#e5f7f3;--negative:#c34939;--negative2:#fdefec;--dot:#b2c6e571;--mesh:#eff5ff;--haze:#d5e7ff;--shadow:0 7px 16px #1c3d8a09,0 2px 4px #14265909;--bar:#ffffffef;--acc:#285aee;--cool:#285aee;--warm:#008479;--chip:#edf3ff;--node:#fff;--edge:#aebfd9;--face:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI",sans-serif}
+html[data-dark]{color-scheme:dark;--paper:#162135;--bg:#0d1422;--card:#162135;--ink:#f1f6ff;--line:#29384c;--mut:#9eafc8;--light:#1a283e;--b:#8eb3ff;--soft:#203659;--sea:#5bd9c7;--s2:#173b40;--negative:#ff9383;--negative2:#402831;--dot:#6380ab56;--mesh:#101f3a;--haze:#183668;--bar:#0e1727ed;--acc:#8eb3ff;--cool:#8eb3ff;--warm:#5bd9c7;--chip:#203659;--node:#162135;--edge:#4d6488}
+body{font:400 17px/1.65 var(--face);font-feature-settings:"palt" 1;letter-spacing:.012em;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+button,input,summary{font:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+h1{font-family:var(--face);font-size:24px;line-height:1.44;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h2{font-family:var(--face);font-size:17px;line-height:1.45;font-weight:650;letter-spacing:.01em}
+h3{font-size:17px;line-height:1.45;font-weight:650}
+.small{font-size:13px;line-height:1.55;letter-spacing:.016em}
+a{color:var(--b)}
+.card a,.lr{color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{width:min(1152px,calc(100% - 100px));max-width:none;margin:0 auto;padding:28px 0 84px}
+.headwrap{width:min(1152px,calc(100% - 100px));margin:0 auto}
+/* header + navigation */
+.top{border-bottom:1px solid var(--line);background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:sticky;top:0;z-index:30}
+.head{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:24px;font-weight:740;letter-spacing:-.05em;white-space:nowrap;min-height:44px}
+.brand svg{flex:none}
+.topnav{display:flex;gap:36px;height:100%;margin-left:28px}
+.topnav a{display:flex;gap:8px;align-items:center;justify-content:center;position:relative;color:var(--mut);font-weight:500;white-space:nowrap;height:100%;font-size:17px}
+.topnav a svg{width:18px;height:18px}
+.topnav a.on,.topnav a:hover{color:var(--b)}
+.topnav a.on{font-weight:650}
+.topnav a.on:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:currentColor;border-radius:4px 4px 0 0}
+.headactions{display:flex;align-items:center;gap:14px;margin-left:auto}
+.headdate{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:.015em;white-space:nowrap}
+.ico{width:40px;height:40px;display:grid;place-content:center;border-radius:50%;color:var(--mut);background:transparent;border:0;flex:none}
+.ico:hover{background:var(--light);color:var(--ink)}
+.bottomnav{display:none}
+/* layout */
+.layout-home{display:grid;grid-template-columns:minmax(0,1fr) 344px;column-gap:56px;align-items:start;padding-top:8px}
+.single{max-width:770px;margin:0 auto;padding-top:4px}
+.block{min-width:0}
+.meta{display:flex;align-items:center;gap:11px;line-height:1.5;font-size:13px;color:var(--mut)}
+.kicker{font-weight:650;color:var(--b);display:flex;gap:7px;align-items:center}
+.kicker:before{content:"";display:inline-block;border-radius:3px;width:4px;height:13px;background:currentColor}
+.metarule{height:11px;border-left:1px solid var(--line)}
+.hero h1{margin:10px 0 5px}
+.hero h1 a{color:inherit}
+.hero h1 a:hover{color:var(--b)}
+.lead{max-width:41em;line-height:1.7;margin:0}
+/* branch diagram */
+.branchpanel{position:relative;isolation:isolate;border-radius:24px;background:radial-gradient(ellipse at 50% -40%,var(--haze),transparent 73%),var(--mesh);overflow:hidden}
+.branchpanel:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(var(--dot) .87px,transparent .95px);background-size:16px 16px;mask-image:linear-gradient(to bottom,#000 50%,#0004 100%);-webkit-mask-image:linear-gradient(to bottom,#000 50%,#0004 100%)}
+.figure{margin-top:22px;padding:22px 25px 26px}
+.maxbtn{position:absolute;right:12px;top:12px;width:40px;height:40px;display:grid;place-content:center;background:var(--paper);border-radius:12px;color:var(--mut);box-shadow:var(--shadow);z-index:1}
+.maxbtn:hover{color:var(--b)}
+.flow{width:min(100%,540px);margin:auto;position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:8%;text-align:center}
+.flow.one{grid-template-columns:minmax(0,1fr)}
+.hub{position:relative;display:flex;gap:12px;justify-content:center;align-items:center;grid-column:1/-1;margin:auto;min-height:56px;font-weight:650;letter-spacing:-.01em;font-size:17px}
+.hub svg{width:76px;height:58px;flex:none}
+.fork{width:100%;height:32px;grid-column:1/-1;overflow:visible;pointer-events:none}
+.branchbtn{--tone:var(--b);--pale:var(--soft);min-width:0;display:flex;flex-direction:column;align-items:center;position:relative;border-radius:15px;background:transparent;border:0;padding:0;color:inherit;transition:transform .2s ease}
+.branchbtn.alt{--tone:var(--sea);--pale:var(--s2)}
+.branchbtn.wide{grid-column:1/-1;width:50%;justify-self:center}
+.metric{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--paper);width:100%;border-radius:17px;box-shadow:var(--shadow);min-height:92px;padding:14px 6px;border:1px solid transparent;transition:border-color .2s ease}
+.metric .symbol{background:var(--pale);color:var(--tone);width:42px;height:42px;border-radius:14px;display:grid;place-content:center;flex:none}
+.metric .mlabel{display:block;font-size:13px;color:var(--mut);line-height:1.55;letter-spacing:.01em}
+.metric .mvalue{font-size:24px;font-weight:650;display:block;font-variant-numeric:tabular-nums;line-height:1.35;margin-top:2px;letter-spacing:-.025em}
+.metric .mvalue.long{font-size:17px;line-height:1.5;letter-spacing:0}
+.metric .mvalue i{font-style:normal;font-size:17px;font-weight:550;margin-left:3px}
+.tail{width:2px;height:26px;background:var(--tone);opacity:.7;position:relative;flex:none}
+.tail:after{content:"";position:absolute;bottom:-1px;left:-3px;border:4px solid transparent;border-top-color:var(--tone);border-bottom:0}
+.endq{margin-top:5px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px;color:var(--tone);font-weight:600;font-size:17px;line-height:1.45}
+.endq .circ{border-radius:50%;border:1.4px solid currentColor;padding:2px;display:grid;place-content:center;flex:none}
+.branchbtn:hover .metric,.branchbtn:focus-visible .metric{border-color:var(--tone)}
+.branchbtn:hover .circ{background:var(--tone);color:var(--paper)}
+.branchbtn:active{transform:scale(.977)}
+/* section heading + news rows */
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 3px;min-height:44px}
+.heading h2{margin:0;min-height:0}
+.textlink{display:inline-flex;align-items:center;gap:6px;min-height:42px;font-size:13px;font-weight:550;white-space:nowrap;color:var(--b)}
+.lr{display:flex;align-items:center;gap:17px;padding:16px 0;width:100%;border-bottom:1px solid var(--line);color:inherit}
+.lr .thumb{height:56px;width:76px;display:grid;place-items:center;border-radius:12px;overflow:hidden;flex:none}
+.lr .thumb svg{width:100%;height:100%}
+.lr .lrmain{display:grid;gap:2px;min-width:0}
+.lr .lrcat{font-size:13px;color:var(--mut);line-height:1.55}
+.lr .lrtitle{font-size:17px;line-height:1.53;font-weight:550}
+.lr:hover .lrtitle{color:var(--b)}
+.lr .lrtime{margin-left:auto;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* market board */
+.board{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:19px 23px 16px}
+.boardhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.boardhead h2{margin:0;min-height:0}
+.mktsub{margin:4px 0 0}
+.mktgroup{margin:17px 0 0;font-size:13px;color:var(--mut);font-weight:500;line-height:1.55}
+.quote{width:100%;display:flex;justify-content:space-between;align-items:center;padding:11px 0;gap:6px;line-height:1.36;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:transparent;border:0;color:inherit;text-align:left}
+.quote+.quote{border-top:1px solid var(--line)}
+.quote .name{font-size:17px;font-weight:500}
+.quote:hover .name{color:var(--b)}
+.quote .qvals{margin-left:auto;text-align:right}
+.quote .price{display:block;font-size:17px;font-family:Arial,sans-serif;font-weight:500;letter-spacing:.005em;white-space:nowrap}
+.delta{display:inline-block;font-size:13px;line-height:1.8;border-radius:6px;padding:2px 6px;font-weight:600;text-align:center;min-width:69px;white-space:nowrap;margin-top:3px;color:var(--sea);background:var(--s2)}
+.delta.down{color:var(--negative);background:var(--negative2)}
+.board .fine{margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}
+.mktdetails{margin-top:6px}
+.mktdetails summary{font-size:13px;color:var(--mut);min-height:40px;display:flex;align-items:center;cursor:pointer}
+.single .board{border:0;padding:0;background:transparent}
+.single .mktgroup{background:var(--light);padding:5px 9px;border-radius:6px;font-weight:600;color:var(--ink)}
+.single .quote{padding:13px 8px}
+/* branch / market sheet */
+.dialog{margin:auto;padding:0;border:0;border-radius:25px;background:var(--paper);color:var(--ink);width:min(545px,calc(100% - 44px));max-height:88dvh;overflow:auto;box-shadow:0 15px 80px #081c4830}
+.dialog::backdrop{background:#0c20465e;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog[open]{animation:appear .22s ease-out}
+@keyframes appear{from{opacity:.4;transform:translateY(10px)}}
+.sheet{padding:16px 26px 26px}
+.sheethead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sheet .topic{display:block;font-size:13px;font-weight:600;color:var(--b);line-height:1.55;padding-top:8px}
+.sheet .ico{background:var(--light);color:var(--ink);height:36px;width:36px}
+.sheet h1{margin:8px 0 7px}
+.sheet p{line-height:1.75}
+.sheet .key{margin:0}
+.mini-path{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:16px 0}
+.mini-path .chip{font-size:13px;padding:6px 10px;border-radius:9px;color:var(--b);background:var(--soft);line-height:1.55}
+.mini-path svg{color:var(--mut);flex:none}
+.pathspace{height:14px}
+.test{margin:21px 0 0;padding-top:17px;border-top:1px solid var(--line)}
+.test h2{font-size:13px;font-weight:600;color:var(--b);margin:0 0 6px;min-height:0}
+.cta{border:1px solid var(--line);border-radius:14px;font-size:17px;font-weight:550;line-height:1.35;min-height:49px;padding:10px 15px;display:flex;justify-content:center;gap:9px;align-items:center;width:100%;transition:filter .15s,box-shadow .15s;margin-top:18px;background:var(--paper);color:var(--ink);box-sizing:border-box}
+.cta.primary{background:#2556e7;color:#fff;border-color:transparent}
+.cta:hover{filter:brightness(1.08);box-shadow:var(--shadow)}
+.cta+.cta{margin-top:9px}
+.quote .chev{font-size:13px;color:var(--mut);margin-left:5px;font-weight:400}
+.ltwrap{margin-top:21px;padding-top:17px;border-top:1px solid var(--line)}
+.ltsum{font-size:17px;line-height:1.65;margin:0}
+.ltchip{font-size:13px;color:var(--mut);line-height:1.6;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.ltseg{display:flex;gap:6px;margin:14px 0 4px}
+.ltseg button{flex:1;min-height:44px;border:0;border-radius:13px;background:var(--light);color:var(--ink);font-size:17px;font-weight:550}
+.ltseg button[aria-pressed="true"]{background:var(--b);color:var(--paper)}
+.ltchart{margin:6px 0 2px}
+.ltchart svg{display:block;width:100%}
+.ltyears{list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:var(--mut);line-height:1.9;font-variant-numeric:tabular-nums}
+.ltyears .ltv{color:var(--ink)}
+@media(min-width:701px){.ltyears.cols{columns:2;column-gap:28px}}
+.ltnote{font-size:13px;color:var(--mut);line-height:1.65;margin:12px 0 0}
+/* news detail */
+.back{display:inline-flex;align-items:center;gap:6px;min-height:42px;font-size:13px;font-weight:550;color:var(--mut)}
+.back:hover{color:var(--b)}
+.info{display:grid;gap:14px;padding:24px 0 0}
+.info h2{margin:10px 0 0;min-height:0}
+.info p{line-height:1.8;margin:0}
+.source{border-top:1px solid var(--line);margin:26px 0 0;padding:12px 0}
+.source summary{color:var(--mut);font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:40px;cursor:pointer}
+.source summary::-webkit-details-marker{display:none}
+.source[open] summary svg{transform:rotate(45deg)}
+.source p{margin:5px 0 12px;line-height:1.75;font-size:13px;color:var(--mut)}
+.source a{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+/* home lower sections + footer */
+.homelinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.homelink{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;font-weight:550;min-height:44px}
+.homelink:hover{color:var(--b)}
+.foot{margin-top:35px;padding-top:18px;border-top:1px solid var(--line)}
+.footlinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px}
+.footlinks a{font-size:13px;color:var(--mut);display:inline-flex;align-items:center;min-height:40px}
+.footlinks a:hover{color:var(--b)}
+/* existing components, sample palette */
+.card{border:1px solid var(--line);border-radius:17px;background:var(--paper);box-shadow:var(--shadow);color:inherit;padding:16px}
+.card:hover{border-color:var(--b)}
+.tag{color:var(--mut)}
+.however{border-left:0;background:var(--light);border-radius:14px;padding:14px 16px}
+.diagram{border-color:var(--line);border-radius:17px;background:var(--paper)}
+.chipbtn,.maplinkbtn,.morebtn{border-color:var(--line);background:var(--paper);color:var(--b);border-radius:12px}
+.searchbox input{border-color:var(--line);background:var(--light);border-radius:13px;color:var(--ink)}
+#stickyback{top:74px;background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hero{display:block;border-bottom:0;padding:0}
+.topnav{position:static;background:transparent;border-bottom:0;z-index:auto}
+.topnav a.on,.bottomnav a.on{background:transparent}
+.metric .mvalue{white-space:nowrap}
+.quote{padding:8px 0}
+/* map page: keep prior drawing/layout/operation look */
+body[data-page="map"]{--bg:#fbfaf7;--card:#fff;--ink:#1a1a18;--mut:#6b675f;--acc:#8a3324;--cool:#2456a6;--warm:#b3541e;--chip:#f1ede1;--node:#fff;--edge:#8a8171;--line:#8a8171;background:var(--bg);color:var(--ink)}
+html[data-dark] body[data-page="map"]{--bg:#141311;--card:#25221e;--ink:#ece8de;--mut:#a49d8f;--acc:#e08a72;--cool:#8db4ec;--warm:#eda26b;--chip:#302c26;--node:#2b2823;--edge:#7e7767;--line:#7e7767}
+body[data-page="map"] .wrap{width:auto;max-width:1080px;padding:0 16px 64px}
+body[data-page="map"] h1,body[data-page="map"] h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+body[data-page="map"] h2{font-size:24px}
+body[data-page="map"] .card{box-shadow:none;border-radius:12px}
+body[data-page="map"] .foot{border-top-color:var(--edge)}
+@media(max-width:1120px){
+.wrap,.headwrap{width:calc(100% - 60px)}
+.layout-home{grid-template-columns:minmax(0,1fr) 325px;column-gap:32px}
+.topnav{gap:22px;margin-left:14px}
+.topnav a svg{display:none}
+.brand{font-size:17px}
+.board{padding:18px}
+}
+@media(max-width:980px){
+.wrap,.headwrap{width:calc(100% - 56px)}
+.wrap{max-width:740px}
+.layout-home{grid-template-columns:minmax(0,1fr);padding-top:0}
+.home-market{display:none}
+.head{height:64px}
+.metric .symbol{display:none}
+#stickyback{top:64px}
+}
+@media(max-width:700px){
+.wrap,.headwrap{width:calc(100% - 40px)}
+.wrap{padding-top:20px;padding-bottom:110px}
+.top{position:static}
+.head{height:58px;gap:10px}
+.brand{font-size:17px;gap:7px}
+.brand svg{width:28px;height:28px}
+.topnav{display:none}
+.headactions{gap:8px}
+.headdate{font-size:13px}
+.ico{width:32px;height:32px}
+.layout-home{padding-top:0}
+.single{padding-top:0}
+.hero h1{line-height:1.36}
+.figure{margin-top:17px;padding:17px 13px 12px;border-radius:19px}
+.maxbtn{width:36px;height:36px;right:9px;top:9px}
+.hub{min-height:49px;gap:9px}
+.hub svg{width:56px;height:49px}
+.fork{height:27px}
+.flow{column-gap:5%}
+.metric{min-height:79px;border-radius:13px;padding:12px 4px}
+.tail{height:19px}
+.endq{min-height:42px}
+.heading{margin-top:17px}
+.lr{gap:13px;padding:13px 0}
+.lr .thumb{width:60px;height:50px;border-radius:10px}
+.lr .lrtitle{line-height:1.48}
+.lr .lrtime{display:none}
+.single .mktgroup{background:transparent;padding:0;color:var(--mut);font-weight:500}
+.single .quote{padding:9px 0}
+.single .delta{min-width:67px}
+.dialog{width:100%;max-width:none;max-height:89dvh;border-radius:25px 25px 0 0;margin:auto auto 0}
+.sheet{padding:15px 21px calc(21px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet h1{margin-top:10px}
+.sheet p{line-height:1.66}
+.cta.secondary{border:0;background:transparent;color:var(--mut);font-size:13px;min-height:40px;margin-top:6px;box-shadow:none}
+.homelinks{grid-template-columns:minmax(0,1fr)}
+#stickyback{top:0}
+.bottomnav{border-bottom:0;display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;top:auto;bottom:0;z-index:30;background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;color:var(--mut);font-size:13px;font-weight:500;line-height:1.4}
+.bottomnav a svg{width:22px;height:22px}
+.bottomnav a.on{color:var(--b);font-weight:650}
+}
+@media(max-width:378px){
+.wrap,.headwrap{width:calc(100% - 30px)}
+.figure{padding-left:9px;padding-right:9px}
+.endq .circ{display:none}
+}
+@media(max-width:365px){
+.metric .mvalue{font-size:17px}
+.meta{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+.dialog[open]{animation:none}
+.branchbtn,.metric,.cta{transition:none}
+}
+</style>
+</head><body>
+<header class="top"><div class="headwrap head" id="nav"><a class="brand" href="#/">ニュースと市場のつながり</a><nav class="topnav" aria-label="主要"><a href="#/" class="on" aria-current="page">今日</a><a href="#/news">ニュース</a><a href="#/market">主要相場</a><a href="#/map">全体図</a></nav></div></header><div id="stickyback" hidden></div>
+<main class="wrap" id="app"><!--hero-prerender:start--><div id="prerender"><div class="layout-home"><div class="block"><section class="hero"><p class="meta"><span class="kicker">株式</span><span class="metarule" aria-hidden="true"></span><span>12/15 06:30</span><span>Common Sense Desk</span></p><h1><a href="#/news/oracle-q2">Oracle、売上38％増でも資金負担は重い</a></h1><p class="lead">AI需要は売上に変わりましたが、資金調達の条件が悪くなると設備投資は鈍りやすくなります。</p><div class="branchpanel figure"><a class="maxbtn" href="#/news/oracle-q2" aria-label="ニュースの詳細を開く"></a><div class="flow"><div class="hub"><span>オラクル決算</span></div><svg class="fork" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M50 3 C50 18 25 14 25 30" fill="none" stroke="var(--b)" stroke-width="1.8" opacity=".77" vector-effect="non-scaling-stroke"/><path d="M50 3 C50 18 75 14 75 30" fill="none" stroke="var(--sea)" stroke-width="1.8" opacity=".77" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="3" rx="0.8" ry="4" fill="var(--b)"/></svg><button type="button" class="branchbtn" data-branch-news="oracle-q2" data-branch-idx="0" data-branch-from="home" aria-label="クラウド基盤の売上 +146%　メモリは品薄に？"><span class="metric"><span><span class="mlabel">クラウド基盤の売上</span><span class="mvalue">+146%</span></span></span><span class="tail" aria-hidden="true"></span><span class="endq">メモリは品薄に？</span></button><button type="button" class="branchbtn alt" data-branch-news="oracle-q2" data-branch-idx="1" data-branch-from="home" aria-label="投資後の資金収支 −244億ドル　設備投資は鈍る？"><span class="metric"><span><span class="mlabel">投資後の資金収支</span><span class="mvalue">−244<i>億ドル</i></span></span></span><span class="tail" aria-hidden="true"></span><span class="endq">設備投資は鈍る？</span></button></div></div></section></div></div></div><!--hero-prerender:end--><noscript><!--static-index:start--><section><h2>12月15日のニュース（15件）</h2><ul><li><h3><a href="#/news/eu-ev-japan">高市首相、欧州EV優遇「日本除外に懸念」　EU・イタリア首脳と会談</a></h3><p class="src">日本経済新聞・12月15日7時03分<p>EUの産業加速法案が域内組み立てのEVだけを優遇する形で決まれば、日本から輸出するEVは補助金の分だけ価格で不利になります。年明けからの日EU協議で同等扱いが認められるかどうかが、日本勢の欧州販売の前提を決めます。<p class="small">経路は付けていません。<li><h3><a href="#/news/g20-xi">G20で米中首脳が隣席、15日午後に夕食会　貿易休戦の期限は1月10日</a></h3><p class="src">朝鮮日報・12月15日1時45分（タイムゾーン未確認）<p class="small">原文見出し：G20で習近平氏だけを厚遇したトランプ氏、隣席も初発言も譲る<p>12月15日午後の米中首脳夕食会が焦点で、1月10日期限の貿易休戦の延長が示されれば関税の上乗せは先送りされます。示されなければ、期限に向けて関税が戻る前提で価格改定が進みます。<li><h3><a href="#/news/katayama-funding">片山財務相、日本版DOGEで「税外収入は兆円規模」　消費減税法成立</a></h3><p class="src">日本経済新聞・12月14日18時16分（日本時間）<p>片山財務相は消費減税の財源を歳出見直しや税外収入で賄い、赤字国債に頼らない考えを示しました。その形で国債の追加発行を抑えられれば、民間が吸収すべき国債の量は増えず、長期金利への上昇圧力は限られます。<li><h3><a href="#/news/panasonic-blueyonder">パナソニックＨＤ、ブルーヨンダー上場方針撤回　グループ内連携へ戦略転換</a></h3><p class="src">ロイター・12月14日16時08分配信<p>パナソニックHDは約8,600億円を投じたブルーヨンダーの上場を取り下げ、外部から資金を集める道を閉じて、グループの機器やサービスと組み合わせて収益を立てる方針に切り替えました。2029年度までに300億円の利益改善を見込むかどうかが、買収の回収を測る物差しになります。<p class="small">経路は付けていません。<li><h3><a href="#/news/nikkei-ai">東証大引け　日経平均は反発　AI投資の持続性を警戒　売買代金は8カ月ぶり低水準</a></h3><p class="src">日本経済新聞・12月14日15時54分（タイムゾーン未確認）<p>14日の東京では米半導体株の反発を受けて日経平均が1.94％上がりましたが、その後のニューヨークで半導体指数が3.07％下がったため、15日の東京で買い戻しは続きにくくなります。<li><h3><a href="#/news/copper-smelters">中国の銅製錬会社、10％以上の減産を提案（SMM）</a></h3><p class="src">Mining Weekly・見出しは翻訳・12月14日8時31分（UTC+2、日本時間15時31分）<p class="small">原文見出し：Chinese copper smelters propose trimming output by 10%, SMM says<p>中国の銅製錬会社が設計能力の10％以上の減産を提案したとSMMが伝えました。実行されれば精鉱への需要が減って加工料のマイナス幅は縮み、製錬の採算悪化に歯止めがかかります。<li><h3><a href="#/news/boj-hike">日銀は利上げへ、植田総裁の会見が握るドル円の命運｜OANDAマーケットニュース</a></h3><p class="src">OANDAマーケットニュース・12月14日15時01分（日本時間）<p>利上げそのものは織り込みが進んでいるため、12月17〜18日の会合後の会見で次の利上げに前向きと受け止められればドル円は円高方向に、慎重と受け止められれば円安方向に動きやすくなります。<li><h3><a href="#/news/copper-price">銅建値、5万円下げ　亜鉛は1万8000円上げ - 日本経済新聞</a></h3><p class="src">日本経済新聞・12月14日14時42分（17時03分更新、タイムゾーン未確認）<p>銅の建値は202万円に下がり、下流企業の調達費用は軽くなる方向に働きます。利益への圧迫は、契約への反映が進むにつれて和らぎます。<li><h3><a href="#/news/shipping-nomura">日本郵船－野村が目標株価引き上げ コンテナ船やタンカーの運賃を反映</a></h3><p class="src">トレーダーズ・ウェブ・12月14日11時31分<p>コンテナ船の運賃が下がる前提でも海運大手の利益予想が上がるのは、原油タンカーなどエネルギー関連船の運賃が高止まりし、自動車船の値上げが進むためです。野村証券は日本郵船の経常利益予想を2027年3月期4,259億円に増額しましたが、2028年3月期は3,528億円へ下がる見通しで、好調が続く期間には限りがあります。<li><h3><a href="#/news/ny-summary">NY市場、米10年債利回り4.855％へ低下　半導体株は下落</a></h3><p class="src">ロイター・公表日時は未確認（12月14日のニューヨーク市場）<p class="small">原文見出し：ＮＹ市場サマリー（14日）ドル小幅高、利回り低下　半導体など株下落<p>米10年債利回りが4.855％へ下がってもドル円が161円79銭前後にとどまる間は、FRBの追加利上げ観測が円売りを支える構図が続きます。<li><h3><a href="#/news/us-stocks">米国株式市場＝下落、半導体株に売り　ＡＩ巡る懸念根強く</a></h3><p class="src">ロイター・公表日時は未確認（12月14日の米国株式市場）<p>SOXが3.07％下がった流れは、12月15日の東京市場でAI・半導体関連株の買い戻しを止める側に働きます。<li><h3><a href="#/news/oil-ttf">湾岸の原油輸出が停滞、イランのタンカー攻撃範囲拡大</a></h3><p class="src">ロイター・12月14日（公表時刻未確認）<p>イランのタンカー攻撃がオマーン湾へ広がり、湾岸の原油輸出は船間積み替えの減少で頭打ちになっています。供給の回復が止まる間、原油価格の下押しは需要の弱さだけでは進みにくくなります。<li><h3><a href="#/news/greer-chip">首脳会談前、米貿易代表は半導体規制を譲らないと表明</a></h3><p class="src">聯合新聞網・見出しは翻訳・12月14日（公表時刻未確認）<p class="small">原文見出し：川習會前 美貿易代表表態：晶片管制不退讓<p>半導体の輸出規制が維持される間は、中国向けの先端半導体の販売機会は限られ、関連企業の売上見通しには下押しが残ります。<li><h3><a href="#/news/tankan">大企業製造業の景況感、7期連続改善で35年ぶり水準　日銀12月短観</a></h3><p class="src">日本経済新聞・公表日時は未確認（12月14日発表の12月短観）<p class="small">仕組みの話はまだありません<p>日銀が12月14日に発表した12月短観で、大企業製造業の業況判断指数はプラス27と7期連続で改善し、約35年ぶりの水準になった。</ul><h2>発見</h2><h3>意外な波及</h3><ul><li><h4><a href="#/discovery/ai-memory">AI需要がメモリを逼迫させると、耐久財の購入価格に届く</a></h4><p>実行される海外AI関連需要が、供給余力の限られた半導体メモリ等を逼迫させると、対象メモリ部品の国際・企業間価格に上昇圧力がかかります。部品高が転嫁されれば、その部品を使う耐久財の家計購入価格が上がる側に働きます。<li><h4><a href="#/discovery/copper">銅の逆説</a></h4><p>銅の需要が増えて供給と在庫が追いつかなければ精製した銅の価格は支えられ、製錬の副産物の収入は製錬会社の採算を補いますが、銅高は銅を使う下流企業の費用として利益を圧迫します。<li><h4><a href="#/discovery/electric">電気料金の値引きは、物価の数字と買える量を逆に動かす</a></h4><p>電気料金の値引きは物価の数字を押し下げますが、同じ手取りで買える量は増えるので消費を支える側にも働き、電気を使う企業の費用も下がって本業の利益を支えます。<li><h4><a href="#/discovery/pension">年金の現金要求が、社債売りを経て借入金利に届く場合</a></h4><p>年金の運用側で、保有に不利な金利の変化で損失が出ると、期限付きの追加出資要求（追加のお金を出すよう求められること）から解約と社債売却へ進み、期限内の買い手が吸収できなければ金利の上乗せ（利回り差）が広がって企業の借入金利を押し上げます。<li><h4><a href="#/discovery/insurer">生保が国債を買っても、償還が上回れば残高は減る</a></h4><p>生命保険会社が国債を買っても、同じ期間の償還元本（戻ってくる元本）が買い越しを上回れば円債の保有残高は減り、買う年限は保険金の支払時期に合わせるため、買ったという事実だけではその年限の利回りの低下は決まりません。<li><h4><a href="#/discovery/breadth">上がった会社の方が多くても、日経平均は下がることがある</a></h4><p>上がった会社の数が多くても、指数への寄与額（その銘柄が日経平均を動かした金額）の大きい銘柄の下げの合計が他の銘柄の上げを上回れば、日経平均は下がります。</ul><h3>逆向きの力</h3><ul><li><h4><a href="#/discovery/crude">原油高の二つの顔</a></h4><p>原油高が続き、費用の増加を売値に上乗せする動きが広がれば、物価を押し上げて、中央銀行が利上げを続ける判断につながります。<li><h4><a href="#/discovery/ai">AIの両方向</a></h4><p>AIの利用で業務の効率が上がれば、同一品質の成果1単位当たりの人件費が減って利益が支えられ、AIへの投資需要は当面の需要を作ります。<li><h4><a href="#/discovery/cut">利下げでも株安</a></h4><p>利下げで評価に使う金利が下がっても、景気の悪化で利益予想の下げ幅の方が大きければ、株価は押し下げられる側に働きます。<li><h4><a href="#/discovery/guidance">会社が利益予想を増額しても、株価は下がることがある</a></h4><p>会社が利益予想を前回より増額しても、発表前のアナリスト予想集計（発表前に集めた予想）を下回れば投資家の利益見通しは下がり、株価を押し下げる側に働きます。<li><h4><a href="#/discovery/rate">利上げの利息は、借り手の負担であると同時に銀行の収益になる</a></h4><p>政策金利が上がって変動金利（見直しで変わる金利）の借入の支払額が増えると、借り手の負担と銀行の貸出収益は同時に増えますが、預金金利を引き上げて預金費用が増えれば銀行の利益の増加は相殺され、株式市場全体では、同じ予想利益に対する倍率が抑えられます。<li><h4><a href="#/discovery/premium">次の利上げ予想が弱まっても、長く貸すための上乗せが増えれば対象国の10年国債の金利は上がる</a></h4><p>次の利上げ予想が弱まっても、長く貸すための上乗せの増加が、政策金利の先行きが織り込まれた分の低下を上回れば、対象国の10年国債の金利は上がります。利益期待が同じなら株価の評価を押し下げ、新規調達と借換えの借入金利を重くする側に働きます。<li><h4><a href="#/discovery/diesel">軽油の採算が高いと、同じ精製工程で増えたガソリンが冬季の需要を上回って価格を押し下げることがある</a></h4><p>米国で軽油の精製採算（精製して得られる採算）が高く精製業者の稼働が増えると、同じ精製工程でガソリンの供給も増えます。冬季の需要を上回る分は在庫に積み上がり、ガソリンの価格と精製採算を押し下げる側に働きます。</ul><h3>時間差と帰還</h3><ul><li><h4><a href="#/discovery/reit">金利が評価額に届く速さと、賃料に届く速さの違い</a></h4><p>金利が上がると、市場で求められる収益率は政策見通しですぐに上がって、投資口の評価額を押し下げる側に働きます。<li><h4><a href="#/discovery/fxloop">為替を固定する費用の戻り</a></h4><p>ドル資産を持つ円の投資家が、ドルを円に戻す為替予約の費用が下がって実際に予約を増やすと、その需要自体が費用を押し戻します。条件がそろえば一周して戻る経路の型で、証明済みではありません。<li><h4><a href="#/discovery/wheat">小麦の政府売渡価格が平均で下がっても、薄力粉の業務用価格は上がることがある</a></h4><p>輸入小麦の政府売渡価格（政府が製粉会社へ売り渡す価格）が平均で下がっても、製粉会社が原料と加工・輸送費を見て用途別に決める業務用価格では、薄力粉の業務用価格が上がることがあります。家庭用製品と店頭の価格は、政府売渡価格と同じ向きとは限りません。<li><h4><a href="#/discovery/boj-etf">日銀のETF処分は、決めた日ではなく適用月から売りになり、売却益は後で国庫に届く</a></h4><p>日銀がETFの処分ペースの増額を決めても、実際の売りは適用月から始まります。投資口や株式の価格を押し下げるのは、売却の時点で買い注文が吸収しきれない場合です。売却益は決算の後、他の損益等が同じなら国庫納付金（国庫へ納めるお金）の一部になり、つなぎ国債の返済に充てられる場合があります。</ul><h2>記事</h2><h3>今日の材料と並べて読む（7話題）</h3><ul><li><h4><a href="#/article/4">中央銀行が利上げを決めた</a></h4><p>中央銀行が決める政策金利が上がり、銀行が調達費用の上昇を新規の貸出や変動金利（見直しで変わる金利）の見直しに反映すると、その借入では利息の負担が増えます。利息が増えて採算が合わなくなると、企業は借入金に依存する投資を先送りしやすくなります。<li><h4><a href="#/article/7">原油価格に上がる圧力がかかった</a></h4><p>原油価格に上昇圧力がかかると、米国では燃料と投入費の上昇を通じて物価の上振れが警戒されます。投資家が米国債により高い利回りを求めれば利回りが上がり、日本との金利差が広がれば円が安くなって、ドルで輸入する原油の円での輸入単価も上がります。<li><h4><a href="#/article/5">米国債の利回りが上がった</a></h4><p>米国債の利回りが上がり、日本国債の利回りの上昇がそれより小さい場合、米国と日本の金利差は広がります。ドルで運用する利息が増えるとドルを買って円を売る注文が増えて円が安くなり、ドル建ての単価が変わらなければ、ドルで輸入する品物の円での単価も上がります。<li><h4><a href="#/article/1">銅が上がった（金属の話）</a></h4><p>銅の基準価格が上がり、精錬費などの控除額（差し引く額）が変わらなければ、価格に連動する契約では銅製品の販売価格も上がります。その銅製品を使う製造業者では、同じ量を調達するための費用が増えます。<li><h4><a href="#/article/6">日銀が国債の買い入れを減らした</a></h4><p>日銀が国債の買い入れを減らし、減った分を民間の投資家が同じ価格で買わなければ、日本国債の価格に下押し圧力がかかり、利回り（国債の金利）には上昇圧力がかかります。予想分配金利回りが変わらなければ、その利回りと日本の10年国債の利回りの差は縮みます。<li><h4><a href="#/article/3">工場や建設で銅を使う見通しが弱まった</a></h4><p>製造、建設、電力投資で使う銅の量の見通しが減り、供給の見通しが同じ程度まで減らなければ、予想される需要に対して供給が上回ります。売り手が在庫を抱え、在庫を積み増す買い手やほかの用途の需要が余りを埋めなければ、売り手が在庫を減らすために販売価格を引き下げる動きが出て、銅価格には下落圧力がかかります。<li><h4><a href="#/article/2">金属の値段が上がった</a></h4><p>金属の基準価格が上がり、精錬費などの控除額（差し引く額）が変わらなければ、価格に連動する契約では製品の販売価格も上がります。その製品を使う部門では、同じ量を調達するための費用が増えます。</ul><h3>市場の仕組みとして読む（19話題）</h3><ul><li><h4><a href="#/article/8">天然ガスの値段が上がった</a></h4><p>天然ガスの調達価格が上がると、ガスを原料にするアンモニアの生産費用が増えます。販売価格が変わらなければ生産1単位当たりの採算が悪化し、生産を止める方が有利な水準になれば生産を減らす工場が出て、同じ輸入先へ供給できる窒素肥料の量が減ります。供給が減ると、窒素肥料の価格に上がる圧力が強まります。<li><h4><a href="#/article/15">米国のLNG液化設備が止まった</a></h4><p>米国のLNG液化設備が止まり、他の基地が輸出の穴を埋めきれなければ、米国内のガス価格に下押し圧力がかかり、同じ輸入先へ届く米国産液化天然ガス（LNG）が減って、その輸入地域のガス価格には上向きの圧力がかかります。輸入先のアンモニア工場では生産費用が増え、米国の工場では原料費が下がります。<li><h4><a href="#/article/16">天然ガスが高くなって石炭火力が増えた</a></h4><p>同じ系統・同じ時間帯で天然ガスの調達価格が上がり、ガス火力の費用が石炭火力の費用を上回って発電の順位が実際に逆転すると、石炭火力の発電量が増えます。同じ電力量でも石炭火力はガス火力より二酸化炭素の排出が多いため、排出枠を追加で買う必要量が増え、排出枠の価格に上向きの圧力がかかります。<li><h4><a href="#/article/22">航路を迂回することになった</a></h4><p>対象の船社・航路に安全上の制約がかかり航路を迂回すると、航海距離と日数が増えます。同じ期間に運べる量が減れば、荷量と競争が同じ場合、スポット貨物運賃に上向きの圧力がかかります。部材の工場到着も遅れ、在庫と代替で補えなければ、工場で生産できる製品の数量が減ります。<li><h4><a href="#/article/9">建物の保険料が上がった</a></h4><p>建物の保険料が上がり、テナントなどに負担してもらう分が変わらなければ、所有者が自分で負担する保険費用が増え、物件の純賃料収入（費用を差し引いた賃料収入）が減ります。純賃料収入（費用を差し引いた賃料収入）が減ると担保評価額が下がり、担保の価値に対する借入残高の比率が上がって、満期の元本を借り換えで賄いにくくなります。<li><h4><a href="#/article/17">大きな損失で再保険の引受余力が減った</a></h4><p>大きな損失で自己資金が減り、同じリスク条件で追加の引受に使える余力が実際に拘束されると、同じ危険・同じ補償条件の新規再保険の要求価格が上がります。元受会社が同じ補償量で更新を契約すれば再保険費が増え、契約更新の時期を経て物件の保険料に増加が届きます。<li><h4><a href="#/article/10">ホテルを訪れる旅行客が減った</a></h4><p>ホテルを訪れる旅行客が減り、国内客などほかの客層の予約で埋まらなければ、そのホテルで実際に売れる客室の泊数が減ります。運営損益に連動する契約ではホテルが支払う変動賃料の部分が減り、固定部分やほかの収入で埋まらなければ、物件を持つ側の純賃料収入（費用を差し引いた賃料収入）が減ります。<li><h4><a href="#/article/20">建築費が上がった</a></h4><p>同じ地域・同じ用途で建築の実費が増え、期待賃料や売却価値が変わらなければ、新設計画の期待採算が下がります。計画が延期・中止され、既着工分や補助で埋まらなければ、将来期に供用される新規の床が減ります。空室の余力が減り、借主の支払余力と交渉があれば既存物件の単位賃料が上がり、賃貸収入と分配の原資が増えます。<li><h4><a href="#/article/21">電力の接続待ちでデータセンターの新設が遅れた</a></h4><p>新設データセンター案件で系統接続（電力の系統につなぐこと）を得るまでの期間が延び、代替電源や既存の受電枠が間に合わなければ、営業稼働できる時点が遅くなります。他社の供給や需要減で埋められなければ稼働可能枠が不足し、支払余力を伴う入居希望があれば新規・更新契約の利用料が上がって、既存施設の賃貸収入が増えます。<li><h4><a href="#/article/18">低い固定金利を捨てられない家計が増えた</a></h4><p>低い固定金利（契約の間変わらない金利）で借りている家計は、新しく提示される固定ローン金利が上がると、住み替えで借り直す追加の資金費用が増えます。住み替えを控える世帯が増え、買手が売手を上回る市場では買手と売手の比率が上がり、賃貸に残る世帯が増えます。空室や新供給で吸収できなければ新規・更新の賃料が上がります。<li><h4><a href="#/article/19">住宅ローンを借り換えた</a></h4><p>同じ借手に実際に提示される固定ローンの借換え金利が下がり、同じ元本・同じ残期間で借換えを実際に完了すると、毎回の元利支払額（元本と利息を合わせた支払額）が減り、その家計が他の用途に使える現金が増えます。増えた現金を当期の財・サービスに実際に支出すれば、その家計の消費支出が増えます。<li><h4><a href="#/article/12">社債とCDSの取引コストが上がった</a></h4><p>社債と信用保護（CDS）を合わせて買う取引では、資金費用が増えると、費用を差し引いた後に残る収益が減ります。続ける価値が解消費用を下回れば取引は縮み、社債の売りが吸収されなければ価格が下がって利回りの上乗せ幅が広がり、信用保護の料率は下がります。<li><h4><a href="#/article/13">ローンが低格付けに落とされた</a></h4><p>ローンが低格付けに落とされ、契約で認められた上限を超えると、超えた分は担保の計算で額面より低く評価され、担保として数えられる額が減ります。担保比率（担保として数えられる額の割合）が契約の基準を下回ってテストが不合格になると、下の階層へ回る分は上の階層の返済に振り替えられます。<li><h4><a href="#/article/14">先物の証拠金が引き上げられた</a></h4><p>先物の証拠金（取引を維持するために必要なお金）が引き上げられ、余っている担保や追加の資金で増えた必要額を埋められなければ、現物の買いと先物の売りを組み合わせた取引で維持できる量は減ります。縮める過程で米国債の売りが増え、買い手や中央銀行の買い入れで吸収しきれなければ、米国債の価格に下がる圧力がかかります。<li><h4><a href="#/article/23">ETFが売られた</a></h4><p>個別のETFに売り注文が出ても、そのETFをそのまま保有する別の買い手がいれば、中身の株は売られません。中身の株が売られるのは、ETFの価格が株の束より安くなり、費用を引いても価格差が残る買いが入って、交換で株の束を受け取った側が新たに売る場合です。<li><h4><a href="#/article/24">円を借りて米株を持つ側が縮小した</a></h4><p>円で借りてドル資産を持つ側では、円金利の上昇で利払いが増え、採算が悪化してリスクの枠を超えると、保有を縮小する場合があります。米株の値下がりで担保の維持条件に触れ、追加担保を出せない場合も同じです。米大型株の現物を売れば米株への売り注文が増え、返済のためにドルを売って円に戻す分はドル売り・円買いになります。<li><h4><a href="#/article/25">予想外に重い関税が発表された</a></h4><p>予想外に重い関税が発表されると、日本の金利には年限で逆向きの力がかかります。海外需要の下振れ懸念から次の利上げが遠のくとの見方が広がれば、10年国債の利回りには下押しの側に働きます。一方、価格変動が拡大して長期債を持てる金利リスクの余裕が減り、取引の解消が30年付近の追加売りになれば、利回りには上昇圧力がかかります。<li><h4><a href="#/article/0">燃料用に大豆油を買う動きが強まった</a></h4><p>大豆油の価格が上がると、大豆を加工して油を生産する工場の利益が増えます。利益が増えた工場は、大豆の処理量を増やしやすくなります。同じ値上がりでも、大豆油を買う燃料メーカーにとっては調達価格の上昇です。原料の大豆を売る生産者や集荷業者にとっては、工場の買い入れが増える話になります。ただし、工場が供給圏から買い入れる量が増えるのは、在庫や輸入、ほかの地域からの調達では追加分をまかなえない場合に限ります。その先も話は続くが、遠くなるほど影響は薄くなり、ほとんど関係なくなる。<li><h4><a href="#/article/11">大豆を加工して油を生産する工場の利益が増えた</a></h4><p>大豆を加工して残る差額が増えると、工場は大豆の処理量を増やしやすくなります。処理量が増えると副産物の大豆粕が増えて、その価格は下がります。</ul><h2>専門経路（56本）</h2><ul><li><h3><a href="#/articles/expert-0">原油：供給不安・先物・在庫取引</a></h3><p>供給が途絶える恐れが強まると原油価格に上昇圧力がかかり、先物の売値が保管などの費用を上回れば現物を買って保管する取引が増えて在庫が増える。<li><h3><a href="#/articles/expert-1">建玉：総数と参加者の差引残高</a></h3><p>先物の総建玉の増減と、特定の参加者区分の買いと売りの差の増減は、別の数字である。<li><h3><a href="#/articles/expert-2">金利：非金融企業の資産と負債</a></h3><p>金利が上がると、資産から受け取る利息と負債に払う利息は、契約が切り替わる速さの違いで、利益へ届く時期がずれる。<li><h3><a href="#/articles/expert-3">輸出単価・原油価格・交易条件</a></h3><p>輸出価格の値上がりは交易条件を上げ、輸入価格の値上がりは交易条件を下げる。<li><h3><a href="#/articles/expert-4">ガンマ・ヘッジと売りの連鎖</a></h3><p>株価が下がったとき、オプション帳簿のガンマが負なら売りが下げを強める方向に働き、正なら買いが下げを支える方向に働く。<li><h3><a href="#/articles/expert-5">商社の追証から現物供給へ</a></h3><p>原油在庫の評価額が上がっていても、売り先物の現金精算が先に必要になれば、商社は品物を届ける資金に詰まる。<li><h3><a href="#/articles/expert-6">米国債・IRSから通貨ベーシスへ</a></h3><p>米ドルのスワップスプレッドが縮むと、欧州の発行体によるドル債発行と通貨交換が減り、ドルの供給を通じて為替ヘッジの費用が上がる。<li><h3><a href="#/articles/expert-7">国債仲介とドル調達の分岐</a></h3><p>国債の供給が増えても、仲介業者が買い在庫を抱える場合はドル供給が圧迫され、売り在庫が減る場合は枠が空いて逆に働く。<li><h3><a href="#/articles/expert-8">国債供給から欧州の債券配分へ</a></h3><p>国債供給を受け止める負担は、ドル債発行と通貨交換を通じて、外国債への配分を減らす方向に届く。<li><h3><a href="#/articles/expert-9">投資口の買戻しと物件市場</a></h3><p>1口当たりの純資産を増やす買戻しでも、借入れの余地と物件取得は減り、1口当たりの分配原資は資金コスト次第で逆にも動く。<li><h3><a href="#/articles/expert-10">債券調達と借換え</a></h3><p>債券で調達できる入口が広がると、増資の代わりになる一方で利息負担が増え、同額の借換えでは期限を延ばせる。<li><h3><a href="#/articles/expert-11">ETPの倍率調整と追証</a></h3><p>対象の先物が上がると、買い型の上場商品は買い増し、売り型は売り持ちを減らす買い戻しとなり、両方が同じ先物の買いへ集まる。<li><h3><a href="#/articles/expert-12">限月入替から原油在庫へ</a></h3><p>先物の限月入替えは、近い月の売りと遠い月の買いを生み、遠い月の売値が保管などの費用を上回れば現物の保管と在庫増へつながる。<li><h3><a href="#/articles/expert-13">ドルと第三国間の貿易</a></h3><p>二国間の為替が変わらなくても、両通貨がドルに対して同じだけ下がり、価格がドルで固定されていれば、輸入品の自国通貨建て単価が上がって需要が減る。<li><h3><a href="#/articles/expert-14">ドルと輸出者の単価・費用</a></h3><p>自国通貨が安くなると、1単位当たりの売上の換算額と輸入投入費がともに増え、単位当たりの差額と総利益は別に動く。<li><h3><a href="#/articles/expert-15">貿易と銀行資金の循環</a></h3><p>ドルで払うための預金需要が増えると、ドル調達の費用上の優位が強まり、輸出者がドル価格固定を選ぶ誘因が強まって、将来必要なドル額へ戻る。<li><h3><a href="#/articles/expert-16">外貨の不整合と実物仕入</a></h3><p>安いドル資金で借りても、収入が自国通貨のままなら、自国通貨安と担保の追加差入れで現金不足となり、仕入や資産売却へ届く。<li><h3><a href="#/articles/expert-17">ガスから肥料と翌作期へ</a></h3><p>天然ガスが高くなると、アンモニア工場の操業が減って窒素肥料の価格が上がり、農場の投入が減って収穫期の作物価格へ届く。<li><h3><a href="#/articles/expert-18">ガス・石炭・排出枠</a></h3><p>ガスが高くなると石炭火力が増えて排出枠の価格が上がり、その排出枠の値段が炭素費用込みではガス火力を有利にしてガス需要へ戻る。<li><h3><a href="#/articles/expert-19">LNG停止と地域別の肥料採算</a></h3><p>米国の液化設備が止まると、米国内のガス価格には下押し、輸入先のガス価格には上向きの圧力がかかり、肥料の輸出を通じて両地域が再びつながる。<li><h3><a href="#/articles/expert-20">LNG差益と契約全体の採算</a></h3><p>1つの貨物で差益が出ても、既存契約を含む双方の採算が悪化すれば、仕向地の変更は合意できる量が減る。<li><h3><a href="#/articles/expert-21">航海日数・船腹・LNG採算</a></h3><p>迂回で航海が長くなると、船の時間と引き渡せる熱量を通じて、液化天然ガスの仕向地ごとの採算が変わる。<li><h3><a href="#/articles/expert-22">船主・借船者・荷主の分岐</a></h3><p>同じ船賃の変化でも、船主の改定契約の収入と、固定で借りている側の転貸収支、荷主の投入費は別々に動く。<li><h3><a href="#/articles/expert-23">年金・スワップ・担保の循環</a></h3><p>長期国債の利回りが急に上がると、年金全体の財務状態は改善しても、担保の追加差入れに迫られた運用は国債を売り、価格下落へ戻る。<li><h3><a href="#/articles/expert-24">別会計・期限・レポ返済</a></h3><p>親の年金に資産があっても、承認と送金が担保の期限に間に合わなければ、運用側は換金売りを迫られる。<li><h3><a href="#/articles/expert-25">米国債の現物・先物裁定</a></h3><p>証拠金（取引を維持するために必要なお金）や借換資金が拘束すると、現物買い・先物売りの裁定は縮み、現物は売り・先物は買い戻しに分かれて価格差が広がる。<li><h3><a href="#/articles/expert-26">裁定の資金と通貨ヘッジ</a></h3><p>裁定の資金不足で米国債の売りが仲介業者の買い在庫を拘束すると、合成ドル供給の枠が減って通貨ヘッジの費用へ届く。<li><h3><a href="#/articles/expert-27">CLOの担保テストと現金配分</a></h3><p>ローンの格下げで担保テストに落ちると、上位の後に支払われる側（劣後）への現金は減り、超過利息と元本回収金は上位ノートの返済へ回る。<li><h3><a href="#/articles/expert-28">CLOの共通保有とローン売却</a></h3><p>一つのローンの格下げは、同じローンを持つ別の組成商品の制約を通じて、別ローンの売却と価格下落へ届く場合がある。<li><h3><a href="#/articles/expert-29">CLOから銀行の裁定融資へ</a></h3><p>組成商品の再投資と発行が滞ると、引受銀行の在庫と倉庫融資の返済が遅れ、同じ銀行の担保融資枠を通じて別の裁定へ届く。<li><h3><a href="#/articles/expert-30">CDSと社債の価格差と裁定</a></h3><p>資金費用が増えて社債買い・保護買いの建玉を縮めると、社債売却と保護買いの解消が同じ負の価格差をさらに広げる。<li><h3><a href="#/articles/expert-31">MBSのオプション移転と金利への帰還</a></h3><p>借換え金利が上がると期限前返済が遅くなって住宅ローン証券の金利リスクが増え、延長リスクへの備えを買っても、そのリスクはオプションの売り手へ移る。<li><h3><a href="#/articles/expert-32">金利低下とローン管理権の資金制約</a></h3><p>借換え金利が下がって期限前返済が速くなると、ローン管理権の評価額が下がり、管理会社の担保融資が締まる場合がある。<li><h3><a href="#/articles/expert-33">借換えの月払と初期現金の逆方向</a></h3><p>借換えが完了すると毎回の支払いは減るが、決済日に自己資金を払い込む場合は、その日の手元資金は減る。<li><h3><a href="#/articles/expert-34">固定ローンと中古供給と建材需要</a></h3><p>提示金利が上がると住み替えが減り、買手が多い市場では住宅価格を下支えする方向に働く。<li><h3><a href="#/articles/expert-35">住宅の売買難と賃貸NOIと消費</a></h3><p>住み替えが減って賃貸に残る世帯が増えると、賃貸需要と賃料が上がり、物件の純収入へ届く場合がある。<li><h3><a href="#/articles/expert-36">再保険の資本と留置担保と価格</a></h3><p>損失がなくても、請求の不確実性で担保を返せなければ、再保険の引受余力（追加で引き受けられる余力）が減って次の補償の要求価格が上がる。<li><h3><a href="#/articles/expert-37">災害債券と支払期限の資金</a></h3><p>災害の損害、支払いが始まる条件の確認、投資家の損失、発行した側への入金は、同じ時点には起きない。<li><h3><a href="#/articles/expert-38">連続災害と共有補償と再填補</a></h3><p>補償を一度使えば、後続の損害に使える残りの補償は減り、再填補の権利を行使して追加保険料を払わない限り同じ額は残らない。<li><h3><a href="#/articles/expert-39">保険料から住宅審査とMBSとスワップ</a></h3><p>災害の保険費用が上がると、保険料込みの返済負担が審査の条件を満たしにくくなり、完了する借換えと期限前返済が減って金利ヘッジへ届く。<li><h3><a href="#/articles/expert-40">保険料とテナントと借換え</a></h3><p>保険費が増えたとき、貸主が負担すれば物件の純賃料収入（費用を差し引いた賃料収入）と担保評価が下がって借換えが難しくなり、テナントが負担すればテナントの利益が減る。<li><h3><a href="#/articles/expert-41">現物の値上がりと追証と銀行融資</a></h3><p>商品在庫の評価額が上がっていても、売り先物の追加証拠金（取引を維持するために必要なお金）は当日に必要になり、資金不足が続けば価格ヘッジと物理的な引渡しが減る。<li><h3><a href="#/articles/expert-42">先物から店頭へ移す担保と銀行リスク</a></h3><p>先物ヘッジを銀行との店頭取引へ移すと顧客の担保は軽くなるが、銀行側の追加証拠金（取引を維持するために必要なお金）と信用リスクは残る。<li><h3><a href="#/articles/expert-43">担保節約と相殺と残る地域・限月差</a></h3><p>担保を節約する方法には、同一清算の相殺で同じヘッジを保つ道と、別の地域や短い限月で代替して精度を落とす道がある。<li><h3><a href="#/articles/expert-44">ガスとコーンから副産物と飼料へ</a></h3><p>ガスやコーンの費用でエタノールの操業が減ると、副産物の飼料が減って、代替のコーンと大豆粕の購入需要が増える。<li><h3><a href="#/articles/expert-45">燃料原料需要と飼料代替の反対作用</a></h3><p>エタノールの処理量が増えると、原料コーンの購入需要が増える一方で、戻る副産物が飼料のコーンと大豆粕の需要を減らす。<li><h3><a href="#/articles/expert-46">燃料用大豆油と同時に増える大豆粕</a></h3><p>燃料用の大豆油の需要が増えて処理量が増えると、同時に生まれる大豆粕が増えてその価格が下がり、加工差額を押し戻す。<li><h3><a href="#/articles/expert-47">大豆処理の買入と基差と翌作期の面積</a></h3><p>地域の大豆買入が増えて現物価格と先物価格の差が上がり、窒素費も上がると、次の作付けはコーンより大豆へ寄る方向に働く。<li><h3><a href="#/articles/expert-48">加工採算と先物ヘッジと基差の残り</a></h3><p>現物の加工差額が改善しても、既存の大豆買い・製品売りの先物組合せには精算現金の支払いが生じる場合がある。<li><h3><a href="#/articles/expert-49">建築費から既存物件の賃料と分配原資へ</a></h3><p>建築費が上がると新設計画の採算が下がって将来の新規供給が減り、既存物件の賃料と分配の原資が増える方向に働く。<li><h3><a href="#/articles/expert-50">旅行需要からホテルと投資口の契約へ</a></h3><p>対象客層の旅行需要が減ると、販売客室泊数と宿泊部門売上が減り、変動賃料と物件の純賃料収入（費用を差し引いた賃料収入）が減る。<li><h3><a href="#/articles/expert-51">電力待ちが新設を遅らせ、既存DCの賃料へ届く条件</a></h3><p>系統接続（電力の系統につなぐこと）の待ち時間が延びると新設の稼働が遅れ、既存施設の利用料と賃貸収入が上がる方向に働く。<li><h3><a href="#/articles/expert-52">GPU高密度化の冷却投資とガス自家発電の現金負担</a></h3><p>ラックの電力密度が上がると、冷却・給電の設備投資とガス自家発電の費用が増え、施設の現金の余力が減る。<li><h3><a href="#/articles/expert-53">学習用途の地方立地と工場転用が供給へ合流する</a></h3><p>通信遅延の制約が緩い用途では別地域の立地が候補になり、既存の受電枠と建物の転用と合わせて、実際に稼働できる設備が増えて供給不足が和らぐ。<li><h3><a href="#/articles/expert-54">低LTVや第一順位だけでは決まらない回収損失</a></h3><p>債権の回収額は、換金資金、配分前に引く費用、先に払う請求、競合する請求、受取の遅れで決まり、担保比率の低さや順位だけでは決まらない。<li><h3><a href="#/articles/expert-55">回収仮定からCDSの評価と担保、裁定の資金負担へ</a></h3><p>回収率の仮定が下がると、信用保護の料率と買い手の前払いが増え、裁定の資金費用が増えて建玉を縮める方向に働く。</ul><h2>つながりの話（42件）</h2><ul><li><h3><a href="#/map/guide/ch_prices_policy">物価・景気から政策判断へ</a></h3><p>会合は、広がって続く物価の上昇圧力と一時的な要因を分け、情報とリスクを総合して政策の方針を決めます。<li><h3><a href="#/map/guide/ch_policy_markets">政策の実施・情報・期待から市場へ</a></h3><p>政策の実施と予想の変化は別で、株価指数へは構成銘柄と加重方法に従って寄与します。<li><h3><a href="#/map/guide/ch_credit_activity">信用・借入と投資から景気へ</a></h3><p>金融市場の変化が実体へ届くかどうかは条件次第で、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_fx_prices">日米の相対条件と為替・輸入費</a></h3><p>他の通貨需要が同じなら、ドル保有需要の増加はドル円を押し上げる側に働きます。<li><h3><a href="#/map/guide/ch_income_demand">価格と家計の購買力・消費</a></h3><p>価格水準と前年比、家計の所得の分布を分けて見ても、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_profit_equities">売上・費用・利益から株価指数へ</a></h3><p>利益に掛ける倍率の前提が同じなら、指数の予想利益の増加は評価計算の水準を上げます。<li><h3><a href="#/map/guide/ch_fiscal_real">税・移転・政府購入から需要へ</a></h3><p>税・移転・政府購入は段階と対象で分かれ、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_public_funding">政府の調達と長期金利</a></h3><p>政府調達の年限と民間の吸収を見て、10年債に固定した需給判断を10年利回りへ対応させます。<li><h3><a href="#/map/guide/ch_AI">AIの需要・供給・利益と政策</a></h3><p>AIの設備需要と将来の供給能力は別の経路で、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_REIT">賃料契約・借換えと不動産収益</a></h3><p>同じ将来分配でも、高い市場で求められる収益率で割り引くと投資口の評価は下がる側に働きます。<li><h3><a href="#/map/guide/ch_liquidity">担保・期限別現金・売却と買い手</a></h3><p>同じ10年債の将来支払いが同じなら、価格の低下は利回りの上昇に対応します。<li><h3><a href="#/map/guide/ch_logistics">航路・輸送力から企業利益と指数</a></h3><p>航路の制約は運賃・費用・在庫を通じて届き、倍率の前提が同じなら予想利益の増加は評価水準を上げます。<li><h3><a href="#/map/guide/ch_copper">銅の需要・製錬・下流企業</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_term_premium">長く貸すための上乗せと株価・投資・消費</a></h3><p>長く貸すための上乗せも、10年国債の利回りを動かします。<li><h3><a href="#/map/guide/ch_boj">日銀の国債買入れと長期金利</a></h3><p>買入額は保有の増加の一項目で、償還なども含めて日銀の保有の差し引きが決まります。<li><h3><a href="#/map/guide/ch_jp_equity">日経平均とTOPIXを動かす銘柄</a></h3><p>指数は各銘柄の寄与を合わせて決まり、他の銘柄の動きで逆転し得ます。<li><h3><a href="#/map/guide/ch_guidance">円相場と企業業績、株価に織り込まれた期待</a></h3><p>会社の増額と事前予想との差は別で、前回の会社予想を引いて増減額を確認します。<li><h3><a href="#/map/guide/ch_relative">予想を超えても売られるとき</a></h3><p>個別株の変化率から同じ期間のTOPIXの変化率を引いたものが、相対的な強さです。<li><h3><a href="#/map/guide/ch_release">物価と金融政策の発表が重なった日</a></h3><p>政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分の上昇は、10年国債の利回りを押す側に働きます。<li><h3><a href="#/map/guide/ch_fx61">円高を金利だけで説明できるか</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_pc62">円高は売値と利益、日銀にどう届く？</a></h3><p>円ベースの輸入物価の前月比から契約通貨ベースの前月比を引いた差で、為替の分を見ます。<li><h3><a href="#/map/guide/ch_ws63">賃上げで日銀は利上げに近づく？</a></h3><p>対応する物価指数が同じなら、名目賃金の増加は物価を差し引いた賃金の増加に入ります。<li><h3><a href="#/map/guide/ch_au64">日銀が据え置いても10年と30年で動きが違うのは？</a></h3><p>応札倍率の低下と価格差の拡大がそろえば、国債入札の買いが弱い可能性を点検します。<li><h3><a href="#/map/guide/ch_rp65">金利上昇で利益が増えるのは誰？ 株価にはどう響く？</a></h3><p>銀行と借り手の収支は別々に動き、投資口の数が同じなら分配総額の増加で1口当たり分配金は増えます。<li><h3><a href="#/map/guide/ch_cv66">物価の発表で、誰が何の予想を変えた？</a></h3><p>物価が下がりにくいとみれば、利下げを遅く、利上げを早く予想する余地が生まれます。<li><h3><a href="#/map/guide/ch_mw67">予想通りの政策でも市場が動くのは？</a></h3><p>予想通りでも次の見通しが変われば、政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分が動き、10年利回りを押します。<li><h3><a href="#/map/guide/ch_yb68">円相場は家計と企業にどう響く？</a></h3><p>輸入原価と海外売上は別々に動き、倍率の前提が同じなら予想利益の増加は評価水準を上げます。<li><h3><a href="#/map/guide/ch_ib69">上がった会社の方が多いのに日経平均は下落？</a></h3><p>日経平均の騰落率（上がり下がりの割合）は前日終値に対する変化率で見ます。<li><h3><a href="#/map/guide/ch_ut70">米半導体株の動きは翌日の東京にどこまで残る？</a></h3><p>米半導体の相対的な強さを、日本の始値と照らして見ます。<li><h3><a href="#/map/guide/ch_bs71">日銀が売ると株も不動産投信も下がる？</a></h3><p>発表と売却は別で、実施時点からETFの年間処分ペースが切り替わります。<li><h3><a href="#/map/guide/ch_et72">ETFが売られたら中身の株まで売られる？</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_vc73">同じ年末でも各社の見方はどこから分かれる？</a></h3><p>正の予想利益が同じなら、利益に掛ける倍率を高く置くほど評価水準は上がります。<li><h3><a href="#/map/guide/ch_iw74">株高でも株安でも投資口は売られる？ 指数予想の期限は？</a></h3><p>対象週の日中の高値・安値を、事前の予想幅と比べます。<li><h3><a href="#/map/guide/ch_fr75">投資口を売って株を買ったといえる？</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_fa76">投信の純資産減少は投資口の売りに届く？</a></h3><p>進む向きの結論は出ていません。<li><h3><a href="#/map/guide/ch_ce77">米物価と金利が落ち着いても日米株が下がるのはなぜ？</a></h3><p>物価の新しい情報で、市場が先の政策金利の先行きを見直し得ます。<li><h3><a href="#/map/guide/ch_wo78">次の会合の見方はいつ変わった？</a></h3><p>発表前の予想と新しい資料を分け、政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分の上昇は10年利回りを押します。<li><h3><a href="#/map/guide/ch_cr79">米雇用と円高、日米株の下げはどうつながる？</a></h3><p>次の一回の変更幅と、その後の会合の見通しは分けて扱います。<li><h3><a href="#/map/guide/ch_ih80">生保が国債を買っても残高が減る？</a></h3><p>為替を固定する負担が下がれば、円から見た外債の相対的な利回りは上がります。<li><h3><a href="#/map/guide/ch_jt81">10年金利が下がっても30年は上がる？</a></h3><p>年限ごとの需給は別で、政策金利の先行きが織り込まれた（すでに予想されていた分が入った）分の上昇は10年利回りを押します。<li><h3><a href="#/map/guide/ch_ta82">米国の関税で日米の物価と株はどう変わる？</a></h3><p>関税は輸入する国の店頭価格と輸出する国の投資へ別々に届き、最後は会合が情報とリスクを総合して方針を決めます。<li><h3><a href="#/map/guide/ch_pv83">速報の賃上げは消費や利上げにつながる？</a></h3><p>速報と改定は分けて見て、最後は会合が情報とリスクを総合して方針を決めます。</ul><h2>一周して戻る話（4本）</h2><ul><li><h3><a href="#/map/loop/core_loop_interest_demand">利上げが借入と投資を通じて物価へ戻る場合</a></h3><p>広がって続く物価の上昇圧力が引き締めの決定に進み、借入金利と実質的な借入負担が上がれば、企業・住宅投資を抑え、価格圧力を弱める向きで出発点へ戻ります。条件がそろえば一周して戻る型で、証明済みではありません。<li><h3><a href="#/map/loop/core_loop_expectations_equity">予想外の引き締めが株価と消費を通じて物価へ戻る場合</a></h3><p>広がって続く物価の上昇圧力を受け、決定・説明の予想外の部分が引き締め方向に進めば、政策金利の先行きと10年国債の金利が上がり、利益期待が同じなら株価の評価を押し下げ、保有資産と消費を通じて価格圧力を弱める向きで戻ります。条件がそろえば一周して戻る型で、証明済みではありません。<li><h3><a href="#/map/loop/core_loop_fx_cost">日本の政策予想が円と輸入費用を通じて物価へ戻る場合</a></h3><p>日本の物価の上昇圧力を受けて日銀の政策金利の先行きの見込みが上がり、米国側が同じなら日米の差（米国−日本）が縮んで円を持ちたい側に寄せ、ドル円が下がる側に進めば、固定していない輸入費用が軽くなり、売値への上乗せを弱める向きで戻ります。条件がそろえば一周して戻る型で、証明済みではありません。<li><h3><a href="#/map/loop/ih80_hedging_feedback">為替を固定する費用が下がって予約が増えると、費用が戻る場合</a></h3><p>ドル資産を持つ円の投資家が為替予約の費用低下で予約を増やし、仲介能力が限られれば、ドル売り・円買いの予約需要が先渡し条件への上乗せを広げ、費用を押し戻す向きで戻ります。条件がそろえば一周して戻る型で、証明済みではありません。</ul><h2>全体図</h2><p>8つの領域、914項目・965関係・539経路。つながりの話（案内）42件と、一周して戻る話（帰還経路）4本があります。帰還経路は条件がそろえば一周して戻る型で、証明済みではありません。専門経路は56本です。</p></section><!--static-index:end--></noscript></main>
+<nav class="bottomnav" id="bottomnav" aria-label="主要"></nav>
+<dialog class="dialog" id="branchdlg" aria-labelledby="branchtitle"></dialog>
 <script>
 (function(){var fe=document.querySelector("[data-freshness]");if(!fe)return;
 var m=fe.getAttribute("data-fetched").match(/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(!m)return;
@@ -413,18 +673,41 @@ if(p&&p.classList.contains("mappanel")&&window.__mapClear
 if(p){p.hidden=true;
 var dg=p.closest(".diagram");if(dg)dg.classList.remove("panel-open")}}
 });
-var NAV=[["#/","今日"],["#/discoveries","発見"],["#/articles","記事"],["#/map","全体図"],["#/forecasts","予想"],["#/other","その他"]];
-function renderNav(route){var day=newsDayLabel();
-$("#nav").className="wrap"+(day.length>6?" longdate":"");
-$("#nav").innerHTML=NAV.map(function(n){var on=(n[0]==="#/"&&route==="home")||(n[0]!=="#/"&&route===n[0].slice(2));
-var label=n[0]==="#/"?(day==="今日"?"今日":day.length>6?fetchedParts().y+"/"+fetchedParts().mo+"/"+fetchedParts().d:day):n[1];
-return '<a href="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':"")
-+(n[0]==="#/"?' aria-label="'+esc(day)+'のニュース"':"")+'>'+label+"</a>"}).join("");
+var NAV=[["#/","今日","today","home"],["#/news","ニュース","list","newslist"],["#/market","主要相場","chart","market"],["#/map","全体図","graph","map"]];
+var CURRENT_NAV_KEY="home",CURRENT_PAGE_KEY="home";
+function headerDateHTML(){
+var f=fetchedParts();
+var wd="日月火水木金土".charAt(new Date(Date.UTC(f.y,f.mo-1,f.d)).getUTCDay());
+var full=f.mo+"月"+f.d+"日（"+wd+"） "+(f.h<10?"0":"")+f.h+":"+(f.mi<10?"0":"")+f.mi;
+var short=f.mo+"/"+f.d+" "+(f.h<10?"0":"")+f.h+":"+(f.mi<10?"0":"")+f.mi;
+return '<span class="headdate" data-full="'+esc(full)+'" data-short="'+esc(short)+'">'+esc(window.innerWidth<=700?short:full)+"</span>"}
+function renderNav(route,page){
+CURRENT_NAV_KEY=route;CURRENT_PAGE_KEY=page||route;
+if(document.body)document.body.dataset.page=page||route;
+var dark=document.documentElement.hasAttribute("data-dark");
+var items=NAV.map(function(n){
+var on=route===n[3];
+return '<a href="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':"")+">"
++atlasIcon(n[2],18)+"<span>"+n[1]+"</span></a>"}).join("");
+$("#nav").innerHTML='<a class="brand" href="#/" aria-label="ニュースと市場のつながり">'+ATLAS_LOGO
++"<span>ニュースと市場のつながり</span></a>"
++'<nav class="topnav" aria-label="主要">'+items+"</nav>"
++'<div class="headactions">'+headerDateHTML()
++'<button type="button" class="ico" data-theme-toggle aria-label="'+(dark?"明るい表示にする":"暗い表示にする")+'">'
++atlasIcon(dark?"sun":"moon",20)+"</button></div>";
+var bn=$("#bottomnav");
+if(bn)bn.innerHTML=NAV.map(function(n){
+var on=route===n[3];
+return '<a href="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':"")+">"
++atlasIcon(n[2],22)+"<span>"+n[1]+"</span></a>"}).join("");
 syncNavHeight()
 }
-function syncNavHeight(){var nav=document.querySelector("nav");
-if(nav)document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px")}
+function syncNavHeight(){var nav=document.querySelector("header.top");
+if(nav)document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px");
+var d=document.querySelector(".headdate");
+if(d)d.textContent=window.innerWidth<=700?d.dataset.short:d.dataset.full}
 window.addEventListener("resize",syncNavHeight);
+
 function fitPlaceholders(){
 document.querySelectorAll("input[data-placeholder-short]").forEach(function(inp){
 if(!inp.dataset.placeholderFull)inp.dataset.placeholderFull=inp.placeholder;
@@ -921,7 +1204,7 @@ var hasSrc=Object.keys(pos).some(function(n){return !inDeg[n]&&outDeg[n]});
 var hasEnd=Object.keys(pos).some(function(n){return !outDeg[n]&&inDeg[n]});
 var note=noteOverride!==undefined?noteOverride:(ctx&&DIAGRAM_NOTES[ctx])||"";
 var legend=startNode?"太枠の項目が出発点です。最後の矢印はここに戻ります。"
-:(hasSrc&&hasEnd)?"太枠は出発点、赤茶の枠は到達点です。":"";
+:(hasSrc&&hasEnd)?"太枠は出発点、色の付いた枠は到達点です。":"";
 var aboveNote=opts.noteAbove&&note
 ?'<p class="small diagram-note above">'+esc(note)+"</p>":"";
 var belowNote=[opts.noteAbove?"":note,legend].filter(Boolean).join("");
@@ -1413,7 +1696,7 @@ if(focusPanel){
 var title=panel.querySelector(".nodepaneltitle");
 if(title)title.focus({preventScroll:true});
 var pr2=panel.getBoundingClientRect();
-var navh=(document.querySelector("nav")||{}).offsetHeight||50;
+var navh=(document.querySelector("header.top")||{}).offsetHeight||50;
 if(pr2.top>window.innerHeight-120)
 window.scrollBy(0,pr2.top-(window.innerHeight-160));
 else if(pr2.top<navh+4)window.scrollBy(0,pr2.top-navh-8);
@@ -1531,7 +1814,7 @@ function newsExtraHTML(n){var x=NEWS_EXTRA[n.id];if(!x)return "";
 return '<section class="strength"><h2>'+esc(x.title)+'</h2>'
 +x.paras.map(function(t){return "<p>"+esc(t)+"</p>"}).join("")
 +'<p class="small">出典：'+x.links.map(function(l){return '<a class="ext extsrc" href="'+esc(l[1])+'" target="_blank" rel="noopener" aria-label="'+esc(l[0])+'（外部サイト）">'+esc(l[0])+" ↗</a>"}).join("／")+"</p></section>"}
-var HOME_HERO={"id":"oracle-q2","headline":"Oracle、売上38％増でも資金負担は重い","concl":"AI需要が実際の売上に変わったことはAI・半導体株の買い戻しを支えますが、フリーキャッシュフロー244億ドルの赤字を外部資金で賄う間は、調達条件の悪化で投資計画が抑えられます。"};
+var HOME_HERO={"id":"oracle-q2","headline":"Oracle、売上38％増でも資金負担は重い","lead":"AI需要は売上に変わりましたが、資金調達の条件が悪くなると設備投資は鈍りやすくなります。","concl":"AI需要が実際の売上に変わったことはAI・半導体株の買い戻しを支えますが、フリーキャッシュフロー244億ドルの赤字を外部資金で賄う間は、調達条件の悪化で投資計画が抑えられます。"};
 function newsDateShort(n){var d=newsDate(n);
 var j=d.match(/（日本時間(\d{4}年\d+月\d+日\d+時\d+分)）/);
 if(j&&d.indexOf("日本時間")>0)return j[1].replace(/^\d{4}年/,"")+"（日本時間）";
@@ -1746,70 +2029,39 @@ return '<h2>次に確認すること</h2><p>'+esc(t)
 +'この日程は、この記事の要約・結論の中では確認できていません。</p>'
 +'<p class="sectionmore"><a href="#/" data-sec="home-checks">次に確認することへ →</a></p>'}
 var MARKET_FRAME=[
-{id:"ny_dow",group:"米国株",label:"NYダウ",value:"48,499.55ドル",change:"−494.33ドル（−1.01％）",note:"終値・ロイター"},
-{id:"sp500",group:"米国株",label:"S&P500",value:"6,984.58",change:"−81.59（−1.15％）",note:"終値・ロイター"},
-{id:"nasdaq",group:"米国株",label:"ナスダック総合",value:"23,308.75",change:"−279.21（−1.18％）",note:"終値・ロイター"},
-{id:"nikkei225",group:"日本株",label:"日経平均",value:"58,683円56銭",change:"+1,118円95銭（+1.94％）",note:"大引け・時事通信"},
-{id:"topix",group:"日本株",label:"TOPIX",value:"3,815.36",change:"+36.12（+0.96％）",note:"大引け・時事通信"},
-{id:"usdjpy",group:"為替",label:"ドル円",value:"161円79銭",change:"円は約0.27％安",note:"ロイター本文の値（幅は出典にありません）"},
-{id:"eurusd",group:"為替",label:"ユーロドル",value:"1.074ドル台",change:"−0.35％",note:"ロイター本文の値（幅は出典にありません）"},
-{id:"ust10",group:"長期金利",label:"米国10年債利回り",value:"4.855％",change:"−0.028ポイント",note:"ロイター本文の値"},
-{id:"jgb10",group:"長期金利",label:"日本10年債利回り",value:"2.535％",change:"+0.005ポイント",note:"新発10年385回債の終値利回り・共同通信"},
-{id:"wti",group:"商品",label:"WTI原油",value:"77.52ドル",change:"+0.32ドル（+0.4％）",note:"NYMEX 1月限の清算値、1バレル・ロイター"},
-{id:"ny_gold",group:"商品",label:"NY金",value:"3,689.60ドル",change:"−54.1ドル（−1.45％）",note:"COMEX 2月限の清算値、1トロイオンス・ロイター"}];
-function marketFrameHTML(){
-var h='<h2 class="mkthead" id="home-market">主要相場</h2>'
-+'<p class="small mktsub">12月14日時点、前営業日比。</p>'
-+'<div class="mktgrid">';
-var lastGroup=null;
-MARKET_FRAME.forEach(function(f){
-if(f.group!==lastGroup){h+='<h3 class="mktgroup">'+esc(f.group)+'</h3>';lastGroup=f.group}
-var dir=f.change.charAt(0)==="+"||f.change.indexOf("円安")>=0||f.change.indexOf("円は約")>=0?" up":(f.change.charAt(0)==="−"?" down":"");
-h+='<div class="mktcell" data-frame-id="'+esc(f.id)+'"><p class="mktname">'+esc(f.label)+'</p>'
-+'<p class="mktval">'+esc(f.value)+'</p>'
-+'<p class="mktchg'+dir+'">'+esc(f.change)+'</p></div>'});
-h+='</div>'
-+'<details class="mktdetails"><summary>時点の違い・出典・限月を確認する</summary>'
-+'<ul class="plainlist mktnotes">'+MARKET_FRAME.map(function(f){
-return '<li>'+esc(f.label)+'：'+esc(f.note)+'</li>'}).join("")+'</ul>'
-+'<p class="small mktfoot">出典：米国株・為替・米国10年債利回り・WTI原油・NY金は'
-+'<a class="ext" href="https://www.reuters.com/jp/opinion/WFUY6A2PERN5DPHVSEYAFOGGM4-2026-12-14/" target="_blank" rel="noopener">ロイター「ＮＹ市場サマリー（14日）」 ↗</a>'
-+'、日経平均・TOPIXは'
-+'<a class="ext" href="https://finance.yahoo.co.jp/news/detail/e0a4127d18b732fc15bc2de529b0938755e12c440c3" target="_blank" rel="noopener">時事通信「東京市場サマリー（14日）」 ↗</a>'
-+'、日本10年債利回りは'
-+'<a class="ext" href="https://news.yahoo.co.jp/articles/926caceb8b8ef4c57b1edb196324b098fca0a90e" target="_blank" rel="noopener">共同通信「長期金利上昇2.535％」 ↗</a>'
-+'です。為替と米国10年債利回りは、出典の本文に書かれた値で毎日そろえます。</p></details>';
-return h}
+{id:"ny_dow",group:"米国株",label:"NYダウ",value:"48,499.55ドル",change:"−494.33ドル（−1.01％）",note:"終値・ロイター",value_num:48499.55,as_of:"2026-12-14"},
+{id:"sp500",group:"米国株",label:"S&P500",value:"6,984.58",change:"−81.59（−1.15％）",note:"終値・ロイター",value_num:6984.58,as_of:"2026-12-14"},
+{id:"nasdaq",group:"米国株",label:"ナスダック総合",value:"23,308.75",change:"−279.21（−1.18％）",note:"終値・ロイター",value_num:23308.75,as_of:"2026-12-14"},
+{id:"nikkei225",group:"日本株",label:"日経平均",value:"58,683円56銭",change:"+1,118円95銭（+1.94％）",note:"大引け・時事通信",value_num:58683.56,as_of:"2026-12-14"},
+{id:"topix",group:"日本株",label:"TOPIX",value:"3,815.36",change:"+36.12（+0.96％）",note:"大引け・時事通信",value_num:3815.36,as_of:"2026-12-14"},
+{id:"usdjpy",group:"為替",label:"ドル円",value:"161円79銭",change:"円は約0.27％安",note:"ロイター本文の値（幅は出典にありません）",value_num:161.79,as_of:"2026-12-14"},
+{id:"eurusd",group:"為替",label:"ユーロドル",value:"1.074ドル台",change:"−0.35％",note:"ロイター本文の値（幅は出典にありません）",value_num:1.0743,as_of:"2026-12-14"},
+{id:"ust10",group:"長期金利",label:"米国10年債利回り",value:"4.855％",change:"−0.028ポイント",note:"ロイター本文の値",value_num:4.855,as_of:"2026-12-14"},
+{id:"jgb10",group:"長期金利",label:"日本10年債利回り",value:"2.535％",change:"+0.005ポイント",note:"新発10年385回債の終値利回り・共同通信",value_num:2.535,as_of:"2026-12-14"},
+{id:"wti",group:"商品",label:"WTI原油",value:"77.52ドル",change:"+0.32ドル（+0.4％）",note:"NYMEX 1月限の清算値、1バレル・ロイター",value_num:77.52,as_of:"2026-12-14"},
+{id:"ny_gold",group:"商品",label:"NY金",value:"3,689.60ドル",change:"−54.1ドル（−1.45％）",note:"COMEX 2月限の清算値、1トロイオンス・ロイター",value_num:3689.6,as_of:"2026-12-14"}];
+var MARKET_LONGTERM={updated:"2026-12-15",series:{"ny_dow":{"unit":"ドル","decimals":0,"round_step":1000,"definition":"範囲はその年の終値の最小〜最大、点は年末終値です。配当を含まない価格指数です","extra":"2026年の年ごとの範囲は取得できていないため、図では今日の点だけを示しています","source":"Dow Jones Annual Returns（年末値は他の年末終値表とも一致を確認）","years":[[2015,15666.44,18312.39,17425.03],[2016,15660.18,19974.62,19762.6],[2017,19732.4,24837.51,24719.22],[2018,21792.2,26828.39,23327.46],[2019,22686.22,28645.26,28538.44],[2020,18591.93,30606.48,30606.48],[2021,29982.62,36488.63,36338.3],[2022,28725.51,36799.65,33147.25],[2023,31819.14,37710.1,37689.54],[2024,37266.67,45014.04,42544.22],[2025,37645.59,48731.16,48063.29],[2026,null,null,null]]},"sp500":{"unit":"","decimals":0,"round_step":100,"definition":"範囲はその年の終値の最小〜最大、点は年末終値です。配当を含まない価格指数です","extra":"2026年の年ごとの範囲は取得できていないため、図では今日の点だけを示しています","source":"S&P 500 Historical Prices（Yahoo Financeの日次終値の集計）","years":[[2015,1867.61,2130.82,2043.94],[2016,1829.08,2271.72,2238.83],[2017,2257.83,2690.16,2673.61],[2018,2351.1,2930.75,2506.85],[2019,2447.89,3240.02,3230.78],[2020,2237.4,3756.07,3756.07],[2021,3700.65,4793.06,4766.18],[2022,3577.03,4796.56,3839.5],[2023,3808.1,4783.35,4769.83],[2024,4688.68,6090.27,5881.63],[2025,4982.77,6932.05,6845.5],[2026,null,null,null]]},"nasdaq":{"unit":"","decimals":0,"round_step":1000,"definition":"範囲はその年の終値の最小〜最大、点は年末終値です。配当を含まない価格指数です","extra":"2020〜2025年の範囲は整数の概数です。2026年の年ごとの範囲は取得できていないため、図では今日の点だけを示しています","source":"年末値はSimianXの年次表、範囲はUXSの年次表","years":[[2015,4506.49,5218.86,5007.41],[2016,4266.84,5487.44,5383.12],[2017,5429.08,6994.76,6903.39],[2018,6192.92,8109.69,6635.28],[2019,6463.5,9022.39,8972.6],[2020,6860.67,12899,12888.28],[2021,12609,16057,15644.97],[2022,10213,15833,10466.48],[2023,10305,15099,15011.35],[2024,14510,20174,19310.79],[2025,15268,23958,23241.99],[2026,null,null,null]]},"nikkei225":{"unit":"円","decimals":0,"round_step":1000,"definition":"範囲はその年の終値の最小〜最大、点は年末終値です。配当を含まない価格指数です","extra":"2026年の年ごとの範囲は取得できていないため、図では今日の点だけを示しています","source":"JasenBaseの年次集計（年末値は株探の年次時系列と一致を確認）","years":[[2015,16795.96,20868.03,19033.71],[2016,14952.02,19494.53,19114.37],[2017,18335.63,22939.18,22764.94],[2018,19155.74,24270.62,20014.77],[2019,19561.96,24066.12,23656.62],[2020,16552.83,27568.15,27444.17],[2021,27013.25,30670.1,28791.71],[2022,24717.53,29332.16,26094.5],[2023,25716.86,33753.33,33464.17],[2024,31458.42,42224.02,39894.54],[2025,31136.58,52411.34,50339.48],[2026,null,null,null]]},"topix":{"unit":"","decimals":0,"round_step":100,"definition":"範囲はその年の終値の最小〜最大、点は年末終値です。配当を含まない価格指数です","extra":"2026年の年ごとの範囲は取得できていないため、図では今日の点だけを示しています","source":"JPX公式「Historical Index Value」（2025年末時点、終値ベース）で照合","years":[[2015,1357.98,1691.29,1547.3],[2016,1196.28,1552.36,1518.61],[2017,1459.07,1831.93,1817.56],[2018,1415.55,1911.07,1494.09],[2019,1471.16,1747.2,1721.36],[2020,1236.34,1819.18,1804.68],[2021,1791.22,2118.87,1992.33],[2022,1758.89,2039.27,1891.71],[2023,1868.15,2430.3,2366.39],[2024,2227.15,2929.17,2784.92],[2025,2288.66,3431.47,3408.97],[2026,null,null,null]]},"usdjpy":{"unit":"円","decimals":0,"round_step":1,"definition":"範囲は日次値の最小〜最大、点は年末の値です。過去の値はニューヨーク正午の仲値で、今日の値（ロイター本文）とは取り方が少し違います","extra":"今年の範囲は12月11日までの日次値と今日の値から作っています","source":"FRED DEXJPUS（原典はFRB H.10）。範囲は日次値から計算","years":[[2015,116.78,125.58,120.27],[2016,100.07,121.06,116.78],[2017,107.72,117.68,112.69],[2018,104.83,114.19,109.7],[2019,105.3,112.0,108.67],[2020,102.52,111.86,103.19],[2021,102.7,115.34,115.17],[2022,113.72,149.82,131.81],[2023,127.85,151.56,140.92],[2024,140.66,161.73,157.37],[2025,140.81,158.31,156.8],[2026,152.64,163.86,null]]},"eurusd":{"unit":"ドル","decimals":2,"round_step":0.01,"definition":"範囲は日次値の最小〜最大、点は年末の値です。過去の値はニューヨーク正午の仲値で、今日の値（ロイター本文）とは取り方が少し違います","extra":"今年の範囲は12月11日までの日次値と今日の値から作っています","source":"FRED DEXUSEU（原典はFRB H.10）。範囲は日次値から計算","years":[[2015,1.0524,1.2015,1.0859],[2016,1.0375,1.1516,1.0552],[2017,1.0416,1.2041,1.2022],[2018,1.1281,1.2488,1.1456],[2019,1.0905,1.1524,1.1227],[2020,1.0682,1.228,1.223],[2021,1.1196,1.2295,1.1318],[2022,0.9616,1.1487,1.0698],[2023,1.0453,1.1237,1.1062],[2024,1.0351,1.1184,1.0351],[2025,1.0209,1.1848,1.1736],[2026,1.0743,1.198,null]]},"ust10":{"unit":"％","decimals":1,"round_step":0.1,"yield":true,"definition":"範囲は日次値の最小〜最大、点は年末の値です。過去の値は残存10年に換算した利回りで、今日の指標銘柄の利回りとは取り方が少し違います","extra":"今年の範囲は12月11日までの日次値と今日の値から作っています","source":"FRED DGS10（原典はFRB H.15）。範囲は日次値から計算","years":[[2015,1.68,2.5,2.27],[2016,1.37,2.6,2.45],[2017,2.05,2.62,2.4],[2018,2.44,3.24,2.69],[2019,1.47,2.79,1.92],[2020,0.52,1.88,0.93],[2021,0.93,1.74,1.52],[2022,1.63,4.25,3.88],[2023,3.3,4.98,3.88],[2024,3.63,4.7,4.58],[2025,3.97,4.79,4.18],[2026,3.97,5.31,null]]},"jgb10":{"unit":"％","decimals":1,"round_step":0.1,"yield":true,"definition":"範囲は日次値の最小〜最大、点は年末の値です。過去の値は財務省「国債金利情報」の10年年限（換算利回り）で、今日の新発10年物の終値利回りとは取り方が少し違います","extra":"今年の範囲は財務省公表分（11月30日まで）と今日の値によります","source":"財務省 国債金利情報CSV。範囲は日次値から計算","years":[[2015,0.206,0.524,0.267],[2016,-0.297,0.264,0.043],[2017,-0.012,0.11,0.047],[2018,0.013,0.158,0.013],[2019,-0.286,0.029,-0.015],[2020,-0.153,0.104,0.035],[2021,0.007,0.168,0.089],[2022,0.098,0.517,0.454],[2023,0.281,0.959,0.647],[2024,0.563,1.119,1.111],[2025,1.129,2.073,2.066],[2026,2.083,3.111,null]]},"wti":{"unit":"ドル","decimals":0,"round_step":5,"definition":"範囲は日次スポット価格の最小〜最大、点は年末の値です。過去の値は現物（スポット）価格で、今日のNYMEX中心限月の清算値とは定義が違います","extra":"2020年にはスポット価格がマイナスになった日があります。2021年末値の正確な日付は未確認です。2026年の年ごとの範囲は取得できていないため、図では今日の点だけを示しています","source":"FRED DCOILWTICO（原典はEIA）とEIA系列の年次表","years":[[2015,34.55,61.36,37.13],[2016,26.19,54.01,53.75],[2017,42.48,60.46,60.46],[2018,44.48,77.41,45.15],[2019,46.31,66.24,61.14],[2020,-36.98,63.27,48.35],[2021,47.47,85.64,75.33],[2022,71.05,123.64,80.16],[2023,66.61,93.67,71.89],[2024,66.73,87.69,72.44],[2025,55.44,80.73,57.26],[2026,null,null,null]]},"ny_gold":{"unit":"ドル","decimals":0,"round_step":100,"definition":"範囲は日次終値の最小〜最大、点は年末の値です。過去の値はCOMEX中心限月の日次終値で、今日の清算値とは定義が違います","extra":"年末値の正確な日付と限月は出典表に記載がなく未確認です。2026年の年ごとの範囲は取得できていないため、図では今日の点だけを示しています","source":"COMEX金先物中心限月の日次終値の年次表（mining-stocks.com）","years":[[2015,1050.8,1300.7,1060.3],[2016,1073.9,1364.9,1150.0],[2017,1160.4,1346.0,1306.3],[2018,1176.2,1362.4,1278.3],[2019,1269.3,1550.3,1519.5],[2020,1477.3,2069.4,1895.1],[2021,1678.0,1954.4,1828.6],[2022,1630.9,2043.3,1826.2],[2023,1817.1,2093.1,2071.8],[2024,2004.3,2800.8,2641.0],[2025,2647.4,4552.7,4341.1],[2026,null,null,null]]}}};
+function marketFrameHTML(){return marketBoardHTML()}
 
 function home(){
 var hero=ED.news.filter(function(n){return n.hero})[0];
 var rest=ED.news.filter(function(n){return !n.hero});
 var hh=(typeof HOME_HERO!=="undefined"&&HOME_HERO.id===hero.id)?HOME_HERO:null;
 var headline=hh&&hh.headline?hh.headline:hero.headline;
-var srcLine=newsSourceShort(hero);
-var h=freshnessHTML(true)+'<section class="hero"><div class="hero-main">'
-+'<h1><a href="#/news/'+hero.id+'">'+esc(headline)+'</a></h1>'
-+'<p class="src">'+esc(srcLine)+'</p>'
-+(hh&&hh.concl?'<p class="concl heroconcl">'+esc(hh.concl)+'</p>':"")+'</div>'
-+'<div class="hero-tree"><a class="herotree" href="#/news/'+esc(hero.id)+'" tabindex="-1" aria-label="このニュースの先">'
-+'<span class="tnode origin">Oracle決算<span>売上高221億ドル・クラウド基盤100億ドル（146％増）</span></span>'
-+'<span class="tree-main"><span class="tarrow">↓</span><span class="tnode">AI需要が売上に変わる</span><span class="tarrow">↓</span><span class="tnode end">AI・半導体株の買い戻し</span></span>'
-+'<span class="tree-side"><span class="tarrow">↓</span><span class="tnode">フリーキャッシュフロー244億ドル赤字</span><span class="tarrow">↓</span><span class="tnode end">投資計画の抑制</span></span></a></div>'
-+'<div class="hero-note">'
-+'<p class="herolinks"><a class="heromore" href="#/news/'+esc(hero.id)+'" tabindex="-1">このニュースの先 →</a><button class="chipbtn" data-search-jump="home">言葉で探す</button></p></div></section>';
-h+='<div class="hhrow"><h2 class="hh" id="home-news">'+fetchedDayLabel()
-+'のニュース（'+ED.news.length+'件）</h2>'
-+'</div>'
-+'<div class="grid newsgrid">'+rest.map(function(n){return newsCard(n,null,true)}).join("")+"</div>";
-h+=marketFrameHTML();
+var lead=hh&&hh.lead?hh.lead:firstSentence(hero.conclusion||hero.summary);
+var h='<div class="layout-home"><div class="block"><section class="hero">'
++newsMetaHTML(hero)
++'<h1><a href="#/news/'+hero.id+'">'+esc(headline)+"</a></h1>"
++'<p class="lead">'+esc(lead)+"</p>"
++branchPanelHTML(hero,"home")
++"</section>";
+h+='<div class="heading"><h2 id="home-news">主要ニュース</h2>'
++'<a class="textlink" href="#/news">すべて見る'+atlasIcon("next",14)+"</a></div>"
++rest.slice(0,5).map(newsRow).join("");
 h+=checksHTML();
 h+=searchBoxHTML("home");
-h+='<h2 class="hh">ほかの入口</h2><div class="homelinks">'
-+'<a class="homelink" id="home-discovery" href="#/discoveries">発見（17件）→</a>'
-+'<a class="homelink" id="home-articles" href="#/articles">記事（26話題）→</a>'
-+'<a class="homelink" href="#/forecasts">機関予想の食い違い →</a>'
-+'<a class="homelink" id="home-map" href="#/map">全体のつながり →</a>'
-+'</div>';
+h+=otherLinksHTML();
+h+='</div><aside class="home-market" aria-label="主要相場">'+marketBoardHTML()+"</aside></div>";
 return h}
 
 function relIdsOf(paths,ctx){var seen={},out=[];paths.forEach(function(pid){pathRelIds(pid,ctx).forEach(function(r){if(!seen[r]){seen[r]=1;out.push(r)}})});return out}
@@ -1862,27 +2114,47 @@ return "利下げの話で向きは逆です。同じ経路が出てくる発見
 return (end?"着地点"+end+"の同じ経路です。"
 :"同じ経路が出てくる発見です。")
 +"このニュースの先の話ではありません。"}
-function newsPage(id){var n=ED.news.filter(function(x){return x.id===id})[0];if(!n)return notFoundHTML("#/",newsDayLabel()+"のニュース");
-var ctx="news:"+n.id;var conclPaths=NEWS_CONCLUSION_PATHS[n.id]||[];var ranked=rankPaths((n.paths||[]).slice(),function(pid){return conclPaths.indexOf(pid)>=0?0:1});SHARED_NEWS_SEEN={};resetLinkSeen();
+function newsSourceDetailsHTML(n){
+var orig=(NEWS_TRANSLATED[n.id]||NEWS_DISPLAY_HEADLINE[n.id])
+?'<p>原文見出し：'+esc(n.headline)+"</p>":"";
+return '<details class="source"><summary>出典と発表時点'+atlasIcon("plus",16)+"</summary>"
++"<p>"+esc(newsSourceLine(n))+"</p>"+orig
++'<p>ニュース取得：'+esc(fetchedDateTimeLabel())+"（日本時間）</p>"
++(n.noRouteReason?"<p>経路は付けていません。"+esc(n.noRouteReason)+"</p>":"")
++'<p><a href="'+esc(n.url)+'" target="_blank" rel="noopener" aria-label="'+esc(newsLinkLabel(n))+"（外部サイト）："+esc(newsHeadline(n))+'">'
++esc(newsLinkLabel(n))+atlasIcon("link",15)+"</a></p></details>"}
+function otherNewsHTML(n){
+var order=newsDisplayOrder(),i=order.indexOf(n),others=[];
+for(var k=1;k<order.length&&others.length<3;k++)others.push(order[(i+k)%order.length]);
+return '<div class="heading"><h2>ほかのニュース</h2>'
++'<a class="textlink" href="#/news">一覧'+atlasIcon("next",14)+"</a></div>"
++others.map(newsRow).join("")}
+function newsPage(id){
+var n=ED.news.filter(function(x){return x.id===id})[0];
+if(!n)return notFoundHTML("#/news",newsDayLabel()+"のニュース");
+var ctx="news:"+n.id;
+var conclPaths=NEWS_CONCLUSION_PATHS[n.id]||[];
+var ranked=rankPaths((n.paths||[]).slice(),function(pid){return conclPaths.indexOf(pid)>=0?0:1});
+SHARED_NEWS_SEEN={};resetLinkSeen();
 var gseen={};
-var tagHTML='<span class="tag newstag">'+esc(newsTagLabel(n.tag))+"</span>";
-var h=(ranked.length?freshnessHTML()
-:'<div class="newsdaterow">'+freshnessHTML()+tagHTML+"</div>")
-+'<div class="newsbackrow">'+backLinkHTML("#/",newsDayLabel()+"のニュース","newsback")
-+(ranked.length?"":'<span class="noroute">仕組みの話はまだありません</span>')
-+(ranked.length?tagHTML:"")+'</div><h1 class="newsh1">'+esc(newsHeadline(n))+"</h1>"
-+((NEWS_TRANSLATED[n.id]||NEWS_DISPLAY_HEADLINE[n.id])?'<details class="origheadline"><summary>原文見出し</summary><p class="src">'+esc(n.headline)+"</p></details>":"")
-+'<p class="src newssrc">'+esc(newsSourceLine(n))+'　<a class="ext nowrap srclink" href="'+esc(n.url)+'" target="_blank" rel="noopener" aria-label="'+esc(newsLinkLabel(n))+'（外部サイト）：'+esc(newsHeadline(n))+'">'+esc(newsLinkLabel(n))+' ↗</a></p>'
-+'<p class="newsintro">'+esc(glossText(newsSummary(n),gseen))+'</p>';
+var lead=n.conclusion?firstSentence(n.conclusion):firstSentence(n.summary);
+var h='<div class="single">'
++'<p style="margin:0"><a class="back" href="#/news" data-backprev-check="1">'+atlasIcon("back",16)+"戻る</a></p>"
++newsMetaHTML(n)
++'<h1 style="margin:10px 0 5px">'+esc(newsHeadline(n))+"</h1>"
++'<p class="lead">'+esc(glossText(lead,gseen))+"</p>"
++branchPanelHTML(n,"detail");
+h+=n.conclusion?'<div class="info"><h2>何が起きたか</h2><p>'+esc(glossText(newsSummary(n),gseen))+"</p>":"<div>";
+if(n.conclusion){
+h+="<h2>結論</h2><p>"+esc(glossText(n.conclusion,gseen))+"</p>"
++(n.however?'<div class="however"><p>'+esc(glossText(n.however,gseen))+"</p></div>":"");
+}
+h+="</div>";
 if(!ranked.length){
 if(n.conclusion){
-h+='<p class="concl newsconcl">'+esc(glossText(n.conclusion,gseen))+'</p>'
-+(n.however?'<div class="however newshowever"><p>'+esc(glossText(n.however,gseen))+"</p></div>":"")
-+'<p class="small">経路は付けていません。'+esc(n.noRouteReason||"")+'</p>'
-+(n.strength?'<section class="strength"><h2>強さ・条件で結論がどう変わるか</h2><p>'+esc(glossText(n.strength,gseen))+"</p></section>":"");
+h+=(n.strength?'<section class="strength"><h2>強さ・条件で結論がどう変わるか</h2><p>'+esc(glossText(n.strength,gseen))+"</p></section>":"");
 }else{
-h+='<p class="concl newsconcl">'+esc(n.preview||"経路は付けていません")+'</p>'
-+(n.noRouteReason?'<p>'+esc(n.noRouteReason)+'</p>':"");
+h+='<p class="concl newsconcl">'+esc(n.preview||"経路は付けていません")+"</p>";
 var rateDisc=ED.discoveries.filter(function(d){return d.id==="rate"})[0];
 h+='<h2 class="newssec">並べて読む</h2>'
 +"<p>この短観が日銀の判断にどう届くかは書けていません。利上げが決まった場合に借り手の利息負担と銀行の収益へどう届くかは、並べて読めます。</p>"
@@ -1896,13 +2168,12 @@ var strengthHTML=n.strength?'<section class="strength"><h2>強さ・条件で結
 +(newsThin(n)?'<p class="small">'+esc(glossText(newsThin(n),gseen))+"</p>":"")
 +wordsLinkHTML()+"</section>":"";
 function diagramBlock(pids,head,mapNode){
-return '<div class="newsdiagramheadrow"><h2 class="newsdiagramhead">'+esc(head)+'</h2>'
+return '<div class="newsdiagramheadrow"><h2 class="newsdiagramhead">'+esc(head)+"</h2>"
 +'<a href="#/news/'+n.id+'" data-goto="news-paths">経路を見る →</a></div>'
 +diagramHTML(relIdsOf(pids,ctx),"全体図の一部",ctx)
 +mapLinkHTML(mapNode||mapStartNode(ctx,n),ctx)
 +diagramItemLinksHTML(relIdsOf(pids,ctx),ctx)}
-h+='<p class="concl newsconcl">'+esc(glossText(n.conclusion,gseen))+'</p><div class="however newshowever"><p>'+esc(glossText(n.however,gseen))+"</p></div>"
-+newsPathPreviewHTML(n,ranked,ctx);
+h+=newsPathPreviewHTML(n,ranked,ctx);
 if(hasDirect){
 h+=diagramBlock(groups.conclusion,n.id==="boj-hike"?"このニュースの帰結先（向きは会見次第）":"このニュースの帰結先");
 }else{
@@ -1919,9 +2190,9 @@ var pathIndex={};ranked.forEach(function(pid,i){pathIndex[pid]=i});
 function pathGroupHTML(title,pids,first){
 if(!pids.length)return "";
 var head=first
-?'<h2 class="newssec" id="news-paths">'+esc(title)+'</h2>'
+?'<h2 class="newssec" id="news-paths">'+esc(title)+"</h2>"
 +newsRankNoteHTML(n,ranked.length)
-:'<h2 class="newssec pathgrouphead">'+esc(title)+'</h2>';
+:'<h2 class="newssec pathgrouphead">'+esc(title)+"</h2>";
 return head+pids.map(function(pid){return pathCard(pid,pathIndex[pid],ctx,ranked)}).join("")}
 if(groups.other.length){
 h+=pathGroupHTML("結論に届く経路",groups.conclusion,true);
@@ -1941,12 +2212,14 @@ sharedDiscLineHTML(n,d))}).join("")
 +"</div>"}
 h+=newsForecastHTML(n);
 }
+h+=newsSourceDetailsHTML(n);
+h+=otherNewsHTML(n);
 var ni=ED.news.indexOf(n),next=ED.news[(ni+1)%ED.news.length];
 h+=searchBoxHTML("news-"+n.id);
-h+=endNavHTML("#/",newsDayLabel()+"のニュース","#/news/"+next.id,
+h+=endNavHTML("#/news",newsDayLabel()+"のニュース","#/news/"+next.id,
 newsHeadline(next)+"（"+newsSourceLine(next)+"）",[],
 {wrap:ni===ED.news.length-1});
-return h}
+return h+"</div>"}
 function discoveriesPage(){var h="<h1>発見</h1>"
 +'<p class="small disclistintro">型ごとに並べています。'+newsDayLabel()+'のニュースと経路が一致するものを先に置いています。</p>'
 +searchBoxHTML("discoveries");
@@ -3269,7 +3542,7 @@ var zin=mapDiagram?mapDiagram.querySelector('[data-z="in"]'):null;
 var zout=mapDiagram?mapDiagram.querySelector('[data-z="out"]'):null;
 var zreset=mapDiagram?mapDiagram.querySelector('[data-z="reset"]'):null;
 var zoomLab=$("#mapzoom"),markerEl=$("#maparrow"),minimapEl=$("#minimap"),
-miniRectEl=$("#minirect"),areaDetailEl=$("#areadetail"),navEl=document.querySelector("nav"),
+miniRectEl=$("#minirect"),areaDetailEl=$("#areadetail"),navEl=document.querySelector("header.top"),
 endNavEl=document.querySelector(".endnav");
 var aggWrap=$("#aggwrap"),aggNote=$("#aggnote"),itemNote=$("#itemnote");
 var viewBtns=Array.prototype.slice.call(document.querySelectorAll("[data-mapview]"));
@@ -5345,7 +5618,7 @@ return '<div class="notfound"><h1>見つかりませんでした。</h1>'
 var lastPage="",lastHash="",PENDING_SEC=null;
 var lastTokyoKey="";
 var NAVSTACK=[],NAVIDX=-1,CURRENT_ENTRY=null,PENDING_NAV=null,TRAVERSAL_ENTRY=null;
-var TAB_HASHES=["#/","#/discoveries","#/articles","#/map","#/forecasts","#/other"];
+var TAB_HASHES=["#/","#/news","#/market","#/discoveries","#/articles","#/map","#/forecasts","#/other"];
 var TAB_SCROLL=storeGet("sessionStorage","tabScroll")||{};
 function saveTabScroll(hash,y){
 if(TAB_HASHES.indexOf(hash)<0)return;
@@ -5542,7 +5815,7 @@ e.preventDefault();saveDeparting();history.back();return}
 if(a.dataset&&a.dataset.returnorigin)return;
 if(href.indexOf("#/")!==0)return;
 var cur=location.hash||"#/";
-if(a.closest("#nav")&&href===cur){
+if(a.closest("#nav,#bottomnav")&&href===cur){
 e.preventDefault();saveDeparting();
 if(CURRENT_ENTRY){CURRENT_ENTRY.searchQ="";CURRENT_ENTRY.searchOpen=false;CURRENT_ENTRY.scroll=0}
 SEARCH_Q="";SEARCH_OPEN=false;LAST_SEARCH_Q="";
@@ -5567,7 +5840,7 @@ var det=gel.querySelector("details");if(det)det.open=true}
 focusSectionEl(gel)}}
 return}
 e.preventDefault();
-markPendingNav(a.closest("#nav")?"nav":"link");
+markPendingNav(a.closest("#nav,#bottomnav")?"nav":"link");
 try{history.pushState(null,"",href)}catch(err){location.hash=href;return}
 route()});
 function canonicalHash(page,arg,parts,hash,secEl){
@@ -5587,6 +5860,8 @@ if(page==="map"){
 if(arg==="all")return isAreaId(parts[2])?"#/map/all/"+parts[2]:"#/map/all";
 if(arg==="items")return"#/map/items";
 return isAreaId(arg)?"#/map/"+arg:"#/map"}
+if(page==="market")return"#/market";
+if(page==="news"&&!arg)return"#/news";
 if(page==="news"&&ED.news.some(function(n){return n.id===arg}))return"#/news/"+arg;
 if(page==="discovery"&&ED.discoveries.some(function(d){return d.id===arg}))
 return"#/discovery/"+arg;
@@ -5594,6 +5869,468 @@ if(page==="article"&&DATA.articles[+arg])
 return"#/article/"+arg+(secEl&&parts[2]?"/"+parts[2]:"");
 if(page==="forecast"&&fcMeta(arg))return"#/forecast/"+arg;
 return null}
+
+/* ===== MarketAtlas sample adoption: icons, art, branches, rows, market ===== */
+var ATLAS_SHAPES={
+today:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 10h18M10 10v11"/>',
+list:'<path d="M5 4h14v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8h3M5 4v14M9 8h6M9 12h6M9 16h4"/>',
+graph:'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10.5 7.6 6.5 15.4M13.5 7.6 17.5 15.4M8 18h8"/>',
+chart:'<path d="M3 3v17a1 1 0 0 0 1 1h17M7 14l5-5 3 3 6-7M16 5h5v5"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>',
+moon:'<path d="M20.7 14.1A9.2 9.2 0 0 1 9.9 3.3 9.2 9.2 0 1 0 20.7 14.1Z"/>',
+expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',
+close:'<path d="M6 6l12 12M18 6 6 18"/>',
+back:'<path d="m15 5-7 7 7 7"/>',
+next:'<path d="m9 5 7 7-7 7"/>',
+cloud:'<path d="M7 18a5 5 0 0 1-1-10 6.5 6.5 0 0 1 12.3 2.5A3.8 3.8 0 0 1 18 18H7Z"/><path d="M9 12h6"/>',
+wallet:'<path d="M20 11V8a1 1 0 0 0-1-1H6a2 2 0 1 1-.6-4H17v4M4 5v13a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3"/><rect x="14" y="11" width="8" height="5" rx="2"/>',
+link:'<path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M13 3h8v8M21 3 10 14"/>'};
+function atlasIcon(k,z){z=z||20;
+return '<svg aria-hidden="true" width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ATLAS_SHAPES[k]||ATLAS_SHAPES.graph)+"</svg>"}
+var ATLAS_LOGO='<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 17 7Q20 2 23 7L36 30" stroke="var(--b)" fill="none" stroke-width="6.3" stroke-linecap="round"/><path d="M4 30 20 20l16 10" fill="none" stroke="var(--b)" stroke-width="3.7"/><circle cx="20" cy="20" r="5" fill="var(--b)" stroke="var(--bg)" stroke-width="2"/><circle cx="4" cy="30" r="4" fill="var(--b)"/><circle cx="36" cy="30" r="4" fill="var(--b)"/></svg>';
+function atlasRepeat(n,fn){var o="";for(var i=0;i<n;i++)o+=fn(i);return o}
+function atlasArt(k,hub){
+var s="",bg="#d9e9ff";
+if(k==="server"){bg="#d5e6ff";
+s='<ellipse cx="54" cy="69" rx="38" ry="7" fill="#2056ce" opacity=".14"/>'
++[2,1,0].map(function(a,i){return '<g transform="translate(0 '+(a*14)+')"><path d="M15 21 51 6 88 21v11L51 48 15 32Z" fill="#1c47ba"/><path d="m15 21 36 15v12L15 32Z" fill="#497efa"/><path d="M15 21 51 5 88 21 51 37Z" fill="'+(i===2?"#90c3ff":"#739fff")+'" stroke="#cae4ff" stroke-width="1.3" stroke-linejoin="round"/><path d="M21 29l17 7" stroke="#dbedff" stroke-width="2.3" stroke-linecap="round"/>'
++atlasRepeat(3,function(j){return '<circle cx="'+(80-5*j)+'" cy="'+(31+j*2.1)+'" r="1.35" fill="#8ef1ff"/>'})+"</g>"}).join("")
++'<path d="M32 21 51 13 70 21 51 29Z" fill="#fff" opacity=".95"/><path d="M40 21 51 16.5 62 21 51 25.5Z" fill="#558dee"/>';
+}else if(k==="bank"){bg="#d9edff";
+s='<circle cx="80" cy="19" r="11" fill="#fff6d6"/><path d="M0 53 20 39 39 52 73 43 104 26V80H0Z" fill="#92b7e0"/><path d="M0 49 35 68 75 51 104 45V80H0Z" fill="#5a83bc"/><path d="M16 32 52 14 89 32v6H16Z" fill="#224982"/><path d="M24 30 52 18 80 30Z" fill="#638bc5"/><path d="M21 39h62v26H21Z" fill="#4d76a9"/>'
++atlasRepeat(5,function(i){return '<path d="M'+(21+i*14)+' 37h8v25h-8z" fill="#f1f7ff"/><rect x="'+(27+i*14)+'" y="37" width="3" height="25" fill="#b8cce3"/>';})
++'<path d="M17 34h70v5H17ZM16 62h72v5H16Z" fill="#fff"/><path d="M11 67h82v5H11Z" fill="#244c84"/><circle cx="52" cy="25" r="2.8" fill="#fff"/>';
+}else if(k==="ship"||k==="oil"){bg=k==="ship"?"#ffd6b6":"#c2dfed";
+s='<circle cx="73" cy="24" r="14" fill="#fff3cc"/><path d="M0 34 25 26 64 41 106 35v30H0" fill="#b89390" opacity=".4"/><path d="M0 42h104v40H0" fill="#518692"/><path d="M0 55q24-7 55 0t55-1v26H0" fill="#235672"/><path d="M13 42h83l-17 14H21z" fill="#15365d"/><path d="M18 51h67l-6 5H21" fill="#e95932"/><path d="M21 42V25h13v17" fill="#fff"/><path d="M20 29h16m-10-5v-8" stroke="#1b4058" stroke-width="2"/>'
++atlasRepeat(8,function(i){return '<rect x="'+(36+i%4*13)+'" y="'+(i<4?34:26)+'" width="12" height="7.5" fill="'+["#ef784a","#f6d096","#698598","#255471"][i%3]+'"/>';})
++'<path d="M12 62h51m10-1h25m-92 7h17m10 2h49M0 47h11m77 23h10" stroke="#f9f9ff" stroke-width="1.8" opacity=".58"/>';
+if(k==="oil")s+='<path d="M75 10Q62 28 62 35a13 13 0 0 0 26 0Q88 28 75 10" fill="#0d2c50"/>';
+}else if(k==="trade"){bg="#e2e7fa";
+s='<circle cx="52" cy="38" r="31" fill="#546fc6"/><g stroke="#d8e4ff" fill="none" stroke-width="1.5"><ellipse cx="52" cy="38" rx="15" ry="31"/><path d="M21 38h62M26 22q26 8 52 0M26 54q26-8 52 0M52 7v62"/></g><ellipse cx="52" cy="38" rx="47" ry="12" fill="none" stroke="#f7faff" stroke-width="3" transform="rotate(-23 52 38)"/><circle cx="84" cy="16" r="5" fill="#ed8159"/>';
+}else if(k==="ev"){bg="#d8f1eb";
+s='<path d="M0 54 20 31 43 43 79 20 104 26V80H0" fill="#8bcbba"/><path d="M0 47 24 38 74 49 104 28v52H0" fill="#55a69a"/><path d="M0 53h104v27H0" fill="#31746e"/><path d="M9 54v-9L25 41 39 27h27l14 13 13 5v9Z" fill="#fff"/><path d="M33 40 43 30h8v10zm21 0V30h10l11 10Z" fill="#255369"/>'
++[27,76].map(function(i){return '<circle cx="'+i+'" cy="54" r="8" fill="#14374b"/><circle cx="'+i+'" cy="54" r="4" fill="#abd5cf"/>'}).join("");
+}else if(k==="copper"){bg="#ffe5d5";
+s='<path d="M0 51 104 33v47H0" fill="#f3c5ac"/>'
++[0,1,2].map(function(a,i){return '<g transform="translate('+[14,46,31][i]+" "+[42,42,18][i]+')"><path d="M0 9 22 0h19l6 12-27 13H0" fill="#b2522c"/><path d="M0 9 22 0h19L20 9Z" fill="#ffb579"/><path d="M0 9h20v16H0" fill="#eb8453"/><ellipse cx="10" cy="17" rx="9.5" ry="9.5" fill="#ca6031" stroke="#ffa779" stroke-width="2"/><circle cx="10" cy="17" r="5" fill="#78391c"/></g>'}).join("");
+}else{bg="#e6ecf7";
+s='<path d="M52 16 26 58M52 16l26 42M26 58h52" stroke="#7d97c4" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="52" cy="16" r="9" fill="#285aee"/><circle cx="26" cy="58" r="8" fill="#008479"/><circle cx="78" cy="58" r="8" fill="#5b83d6"/>';
+}
+return '<svg aria-hidden="true" width="76" height="58" viewBox="0 0 104 80" preserveAspectRatio="'+(hub?"xMidYMid meet":"xMidYMid slice")+'">'
++(hub&&k==="server"?"":'<rect width="104" height="80" rx="'+(hub?16:0)+'" fill="'+bg+'"/>')+s+"</svg>"}
+var NEWS_ART={"oracle-q2":"server","eu-ev-japan":"ev","g20-xi":"trade","katayama-funding":"bank","panasonic-blueyonder":"generic","nikkei-ai":"generic","copper-smelters":"copper","boj-hike":"bank","copper-price":"copper","shipping-nomura":"ship","ny-summary":"generic","us-stocks":"generic","oil-ttf":"oil","greer-chip":"trade","tankan":"bank"};
+function newsArt(n){return NEWS_ART[n.id]||"generic"}
+function newsSourceName(n){return n.source.split("（")[0].split("・")[0]}
+function newsTimeShort(n){
+var d=newsDate(n);
+var j=d.match(/日本時間(\d{4})年(\d+)月(\d+)日(\d+)時(\d+)分/);
+if(j)return j[2]+"/"+j[3]+" "+(j[4].length<2?"0":"")+j[4]+":"+j[5];
+var u=d.match(/(\d+)月(\d+)日(\d+)時(\d+)分[^）]*（UTC([+-]\d+)?）/);
+if(u){var off=u[5]?parseInt(u[5],10):0;
+var t=new Date(Date.UTC(2000,+u[1]-1,+u[2],+u[3]+(9-off),+u[4]));
+return (t.getUTCMonth()+1)+"/"+t.getUTCDate()+" "+(t.getUTCHours()<10?"0":"")+t.getUTCHours()+":"+(t.getUTCMinutes()<10?"0":"")+t.getUTCMinutes()}
+var m=d.match(/(\d+)月(\d+)日(\d+)時(\d+)分/);
+if(m)return m[1]+"/"+m[2]+" "+(m[3].length<2?"0":"")+m[3]+":"+m[4];
+var m2=d.match(/(\d+)月(\d+)日/);
+return m2?m2[1]+"/"+m2[2]:""}
+function newsMetaHTML(n){
+return '<p class="meta"><span class="kicker">'+esc(newsTagLabel(n.tag))+"</span>"
++'<span class="metarule" aria-hidden="true"></span><span>'+esc(newsTimeShort(n))+"</span>"
++"<span>"+esc(newsSourceName(n))+"</span></p>"}
+function newsRow(n){
+return '<a class="lr" href="#/news/'+n.id+'"><span class="thumb">'+atlasArt(newsArt(n),false)+"</span>"
++'<span class="lrmain"><span class="lrcat">'+esc(newsTagLabel(n.tag))+"</span>"
++'<span class="lrtitle">'+esc(newsHeadline(n))+"</span></span>"
++'<span class="lrtime">'+esc(newsTimeShort(n))+"</span></a>"}
+function newsListPage(){
+var rows=newsDisplayOrder();
+return '<div class="single"><header><h1>'+esc(fetchedDayLabel())+"のニュース</h1>"
++'<p class="small">'+esc(fetchedDateTimeLabel())+"取得・全"+rows.length+"件</p></header>"
++rows.map(newsRow).join("")+"</div>"}
+/* Branch copy: audit B (2026-12-15) is the source text. Related branches are
+   labelled as such in the sheet; routes whose starting point does not match
+   the news event (G20 / Greer tariff routes) are not made into branches. */
+var NEWS_BRANCHES={
+"oracle-q2":{hub:"オラクル決算",branches:[
+{label:"クラウド基盤の売上",value:"+146%",icon:"cloud",q:"メモリは品薄に？",kind:"related",
+key:"鍵は、AI関連需要の実行量に対して、半導体メモリの供給余力がどれだけ残るかです。",
+reason:"実行される海外のAI関連需要が、供給余力の限られた半導体メモリを逼迫させると、対象メモリ部品の価格に上昇圧力がかかります。ただし、メモリの逼迫が現在起きているとは材料にありません。",
+next:"メモリの供給能力の増強と需要の変化です。供給が増えるか需要が減れば、逼迫は解けます。",
+path:"inflation_policy::ip36_AI_memory_prices",chips:["実行される海外のAI関連需要","メモリの逼迫","メモリ部品の価格"]},
+{label:"投資後の資金収支",value:"−244",unit:"億ドル",icon:"wallet",q:"設備投資は鈍る？",
+key:"鍵になるのは、次に発行する社債など、資金調達の条件です。",
+reason:"フリーキャッシュフローは244億ドルの赤字で、設備投資を外部資金と手元資金で賄う間は、株価や社債の調達条件が悪化すれば投資計画が抑えられます。需要の伸びが設備投資の資金負担を上回って続くかどうかで、結論は変わります。",
+next:"次に発行する社債など資金調達の条件と、投資計画の見直しです。手元資金で賄える範囲なら、調達条件が悪化しても影響は小さくなります。",
+path:"inflation_policy::ip36_AI_policy_brake",chips:["AI企業の資金調達条件","AI企業の設備投資"]}]},
+"g20-xi":{hub:"米中首脳夕食会",branches:[
+{label:"貿易休戦の期限",value:"1月10日",q:"貿易休戦は延びる？",
+key:"鍵は、15日午後の夕食会で延長の示し方があるかどうかです。",
+reason:"12月15日午後の米中首脳夕食会が焦点で、1月10日期限の貿易休戦の延長が示されれば関税の上乗せは先送りされます。示されなければ、期限に向けて関税が戻る前提で価格改定が進みます。半導体の輸出規制を巡る応酬が続けば、休戦が延びても半導体関連株への力は別に残ります。",
+next:"夕食会で休戦延長について何が示されるか、延長の長さと対象品目の範囲です。期限を迎えて関税が戻れば、通関・仕入れ・価格改定を経て数か月遅れて店頭価格に届きます。"}]},
+"katayama-funding":{hub:"消費減税の財源",branches:[
+{label:"税外収入の見通し",value:"兆円規模",q:"長期金利への上昇圧力は限られる？",
+key:"鍵は、財源を赤字国債に頼らない形にできるかどうかです。",
+reason:"消費減税の財源を歳出見直しや税外収入で賄い、赤字国債に頼らない形で国債の追加発行を抑えられれば、民間が吸収すべき国債の量は増えず、長期金利への上昇圧力は限られます。逆に国債で賄う分が増え、民間が吸収すべき量が需要に比べて増えれば、長期金利には上昇圧力がかかりやすくなります。",
+next:"兆円規模とされる税外収入の中身と持続性、財源の具体策、年限ごとの発行予定額がどう変わるかです。",
+path:"core_loop_research::fiscal_funding_ten_year"},
+{label:"食料品の消費税率",value:"8％→1％",q:"家計の買える量は増える？",kind:"related",
+key:"鍵は、税率の引き下げが店頭価格に反映されるかどうかです。",
+reason:"品目にかかる税金が下がり、家計が買うものの値段に反映されれば、手取りが同じでも買える量は増えて消費を支える側に働きます。企業の価格吸収や補助・値下げで相殺される場合は届きません。",
+next:"2027年4月からの施行と価格改定で、税率引き下げが店頭価格にどう反映されるかです。",
+path:"core_loop_research::indirect_tax_real_income"},
+{label:"国債の追加供給",value:"増えれば",q:"株価指数へはどう届く？",kind:"related",
+key:"鍵は、10年国債の金利が上がるかどうかです。",
+reason:"国債の追加供給で10年国債の金利が上がれば、株式の評価に使う金利も上がり、利益期待が同じなら企業の株価の評価を押し下げて株価指数に届きます。財源が国債に頼らない形になれば、この経路は働きません。",
+next:"10年国債の金利の動きと、利益期待の変化です。利益期待が増えれば相殺されます。",
+path:"core_loop_research::fiscal_funding_equity"}]},
+"nikkei-ai":{hub:"東証大引け",branches:[
+{label:"日経平均",value:"+1.94%",q:"15日の東京で買い戻しは続く？",
+key:"鍵は、ニューヨークの半導体株安を東京がどう受け止めるかです。",
+reason:"14日の東京では米半導体株の反発を受けて日経平均が1.94％上がりましたが、その後のニューヨークで半導体指数が3.07％下がったため、15日の東京で買い戻しは続きにくくなります。米半導体株の弱さを日本の関連株にも当てはめて売る参加者がいれば、東京で半導体関連株を売る注文が増えます。",
+next:"15日の東京の寄り付きと、Oracleの決算のようにAI需要が売上に変わる証拠が積み上がるかです。",
+path:"event_transmission::ce77_tokyo_n"},
+{label:"米半導体指数",value:"−3.07%",q:"米半導体の相対的な強さは？",kind:"related",
+key:"鍵は、市場全体と比べた半導体株の強さの差です。",
+reason:"米国の半導体株指数の変化率からナスダック総合の変化率を引いた差が、半導体株の相対的な強さです。その強さを日本の始値と照らして見ます。",
+next:"東京市場の寄り付きで、その差がどう残るかです。",
+path:"us_tokyo::ut70_relative"}]},
+"copper-smelters":{hub:"中国の銅製錬",branches:[
+{label:"減産の提案",value:"10％以上",q:"製錬の採算悪化に歯止めはかかる？",
+key:"鍵は、提案どおり減産が実行されるかどうかです。",
+reason:"中国の銅製錬会社が設計能力の10％以上の減産を提案したとSMMが伝えました。実行されれば精鉱への需要が減って加工料のマイナス幅は縮み、製錬の採算悪化に歯止めがかかります。原料の精鉱が不足する間は、製錬会社同士の取り合いで加工料が押し下げられ、採算は悪くなります。",
+next:"減産が実際に実行されるか、精鉱不足が続くかです。SMMは精製銅の供給に大きな影響はないとみており、提案だけで銅価格が上がる話にはなりません。",
+path:"copper_core::cu35_smelter"}]},
+"boj-hike":{hub:"日銀会合",branches:[
+{label:"会見の受け止め方",value:"前向きなら",q:"ドル円は円高へ？",
+key:"鍵は、会見が次の利上げに前向きと受け止められるかどうかです。",
+reason:"利上げそのものは織り込みが進んでいるため、12月17〜18日の会合後の会見で次の利上げに前向きと受け止められれば、ドル円は円高方向に動きやすくなります。すでに予想されていた範囲の利上げは、新しい情報にはなりません。",
+next:"会見で次の利上げについてどう語られるかと、会見前後の日米の政策金利の見込みの差です。米国でも追加利上げが意識されている間は、日米の金利差が思ったほど縮まらないことがあります。",
+path:"meeting_windows::mw67_dollar"},
+{label:"会見の受け止め方",value:"慎重なら",q:"ドル円は円安へ？",
+key:"鍵は、会見が次の利上げに慎重と受け止められるかどうかです。",
+reason:"12月17〜18日の会合後の会見で次の利上げに慎重と受け止められれば、ドル円は円安方向に動きやすくなります。利上げそのものは織り込みが進んでいるため、方向を決めるのは会見の受け止め方です。",
+next:"会見で次の利上げについてどう語られるかと、会見前後の日米の政策金利の見込みの差です。",
+path:"meeting_windows::mw67_dollar"},
+{label:"貸出と預金の金利",value:"上げ幅の差",q:"銀行の資金利益へは？",kind:"related",
+key:"鍵は、貸出金利と預金金利のどちらがどれだけ上がるかです。",
+reason:"政策金利が上がると、貸出金利と預金金利のどちらがどれだけ上がるかで銀行の利ざやは変わります。前回の利上げでは普通預金金利が0.10ポイント、貸出の基準になる短期プライムレートが0.25ポイント、同じ日に上げられました。今回も貸出側の上げ幅が預金側を上回れば利ざやは広がります。",
+next:"各行の貸出金利と預金金利の引き上げ幅と順序です。",
+path:"rate_profit::rp65_bank_asset"}]},
+"copper-price":{hub:"銅建値",branches:[
+{label:"1トン当たりの建値",value:"202万円",q:"下流企業の調達費用は軽くなる？",
+key:"鍵は、建値の引き下げが実際の調達価格に反映される速さです。",
+reason:"銅の建値は1トン当たり202万円に下がり、銅を使う下流企業の調達費用は軽くなる方向に働きます。利益への圧迫は、契約への反映が進むにつれて和らぎます。建値は国際価格と為替を反映したもので、需要が弱まった証拠とは限りません。",
+next:"実際の調達価格への反映（契約ごとに遅れます）と、建値の引き下げが国際価格と円のどちらを反映したかです。",
+path:"copper_core::cu35_downstream_profit"},
+{label:"送配電・データセンター設備",value:"実行が増えれば",q:"銅価格は支えられる？",kind:"related",
+key:"鍵は、設備の実行量に対して供給と在庫が追いつくかどうかです。",
+reason:"送配電やデータセンター設備の実行が増えれば、対象用途で使う銅の量が増え、供給と在庫が追いつかなければ銅の価格を支えます。これは設備の実行量が銅の需要を増やす向きの話です。",
+next:"設備の発注・製造の実行量と、供給回復・在庫放出の有無です。",
+path:"copper_core::cu35_demand"}]},
+"shipping-nomura":{hub:"海運3社の利益予想",branches:[
+{label:"日本郵船の経常利益予想（2027年3月期）",value:"4,259億円",q:"利益予想が上がる前提は崩れない？",
+key:"鍵は、エネルギー関連船の高止まりと自動車船の値上げが続くかどうかです。",
+reason:"コンテナ船の運賃が下がる前提でも海運大手の利益予想が上がるのは、原油タンカーなどエネルギー関連船の運賃が高止まりし、自動車船の値上げが進むためです。野村証券は日本郵船の経常利益予想を2027年3月期4,259億円に増額しましたが、2028年3月期は3,528億円へ下がる見通しで、好調が続く期間には限りがあります。これは野村証券の予想で、会社の予想ではありません。",
+next:"コンテナ船運賃の下落前提と、エネルギー関連船の高止まり・自動車船の値上げという前提のどちらが崩れるかです。中東情勢が2028年3月期中に正常化する想定でも、エネルギー関連船の高水準が続くかどうかを見ます。"},
+{label:"港湾の待ち時間",value:"延びれば",q:"運賃は押し上げられる？",kind:"related",
+key:"鍵は、船舶の回転に必要な日数が延びて、使える輸送力が減るかどうかです。",
+reason:"港湾・接続の待ち時間や航路の迂回で船舶の回転に必要な日数が延びると、同じ期間・航路で実際に使える輸送力が減り、荷量と競争が同じなら、その場の契約で決まる貨物運賃を押し上げる側に働きます。着地点はONEの平均実現運賃見通しで、野村証券の日本郵船の利益予想とは主体と期間が違います。",
+next:"待ち時間の解消・寄港省略・増船と、予約・運賃改定の時期です。",
+path:"logistics_shipping::ls50_congestion_rates"}]},
+"ny-summary":{hub:"NY市場",branches:[
+{label:"ドル円",value:"161円79銭",q:"ドル円はこの水準にとどまる？",
+key:"鍵は、FRBの追加利上げ観測が円売りを支え続けるかどうかです。",
+reason:"米10年債利回りが4.855％へ下がってもドル円が161円79銭前後にとどまる間は、FRBの追加利上げ観測が円売りを支える構図が続きます。日米の政策金利の見込みの差が変わらなければ、ドルを持つ利点も大きくは変わりません。",
+next:"12月15日22時30分（日本時間）発表予定の米11月生産者物価指数で、物価圧力の鈍化が示されるかです。鈍化が示されれば追加利上げ観測は弱まります。",
+path:"core_loop_research::fx_policy_differential"},
+{label:"米10年債利回り",value:"4.855％",q:"長期金利と株価へはどう届く？",kind:"related",
+key:"鍵は、長く貸すことへの金利の上乗せが増えるかどうかです。",
+reason:"長く貸すことへの金利の上乗せが増えれば、対象国の10年国債の金利に上がる圧力がかかり、株式の評価に使う金利を通じて株価の評価を押し下げる側に働きます。この上乗せは直接観測できる数字ではなく推計です。",
+next:"長期金利低下の理由が景気悪化への警戒かどうかです。警戒が理由であれば、利益予想そのものが下がって株価を押し下げる側に働きます。",
+path:"core_loop_research::premium55_yield"}]},
+"us-stocks":{hub:"米国株式市場",branches:[
+{label:"半導体指数SOX",value:"−3.07%",q:"15日の東京で買い戻しは止まる？",
+key:"鍵は、米半導体株の弱さを日本の関連株にも当てはめる売りが出るかどうかです。",
+reason:"SOXが3.07％下がった流れは、12月15日の東京市場でAI・半導体関連株の買い戻しを止める側に働きます。米半導体株の弱さを日本の関連株にも当てはめて売る参加者がいれば、東京で半導体関連株を売る注文が増え、受ける買いが足りなければ個別銘柄の価格が下がります。取引終了後に発表されたOracleの決算でAI需要の強さが示されたため、売りがそのまま続くとは限りません。",
+next:"15日の東京の寄り付きと、下落がAI投資の資金調達への警戒によるものか、輸出規制を巡る個別の疑念によるものかです。",
+path:"event_transmission::ce77_tokyo_n"},
+{label:"米半導体株",value:"相対的な強さ",q:"相対的な強さはどう見る？",kind:"related",
+key:"鍵は、市場全体と比べた半導体株の強さの差です。",
+reason:"米国の半導体株指数の変化率からナスダック総合の変化率を引いた差が、半導体株の相対的な強さです。その強さを日本の始値と照らして見ます。",
+next:"東京市場の寄り付きで、その差がどう残るかです。",
+path:"us_tokyo::ut70_relative"}]},
+"oil-ttf":{hub:"湾岸の原油輸出",branches:[
+{label:"船間積み替え",value:"日量約200万バレル減",q:"原油価格の下押しは進みにくい？",
+key:"鍵は、攻撃の範囲と、積み替え・通過量が戻るかどうかです。",
+reason:"イランのタンカー攻撃がオマーン湾へ広がり、湾岸の原油輸出は船間積み替えの減少で頭打ちになっています。供給の回復が止まる間、原油価格の下押しは需要の弱さだけでは進みにくくなります。需要の弱さが強まれば、価格の下押しは別に進みます。",
+next:"攻撃の範囲と、船間積み替え（12月初めから日量約200万バレル減）・ホルムズ海峡の通過量（12月は日量1,050万バレル）が戻るかどうかです。"},
+{label:"原油価格",value:"上がれば",q:"物価と政策へはどう届く？",kind:"related",
+key:"鍵は、輸入費の転嫁が広がって続くかどうかです。",
+reason:"原油価格の上昇で輸入費用が増え、企業が費用の増加を売値に上乗せする動きが広がって続けば物価を押し上げ、中央銀行の引き締め判断と長期金利に届きます。所得が追いつかなければ家計の買える量は減り、売値に上乗せできない企業では利益が圧迫されて株価の評価に届きます。",
+next:"輸入費の転嫁が広がって持続するか、為替・補助・固定価格・代替で相殺されるかです。",
+path:"core_loop_research::oil_policy"}]},
+"greer-chip":{hub:"半導体輸出規制",branches:[
+{label:"輸出規制",value:"維持される間",q:"中国向けの販売機会は限られる？",
+key:"鍵は、規制の対象範囲が見直されるかどうかです。",
+reason:"半導体の輸出規制が維持される間は、中国向けの先端半導体の販売機会は限られ、関連企業の売上見通しには下押しが残ります。技術の先端性が下がれば規制を緩める余地があるとグリア氏は述べており、対象範囲の見直しで力の向きは変わります。",
+next:"規制の対象が製品の出荷先か遠隔利用か、対象範囲の見直しがあるかです。対象が広がるほど、代替調達のコストと納期への圧力は強まります。"}]}
+};
+function branchData(n){return NEWS_BRANCHES[n.id]||null}
+function forkSVG(count){
+if(count<2)return '<svg class="fork" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M50 2 V30" fill="none" stroke="var(--b)" stroke-width="1.8" opacity=".77" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="3" rx="0.8" ry="4" fill="var(--b)"/></svg>';
+return '<svg class="fork" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">'
++'<path d="M50 3 C50 18 25 14 25 30" fill="none" stroke="var(--b)" stroke-width="1.8" opacity=".77" vector-effect="non-scaling-stroke"/>'
++'<path d="M50 3 C50 18 75 14 75 30" fill="none" stroke="var(--sea)" stroke-width="1.8" opacity=".77" vector-effect="non-scaling-stroke"/>'
++'<ellipse cx="50" cy="3" rx="0.8" ry="4" fill="var(--b)"/></svg>'}
+function branchPanelHTML(n,from){
+var d=branchData(n);if(!d||!d.branches.length)return "";
+var count=d.branches.length;
+var h='<div class="branchpanel figure">'
++(from==="home"?'<a class="maxbtn" href="#/news/'+n.id+'" aria-label="ニュースの詳細を開く">'+atlasIcon("expand",20)+"</a>":"")
++'<div class="flow'+(count===1?" one":"")+'">'
++'<div class="hub">'+atlasArt(newsArt(n),true)+"<span>"+esc(d.hub)+"</span></div>"
++forkSVG(count);
+d.branches.forEach(function(b,i){
+var wide=count>2&&count%2===1&&i===count-1;
+var longVal=String(b.value).length>8;
+h+='<button type="button" class="branchbtn'+(i%2?" alt":"")+(wide?" wide":"")+'" data-branch-news="'+n.id+'" data-branch-idx="'+i+'" data-branch-from="'+from+'" aria-label="'+esc(b.label+" "+b.value+(b.unit||"")+"　"+b.q)+'">'
++'<span class="metric"><span class="symbol">'+atlasIcon(b.icon||"graph",20)+"</span>"
++'<span><span class="mlabel">'+esc(b.label)+'</span><span class="mvalue'+(longVal?" long":"")+'">'+esc(b.value)
++(b.unit?"<i>"+esc(b.unit)+"</i>":"")+"</span></span></span>"
++'<span class="tail" aria-hidden="true"></span>'
++'<span class="endq">'+esc(b.q)+'<span class="circ">'+atlasIcon("plus",13)+"</span></span></button>"});
+return h+"</div></div>"}
+var BRANCH_KEEP=false,BRANCH_FOCUS=null;
+function branchChips(n,b){
+if(b.chips)return b.chips;
+if(!b.path)return [];
+var labels=chainChips(b.path,"news:"+n.id).filter(function(c){return !c.sep}).map(function(c){return c.label});
+return labels.length>=1&&labels.length<=4?labels:[]}
+function branchMapButton(n,b){
+if(!b.path)return "";
+var ctx="news:"+n.id,rs=pathRelIds(b.path,ctx);
+if(!rs.length)return "";
+var start=realNode(mergedNode(ctx,DATA.rels[rs[0]][0]));
+return '<button type="button" class="cta primary" data-branch-map="1" data-gopath="'+esc(b.path)+'" data-gopathnode="'+esc(start)+'">'
++atlasIcon("graph",20)+"この経路を全体図で見る</button>"}
+function openBranchSheet(newsId,idx,from,restore){
+var n=ED.news.filter(function(x){return x.id===newsId})[0];
+var d=n&&branchData(n);if(!d||!d.branches[idx])return false;
+var b=d.branches[idx],dlg=document.getElementById("branchdlg");
+if(!dlg)return false;
+var chips=branchChips(n,b);
+var chipsHTML=chips.length?'<div class="mini-path">'+chips.map(function(c,i){
+return (i?atlasIcon("next",14):"")+'<span class="chip">'+esc(c)+"</span>"}).join("")+"</div>"
+:'<div class="pathspace"></div>';
+dlg.innerHTML='<div class="sheet"><div class="sheethead"><span class="topic">'
++esc(d.hub)+"　/　"+esc(b.label)+(b.kind==="related"?"（関連する仕組み）":"")+"</span>"
++'<button type="button" class="ico" data-branch-close aria-label="閉じる">'+atlasIcon("close",20)+"</button></div>"
++'<h1 id="branchtitle">'+esc(b.q)+"</h1>"
++'<p class="key">'+esc(b.key)+"</p>"+chipsHTML
++"<p>"+esc(b.reason)+"</p>"
++'<div class="test"><h2>次に見るもの</h2><p>'+esc(b.next)+"</p></div>"
++branchMapButton(n,b)
++(from==="detail"?"":'<a class="cta secondary" href="#/news/'+n.id+'" data-branch-detail="1">ニュースの詳細</a>')
++"</div>";
+if(!restore&&typeof CURRENT_ENTRY!=="undefined"&&CURRENT_ENTRY){
+CURRENT_ENTRY.branch={newsId:newsId,idx:idx,from:from};
+if(typeof saveStack==="function")saveStack(true)}
+if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+var closeBtn=dlg.querySelector("[data-branch-close]");
+if(closeBtn)closeBtn.focus();
+return true}
+function closeBranchSheet(keep){
+var dlg=document.getElementById("branchdlg");
+if(!dlg||!dlg.open)return;
+BRANCH_KEEP=!!keep;
+dlg.close()}
+var LT_PERIOD=5,LT_CURRENT=null;
+function ltRows(s){return s.years.slice(-LT_PERIOD)}
+function ltRange(rows){var lo=null,hi=null;rows.forEach(function(r){if(r[1]!=null)lo=lo==null?r[1]:Math.min(lo,r[1]);if(r[2]!=null)hi=hi==null?r[2]:Math.max(hi,r[2])});
+if(lo==null){rows.forEach(function(r){if(r[3]!=null){lo=lo==null?r[3]:Math.min(lo,r[3]);hi=hi==null?r[3]:Math.max(hi,r[3])}})}
+return lo==null?null:[lo,hi]}
+function ltFmt(v,s,mode,axis){var step=s.round_step,r;
+if(mode==="floor")r=Math.floor(v/step+1e-9)*step;else if(mode==="ceil")r=Math.ceil(v/step-1e-9)*step;else r=Math.round(v/step)*step;
+var unit=axis?(s.unit==="％"?"％":""):s.unit;
+if(Math.abs(r)>=10000){var man=Math.floor(r/10000),rem=Math.round((r-man*10000)/1000);
+if(rem===10){man+=1;rem=0}
+return man+"万"+(rem?rem+"千":"")+unit}
+var dec=step<0.05?2:step<0.5?1:0;
+var t=r.toFixed(dec);if(t==="-0.0"||t==="-0.00")t=t.slice(1);
+var parts=t.split("."),ip=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+return ip+(parts[1]?"."+parts[1]:"")+unit}
+function ltChipFmt(v,s){var t=v.toFixed(s.decimals);if(t==="-0.0")t="0.0";
+var parts=t.split("."),ip=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+return ip+(parts[1]?"."+parts[1]:"")+s.unit}
+function ltSummary(f,s){var rows=ltRows(s),rg=ltRange(rows);if(!rg)return "";
+var t="直近"+LT_PERIOD+"年はだいたい"+ltFmt(rg[0],s,"floor")+"〜"+ltFmt(rg[1],s,"ceil")+"。";
+var today=f.value_num;
+if(today==null)return t;
+if(today>rg[1])return t+"今日はその範囲を上回っています。";
+if(today<rg[0])return t+"今日はその範囲を下回っています。";
+var pos=rg[1]>rg[0]?(today-rg[0])/(rg[1]-rg[0]):0.5;
+return t+"今日はその範囲の"+(pos<1/3?"下側":pos>2/3?"上側":"中ほど")+"です。"}
+function ltChip(f,s){var today=f.value_num;if(today==null)return "";
+var asOfYear=+((f.as_of||"").slice(0,4))||s.years[s.years.length-1][0];
+var ref=null;s.years.forEach(function(r){if(r[0]===asOfYear-LT_PERIOD)ref=r[3]});
+if(ref==null)return "";
+var t=LT_PERIOD+"年前の年末 "+ltChipFmt(ref,s)+" → 今日 "+ltChipFmt(today,s);
+if(s["yield"]){var d=today-ref;return t+"（"+(d>=0?"+":"−")+Math.abs(d).toFixed(1)+"ポイント）"}
+var ratio=ref!==0?today/ref:null;if(ratio==null)return t;
+if(ratio>=0.9&&ratio<=1.1)return t+"。ほぼ同じ水準です。";
+return t+"（約"+ratio.toFixed(1)+"倍）"}
+function ltInnerHTML(f){var s=MARKET_LONGTERM.series[f.id];
+if(!s)return '<p class="ltnote">長期の水準はまだ用意できていません。</p>';
+var asOfYear=+((f.as_of||"").slice(0,4))||s.years[s.years.length-1][0];
+var rows=ltRows(s),today=f.value_num;
+var h='<p class="ltsum">'+esc(ltSummary(f,s))+"</p>";
+var chip=ltChip(f,s);if(chip)h+='<p class="ltchip">'+esc(chip)+"</p>";
+h+='<div class="ltseg" role="group" aria-label="表示する期間">'
++'<button type="button" data-lt-period="5" aria-pressed="'+(LT_PERIOD===5)+'">5年</button>'
++'<button type="button" data-lt-period="10" aria-pressed="'+(LT_PERIOD===10)+'">10年</button></div>';
+h+='<div class="ltchart" id="ltchart"></div>';
+h+='<ul class="ltyears'+(LT_PERIOD===10?" cols":"")+'">';
+rows.forEach(function(r){var cur=r[0]===asOfYear;
+var mid=(r[1]!=null&&r[2]!=null)?"だいたい"+ltFmt(r[1],s,"floor")+"〜"+ltFmt(r[2],s,"ceil")
+:(cur?"年ごとの範囲は取得できていません":"取得できていません");
+var right=cur?(today!=null?"今日"+ltFmt(today,s,"near"):"")
+:(r[3]!=null?"年末"+ltFmt(r[3],s,"near"):"");
+h+='<li><span class="ltv">'+r[0]+"年"+(cur?"（ここまで）":"")+"</span>　"+esc(mid)
++(right?'　<span class="ltv">'+esc(right)+"</span>":"")+"</li>"});
+h+="</ul>";
+h+='<p class="ltnote">'+esc(s.definition+"。"+(s.extra?s.extra+"。":"")+"長期の出典："+s.source+"。")+"</p>";
+return h}
+function drawLtChart(f){var el=document.getElementById("ltchart");if(!el||!f)return;
+var s=MARKET_LONGTERM.series[f.id];if(!s)return;
+var W=el.clientWidth||348,H=W<420?220:240;
+var rows=ltRows(s).filter(function(r){return r[1]!=null||r[3]!=null});
+var today=f.value_num,slots=rows.length+(today!=null?1:0);if(!slots)return;
+var lo=null,hi=null;
+rows.forEach(function(r){[r[1],r[2],r[3]].forEach(function(v){if(v!=null){lo=lo==null?v:Math.min(lo,v);hi=hi==null?v:Math.max(hi,v)}})});
+if(today!=null){lo=lo==null?today:Math.min(lo,today);hi=hi==null?today:Math.max(hi,today)}
+var pad=(hi-lo)*0.08||1,y0=lo-pad,y1=hi+pad;
+var ml=58,mr=40,mt=16,mb=30,pw=W-ml-mr,ph=H-mt-mb,slot=pw/slots;
+function X(i){return ml+slot*(i+0.5)}
+function Y(v){return mt+ph*(1-(v-y0)/(y1-y0))}
+function n(v){return Math.round(v*10)/10}
+var step=s.round_step;
+var ticks=[Math.floor(lo/step+1e-9)*step,Math.round(((lo+hi)/2)/step)*step,Math.ceil(hi/step-1e-9)*step];
+var seen={},g='<svg viewBox="0 0 '+W+" "+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+esc(ltSummary(f,s))+'">';
+ticks.forEach(function(tv){var key=tv.toFixed(4);if(seen[key])return;seen[key]=1;var y=Y(tv);
+g+='<line x1="'+ml+'" y1="'+n(y)+'" x2="'+(W-mr)+'" y2="'+n(y)+'" stroke="var(--line)" stroke-width="1"/>'
++'<text x="'+(ml-7)+'" y="'+n(y+4)+'" text-anchor="end" font-size="13" fill="var(--mut)">'+esc(ltFmt(tv,s,"near",true))+"</text>"});
+var bw=Math.min(28,slot*0.55),pts=[];
+rows.forEach(function(r,i){var x=X(i);
+if(r[1]!=null&&r[2]!=null){var cur=r[3]==null;
+g+='<rect x="'+n(x-bw/2)+'" y="'+n(Y(r[2]))+'" width="'+n(bw)+'" height="'+n(Math.max(2,Y(r[1])-Y(r[2])))+'" rx="4" fill="var(--soft)" stroke="var(--b)" stroke-opacity="0.45"'+(cur?' stroke-dasharray="4 3"':"")+"/>"}
+if(r[3]!=null)pts.push([x,Y(r[3])]);
+if(LT_PERIOD===5||W>=460||i%2===0)
+g+='<text x="'+n(x)+'" y="'+(H-9)+'" text-anchor="middle" font-size="13" fill="var(--mut)">’'+String(r[0]).slice(2)+"</text>"});
+if(pts.length>1)g+='<polyline points="'+pts.map(function(p){return n(p[0])+","+n(p[1])}).join(" ")+'" fill="none" stroke="var(--b)" stroke-opacity="0.5" stroke-width="1.5"/>';
+pts.forEach(function(p){g+='<circle cx="'+n(p[0])+'" cy="'+n(p[1])+'" r="4" fill="var(--b)"/>'});
+if(today!=null){var tx=X(rows.length),ty=Y(today);
+g+='<line x1="'+ml+'" y1="'+n(ty)+'" x2="'+n(tx)+'" y2="'+n(ty)+'" stroke="var(--mut)" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>'
++'<circle cx="'+n(tx)+'" cy="'+n(ty)+'" r="6.5" fill="var(--paper)" stroke="var(--b)" stroke-width="2.5"/>'
++'<circle cx="'+n(tx)+'" cy="'+n(ty)+'" r="2.5" fill="var(--b)"/>'
++'<text x="'+n(tx)+'" y="'+n(ty>mt+20?ty-13:ty+24)+'" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">今日</text>'
++'<text x="'+n(tx)+'" y="'+(H-9)+'" text-anchor="middle" font-size="13" fill="var(--mut)">今日</text>'}
+g+="</svg>";el.innerHTML=g}
+function openMarketSheet(id){
+var f=MARKET_FRAME.filter(function(x){return x.id===id})[0];
+var dlg=document.getElementById("branchdlg");if(!f||!dlg)return;
+var dir=f.change.charAt(0)==="+"||f.change.indexOf("円安")>=0||f.change.indexOf("円は約")>=0?"":" down";
+LT_CURRENT=f;
+dlg.innerHTML='<div class="sheet"><div class="sheethead"><span class="topic">12月14日　/　'+esc(f.label)+"</span>"
++'<button type="button" class="ico" data-branch-close aria-label="閉じる">'+atlasIcon("close",20)+"</button></div>"
++'<h1 id="branchtitle">'+esc(f.value)+"</h1>"
++'<p class="key">前営業日比　'+esc(f.change)+"</p>"
++'<div class="ltwrap" id="ltwrap">'+ltInnerHTML(f)+"</div>"
++'<div class="test"><p class="small">'+esc(f.note)+"。12月14日時点、前営業日比です。</p></div></div>";
+BRANCH_KEEP=false;
+if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+drawLtChart(f);
+var closeBtn=dlg.querySelector("[data-branch-close]");
+if(closeBtn)closeBtn.focus()}
+function marketRowsHTML(){
+var h="",lastGroup=null;
+MARKET_FRAME.forEach(function(f){
+if(f.group!==lastGroup){h+='<h3 class="mktgroup">'+esc(f.group)+"</h3>";lastGroup=f.group}
+var dir=f.change.charAt(0)==="+"||f.change.indexOf("円安")>=0||f.change.indexOf("円は約")>=0?"":" down";
+h+='<button type="button" class="quote" data-market-id="'+esc(f.id)+'" aria-label="'+esc(f.label+" "+f.value+" 前営業日比 "+f.change+"。押すと5年・10年の水準が見られます")+'">'
++'<span class="name">'+esc(f.label)+'<span class="chev" aria-hidden="true">›</span></span><span class="qvals"><span class="price">'+esc(f.value)+"</span>"
++'<span class="delta'+dir+'">'+esc(f.change)+"</span></span></button>"});
+return h}
+function marketSourceHTML(){
+return '<details class="mktdetails"><summary>時点の違い・出典・限月を確認する</summary>'
++'<ul class="plainlist mktnotes">'+MARKET_FRAME.map(function(f){
+return "<li>"+esc(f.label)+"："+esc(f.note)+"</li>"}).join("")+"</ul>"
++'<p class="small mktfoot">出典：米国株・為替・米国10年債利回り・WTI原油・NY金は'
++'<a class="ext" href="https://www.reuters.com/jp/opinion/WFUY6A2PERN5DPHVSEYAFOGGM4-2026-12-14/" target="_blank" rel="noopener">ロイター「ＮＹ市場サマリー（14日）」 ↗</a>'
++'、日経平均・TOPIXは'
++'<a class="ext" href="https://finance.yahoo.co.jp/news/detail/e0a4127d18b732fc15bc2de529b0938755e12c440c3" target="_blank" rel="noopener">時事通信「東京市場サマリー（14日）」 ↗</a>'
++'、日本10年債利回りは'
++'<a class="ext" href="https://news.yahoo.co.jp/articles/926caceb8b8ef4c57b1edb196324b098fca0a90e" target="_blank" rel="noopener">共同通信「長期金利上昇2.535％」 ↗</a>'
++'です。為替と米国10年債利回りは、出典の本文に書かれた値で毎日そろえます。</p></details>'}
+function marketBoardHTML(){
+return '<div class="board" id="home-market"><div class="boardhead"><h2>主要相場</h2>'
++'<a class="textlink" href="#/market">詳細'+atlasIcon("next",14)+"</a></div>"
++'<p class="small mktsub">12月14日時点、前営業日比。</p>'
++marketRowsHTML()
++'<div class="fine">'+marketSourceHTML()+"</div></div>"}
+function marketPage(){
+return '<div class="single"><header><h1>主要相場</h1>'
++'<p class="small">12月14日時点、前営業日比。項目を押すと、5年・10年の水準が見られます。</p></header>'
++'<div class="board">'+marketRowsHTML()
++'<div class="fine">'+marketSourceHTML()+"</div></div></div>"}
+function otherLinksHTML(){
+return '<div class="heading"><h2>ほかの入口</h2></div><div class="homelinks">'
++'<a class="homelink" id="home-discovery" href="#/discoveries"><span>発見（'+ED.discoveries.length+'件）</span>'+atlasIcon("next",16)+"</a>"
++'<a class="homelink" id="home-articles" href="#/articles"><span>記事（'+DATA.articles.length+'話題）</span>'+atlasIcon("next",16)+"</a>"
++'<a class="homelink" href="#/forecasts"><span>機関予想の食い違い</span>'+atlasIcon("next",16)+"</a>"
++'<a class="homelink" href="#/other" data-sec="other-words"><span>用語の言い換え</span>'+atlasIcon("next",16)+"</a>"
++'<a class="homelink" href="#/other"><span>その他</span>'+atlasIcon("next",16)+"</a>"
++"</div>"}
+document.addEventListener("click",function(e){
+var t=e.target;
+var theme=t.closest?t.closest("[data-theme-toggle]"):null;
+if(theme){var dark=document.documentElement.hasAttribute("data-dark");
+if(dark)document.documentElement.removeAttribute("data-dark");
+else document.documentElement.setAttribute("data-dark","");
+if(typeof renderNav==="function"&&typeof CURRENT_NAV_KEY!=="undefined")renderNav(CURRENT_NAV_KEY,CURRENT_PAGE_KEY);
+return}
+var bb=t.closest?t.closest("[data-branch-news]"):null;
+if(bb){BRANCH_FOCUS=bb;
+openBranchSheet(bb.dataset.branchNews,+bb.dataset.branchIdx,bb.dataset.branchFrom||"home",false);
+return}
+var lt=t.closest?t.closest("[data-lt-period]"):null;
+if(lt){LT_PERIOD=+lt.dataset.ltPeriod;var wrap=document.getElementById("ltwrap");
+if(wrap&&LT_CURRENT){wrap.innerHTML=ltInnerHTML(LT_CURRENT);drawLtChart(LT_CURRENT);
+var nb=wrap.querySelector('[data-lt-period="'+LT_PERIOD+'"]');if(nb)nb.focus()}return}
+var mq=t.closest?t.closest("[data-market-id]"):null;
+if(mq){BRANCH_FOCUS=mq;openMarketSheet(mq.dataset.marketId);return}
+if(t.closest&&t.closest("[data-branch-close]")){closeBranchSheet(false);return}
+if(t.closest&&t.closest("[data-branch-detail]")){closeBranchSheet(true);return}
+var dlg=document.getElementById("branchdlg");
+if(dlg&&dlg.open&&t===dlg){closeBranchSheet(false)}
+},true);
+document.addEventListener("click",function(e){
+if(e.target.closest&&e.target.closest("[data-branch-map]"))closeBranchSheet(true);
+},true);
+(function(){
+var dlg=document.getElementById("branchdlg");
+if(!dlg)return;
+dlg.addEventListener("close",function(){
+if(!BRANCH_KEEP&&typeof CURRENT_ENTRY!=="undefined"&&CURRENT_ENTRY&&CURRENT_ENTRY.branch){
+CURRENT_ENTRY.branch=null;
+if(typeof saveStack==="function")saveStack(true)}
+BRANCH_KEEP=false;
+if(BRANCH_FOCUS&&document.contains(BRANCH_FOCUS))BRANCH_FOCUS.focus();
+BRANCH_FOCUS=null;LT_CURRENT=null});
+window.addEventListener("resize",function(){var d=document.getElementById("branchdlg");
+if(d&&d.open&&LT_CURRENT&&document.getElementById("ltchart"))drawLtChart(LT_CURRENT)});
+})();
+
 function route(){
 ROUTE_GUARD=true;GLOSS_SEEN={};
 lastTokyoKey=tokyoDateKey();
@@ -5601,7 +6338,7 @@ var hash=location.hash||"#/";
 var page,arg,parts=hash.replace(/^#\//,"").split("/");
 if(hash.indexOf("#//")===0){page="unknown";arg=null;parts=["unknown"]}
 else{page=parts[0]||"home";arg=parts[1]}
-var known=["home","","news","discoveries","discovery","articles","article","map","forecasts","forecast","other"];
+var known=["home","","news","market","discoveries","discovery","articles","article","map","forecasts","forecast","other"];
 if(["glossary","words","terms","yougo"].indexOf(page)>=0){
 page="other";arg="words";PENDING_SEC="other-words"}
 else if(known.indexOf(page)<0)page="unknown";
@@ -5694,7 +6431,9 @@ var reuseMap=page==="map"&&!!(MAP_DOM&&MAP_DOM.querySelector("#mapg"));
 var html,navKey=page;
 if(reuseMap)html=null;
 else if(page==="home"||page==="")html=home();
-else if(page==="news"){html=newsPage(arg);navKey="home"}
+else if(page==="news"&&!arg){html=newsListPage();navKey="newslist"}
+else if(page==="news"){html=newsPage(arg);navKey="newslist"}
+else if(page==="market"){html=marketPage();navKey="market"}
 else if(page==="discoveries")html=discoveriesPage();
 else if(page==="discovery"){html=discoveryPage(arg);navKey="discoveries"}
 else if(page==="articles")html=articlesPage();
@@ -5712,7 +6451,7 @@ else if(page==="other")html=otherPage();
 else if(page==="unknown"){html=unknownPage();navKey=""}
 else html=home();
 if(!reuseMap&&newsAgeDays()>=1&&html.indexOf('class="stale"')<0)html=freshnessHTML()+html;
-renderNav(navKey);
+renderNav(navKey,page);
 appEl.classList.remove("searching");
 if(reuseMap){appEl.innerHTML="";
 while(MAP_DOM.firstChild)appEl.appendChild(MAP_DOM.firstChild);
@@ -5721,7 +6460,7 @@ var oldStale=appEl.querySelector(":scope > .stale");
 if(newsAgeDays()>=1){var tmp=document.createElement("div");tmp.innerHTML=freshnessHTML();
 if(oldStale)oldStale.replaceWith(tmp.firstChild);else appEl.insertBefore(tmp.firstChild,appEl.firstChild)}
 else if(oldStale)oldStale.remove()}
-else appEl.innerHTML=html+'<div class="foot"><p class="small">結論は研究の経路から編集した見通しで、将来の結果を保証するものではありません。</p></div>';
+else appEl.innerHTML=html+'<div class="foot"><p class="footlinks"><a href="#/discoveries">発見</a><a href="#/articles">記事</a><a href="#/forecasts">予想</a><a href="#/other" data-sec="other-words">用語</a><a href="#/other">その他</a></p><p class="small">結論は研究の経路から編集した見通しで、将来の結果を保証するものではありません。</p></div>';
 fitPlaceholders();
 if(!reuseMap){
 bindDiagrams(appEl);
@@ -5777,7 +6516,7 @@ if(page==="map"&&mode==="push"&&pendingType==="mapButton")y=window.scrollY;
 else if(page==="map"&&arg==="all"&&(mode==="push"||mode==="initial")){
 var abEl=document.getElementById("allitemsbtn");
 y=abEl?Math.max(0,abEl.getBoundingClientRect().top+window.scrollY
--((document.querySelector("nav")||{}).offsetHeight||50)-8):0}
+-((document.querySelector("header.top")||{}).offsetHeight||50)-8):0}
 else if(mode==="traversal"||mode==="rerender")y=entry.scroll||0;
 else if(mode==="initial")y=entry.scroll||(page==="map"?MAPSTATE.scroll||0:0);
 else if(mode==="push"&&pendingType==="nav")y=TAB_SCROLL[hash]||0;
@@ -5798,6 +6537,13 @@ FIRST_ROUTE=false;
 if(focusTarget)focusSectionEl(focusTarget);
 else if(mode==="traversal"&&restoreFocusKey(entry.focusKey)){}
 else if(h1){h1.setAttribute("tabindex","-1");try{h1.focus({preventScroll:true})}catch(err){}}
+var backCheck=appEl.querySelector("[data-backprev-check]");
+if(backCheck){var prevE=prevEntry();
+if(prevE&&prevE.hash!==hash){backCheck.setAttribute("href",prevE.hash);backCheck.dataset.backprev="1"}}
+if(entry.branch&&(mode==="traversal"||mode==="initial"||mode==="rerender")){
+var br=entry.branch;
+if((page==="home"||page==="")&&br.from==="home")openBranchSheet(br.newsId,br.idx,br.from,true);
+else if(page==="news"&&arg===br.newsId)openBranchSheet(br.newsId,br.idx,br.from,true)}
 requestAnimationFrame(function(){
 requestAnimationFrame(function(){ROUTE_GUARD=false})});
 }
