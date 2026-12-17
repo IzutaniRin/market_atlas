@@ -5026,9 +5026,9 @@ font-size:13px;font-weight:650;cursor:pointer}
    文字は24/17/13pxのみ（図上は倍率によらず実寸13px）。 */
 .flowsvg .ftodaynum{cursor:pointer}
 .flowsvg .ftodaynum:focus{outline:none}
-.flowsvg .ftodaynum circle.badge{fill:var(--paper);stroke:var(--ink)}
+.flowsvg .ftodaynum .badge{fill:var(--paper);stroke:var(--ink)}
 .flowsvg .ftodaynum text{font-size:var(--fstepfs,13px);font-weight:700;fill:var(--ink);text-anchor:middle}
-.flowsvg .ftodaynum:focus circle.badge,.flowsvg .ftodaynum.sel circle.badge{stroke-width:2.6}
+.flowsvg .ftodaynum:focus .badge,.flowsvg .ftodaynum.sel .badge{stroke-width:2.6}
 .flowsvg.flownumtile .fmkt.sel[data-fmkt="usdjpy"] .fmlab{font-size:calc(var(--fstepfs,13px)*1.3077);transform:translateY(calc(var(--fstepfs,13px)*0.55))}
 .flowsvg.flownumtile .fmkt.sel[data-fmkt="usdjpy"] .fmsub{display:none}
 .flowsvg.flownumsmall .fcat,.flowsvg.flownumsmall .fcatn{display:none}
@@ -5044,6 +5044,8 @@ border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700
 .flowtodayrow .ftrunk{display:block;font-size:13px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
 .flowtodayrow[aria-pressed="true"] .ftrname{text-decoration:underline;text-underline-offset:4px}
 .flowtodayrow[aria-pressed="true"] .ftrnum{background:var(--ink);color:var(--bg)}
+/* 監督指示36: 最終取得は判断文と分けて別行に出す */
+body[data-page="map"] .maplead{white-space:pre-line}
 </style>
 </head><body>
 <header class="top"><div class="headwrap head" id="nav"><a class="brand" href="#/">ニュースと市場のつながり</a><nav class="topnav" aria-label="主要"><a href="#/" class="on" aria-current="page">今日</a><a href="#/news">ニュース</a><a href="#/market">主要相場</a><a href="#/indicators">指標</a><a href="#/map">全体図</a></nav></div></header><div id="stickyback" hidden></div>
@@ -5115,7 +5117,10 @@ return{news:n.map(function(r){var o={id:r[0],tag:r[1]},x=r[16]||{};
 if(x.hero!==undefined){o.hero=x.hero;o.heroReason=x.heroReason}
 o.headline=r[2];o.source=r[3];o.date=r[4];o.url=r[5];o.summary=r[6];o.conclusion=r[7];o.however=r[8];o.strength=r[9];o.paths=pathsOf(r[10]);o.articles=r[11];o.discoveries=r[12];o.preview=r[13];o.candidate=r[14];o.routeAreas={};
 o.paths.forEach(function(p,i){o.routeAreas[p]=r[15][i].map(function(j){return areas[j]})});
-if(x.noRouteReason!==undefined)o.noRouteReason=x.noRouteReason;return o}),
+if(x.noRouteReason!==undefined)o.noRouteReason=x.noRouteReason;
+/* 同じ発表の転載・更新は event に同じ識別子を入れる。独立した材料の
+   数はこの識別子で数え、記事の本数とは分ける */
+if(x.event!==undefined)o.event=x.event;return o}),
 discoveries:d.map(function(r){var o={id:r[0],title:r[1],tag:r[2],conclusion:r[3],however:r[4]},x=r[7]||{};
 if(x.strength!==undefined)o.strength=x.strength;
 o.paths=pathsOf(r[5]);
@@ -11276,8 +11281,15 @@ MAPSTATE={q:"",sel:null,tx:0,ty:0,k:1,scroll:0,shown:20,panelOpen:false,center:f
 area:"",areaFilter:"",rewrite:"",pinPath:null,pinLoop:null,origin:null,fitArea:false,view:"agg"};
 saveMapState(true)}
 var stackSaveAt=0;
+var stackSaveTimer=0;
 function saveStack(force){var now=Date.now();
-if(!force&&now-stackSaveAt<300)return;stackSaveAt=now;
+if(!force&&now-stackSaveAt<300){
+/* 間引いた分は少し遅れて必ず保存し、倍率・位置の書き戻しを
+   再読み込みで失わない */
+if(!stackSaveTimer)stackSaveTimer=setTimeout(function(){
+stackSaveTimer=0;saveStack(true)},320);
+return}
+stackSaveAt=now;
 storeSet("sessionStorage","navStack",{stack:NAVSTACK,idx:NAVIDX})}
 function newEntry(hash){return{id:++ENTRY_SEQ,hash:hash,scroll:0,searchQ:"",searchOpen:false,map:null}}
 function syncMapEntry(){if(CURRENT_ENTRY&&lastPage==="map")CURRENT_ENTRY.map=mapSnapshot()}
@@ -11297,8 +11309,11 @@ if(openPanel&&openPanel.dataset.node&&openDiagram)
 CURRENT_ENTRY.diagram={ctx:openDiagram.dataset.ctx||"",node:openPanel.dataset.node};
 else if(lastPage!=="map")CURRENT_ENTRY.diagram=null;
 if(lastPage==="map"){MAPSTATE.scroll=window.scrollY;CURRENT_ENTRY.map=mapSnapshot();
-if(typeof FLOW_SEL!=="undefined"&&typeof flowCloneSel==="function")
-CURRENT_ENTRY.flow=flowCloneSel(FLOW_SEL)}
+if(typeof FLOW_SEL!=="undefined"&&typeof flowCloneSel==="function"){
+CURRENT_ENTRY.flow=flowCloneSel(FLOW_SEL);
+/* 市場・個別経路の倍率と位置もこの履歴項目に残し、戻る・進むで
+   再計算せず復元する。パン・ズーム自体は履歴を増やさない */
+if(typeof flowViewSnap==="function")CURRENT_ENTRY.flowView=flowViewSnap()}}
 saveStack(true)}
 function markPendingNav(type){saveDeparting();PENDING_NAV={type:type}}
 function pushSameHashEntry(){
@@ -11405,6 +11420,12 @@ SEARCH_Q=entry.searchQ||"";SEARCH_OPEN=!!entry.searchOpen;
 if(lastPage==="map"&&entry.map){
 applyMapSnapshot(entry.map);
 if(window.__mapRestore)window.__mapRestore(entry.map)}
+if(lastPage==="map"&&typeof flowSync==="function"
+&&document.getElementById("flowsvg")){
+FLOW_SEL=entry.flow?flowCloneSel(entry.flow):flowEmptySel();
+flowSync();
+if(entry.flowView&&typeof flowViewApply==="function")
+flowViewApply(entry.flowView)}
 ROUTE_GUARD=true;
 window.scrollTo(0,entry.scroll||0);
 if(!restoreFocusKey(entry.focusKey)){
@@ -12324,9 +12345,11 @@ else if(mode==="push"){FLOW_SEL=flowEmptySel();entry.flow=null}
 else FLOW_SEL=entry.flow?flowCloneSel(entry.flow):flowEmptySel();
 if(reuseMap&&window.__mapSync)window.__mapSync(arg,parts[2]);
 else bindMap();
-if(arg==="flow")flowApplyEntry(parts[2]);
-else if(reuseMap)flowSync();
+if(arg==="flow")flowApplyEntry(parts[2],entry,mode);
+else if(reuseMap){flowSync();
+if(mode!=="push"&&entry.flowView)flowViewApply(entry.flowView)}
 entry.flow=flowCloneSel(FLOW_SEL);
+entry.flowView=flowViewSnap();
 entry.map=mapSnapshot()}
 if(page==="forecast")bindForecastDetail();
 bindGlossFilter();
@@ -14152,6 +14175,16 @@ var FLOW_NEWS_SHORT={"boj-hike":"日銀会合","openai-credit":"OpenAIの信用�
 "defense-funding":"防衛財源","ecb-boe":"ECB・英中銀","panasonic-price":"パナソニックの値上げ"};
 function flowNewsShort(id){var n=ED.news.filter(function(x){return x.id===id})[0];
 return FLOW_NEWS_SHORT[id]||(n?newsHeadline(n):id)}
+function flowNewsById(id){
+return ED.news.filter(function(x){return x.id===id})[0]||null}
+/* 独立した材料の識別子。同じ発表の転載・更新は event が同じなので
+   一つの材料として数え、記事の本数や経路数とは分ける */
+function flowMaterialKey(id){
+var n=flowNewsById(id);
+return n&&n.event?"event:"+n.event:"news:"+id}
+function flowMaterialRepId(ids){
+var hit=ED.news.filter(function(n){return ids.indexOf(n.id)>=0})[0];
+return hit?hit.id:ids[0]}
 var FLOW_LEAD_SHORT={"boj-hike":"日銀の追加利上げ時期"};
 /* ホーム主役の起点だけ短い名前を出す。主役と一致する経路が全体図に
    無ければ、別の点を光らせず名前も出さない */
@@ -14217,14 +14250,22 @@ cat:flowCatOfNode(start),dir:market==="usdjpy"?flowDirOf(pid):null,news:[]};
 paths.push(rec);byPid[pid]=rec;
 var m=mat("node:"+start,"node",start,plainLabel(start),rec.cat);
 m.pathIds.push(pid)});
+var seenEvent={};
 ED.news.forEach(function(n){
 var pids=(n.paths||[]).filter(function(pid){return byPid[pid]});
 pids.forEach(function(pid){(byPid[pid].news=byPid[pid].news||[]).push(n.id)});
 if(!pids.length)return;
+/* 同じ発表の転載・更新では点を増やさず、経路だけを同じ材料へ足す */
+if(n.event&&seenEvent[n.event]){
+var em=seenEvent[n.event];
+pids.forEach(function(pid){
+if(em.pathIds.indexOf(pid)<0)em.pathIds.push(pid)});
+return}
 var cat=FLOW_NEWS_CAT[n.id];
 if(cat===undefined)cat=flowCatOfNode(byPid[pids[0]].start);
 var m=mat("news:"+n.id,"news",n.id,newsHeadline(n),cat);
-m.pathIds=pids.slice()});
+m.pathIds=pids.slice();
+if(n.event)seenEvent[n.event]=m});
 /* 材料の点の位置: 分類の列の中で格子状に。ニュースを先に置く。 */
 var W=1400,catX=FLOW_CATS.map(function(_,i){return 100+i*200});
 FLOW_CATS.forEach(function(_,ci){
@@ -14425,6 +14466,14 @@ var sec=document.getElementById("flowsec");
 if(sec)sec.classList.toggle("flowfit",FLOW_VIEW.k<=1.01);
 if(typeof flowStepsHTML==="function"&&FLOW_SEL.path)flowStepsHTML();
 if(typeof flowTodayHTML==="function"&&(FLOW_SEL.path||FLOW_SEL.market))flowTodayHTML();
+/* 倍率と位置は現在の履歴項目にだけ書き戻す。履歴は増やさない。
+   画面を作っている最中（lastPageがまだ全体図でない間）は書かず、
+   保存済みの表示を初期表示で上書きしない */
+if(typeof CURRENT_ENTRY!=="undefined"&&CURRENT_ENTRY
+&&typeof lastPage!=="undefined"&&lastPage==="map"
+&&/^#\/map/.test(CURRENT_ENTRY.hash||"")){
+CURRENT_ENTRY.flowView=flowViewSnap();
+if(typeof saveStack==="function")saveStack()}
 flowBgEnsure()}
 function flowSettleView(){
 if(FLOW_SETTLE)clearTimeout(FLOW_SETTLE);
@@ -14536,11 +14585,22 @@ flowViewApply(v);return true}
 return flowFitMarket()}
 function flowUnit(){var svg=document.getElementById("flowsvg");
 return svg&&svg.clientWidth?svg.clientWidth/1400*FLOW_VIEW.k:0}
-function flowTodayRecs(){var d=flowBuild();
+function flowTodayOrderOf(rec){
+var best=9;
+rec.news.forEach(function(id){
+var o=FLOW_TODAY_ORDER[id];
+if(o!==undefined&&o<best)best=o});
+return best}
+function flowTodayNewsIndex(rec){
+var best=999;
+rec.news.forEach(function(id){
+ED.news.forEach(function(n,i){if(n.id===id&&i<best)best=i})});
+return best}
+function flowTodayRecs(){
 return flowFiltered().filter(function(r){return r.news.length})
 .sort(function(a,b){
-var oa=FLOW_TODAY_ORDER[a.news[0]],ob=FLOW_TODAY_ORDER[b.news[0]];
-return (oa===undefined?9:oa)-(ob===undefined?9:ob)})}
+return flowTodayOrderOf(a)-flowTodayOrderOf(b)
+||flowTodayNewsIndex(a)-flowTodayNewsIndex(b)})}
 /* 狭い画面で市場を選んだ直後の初期表示。関連する起点、共通段
    （ドル円のとき）、選択市場のタイルが入る範囲に合わせる。
    本数や座標は固定せず、その市場の今日の経路から求める。
@@ -14583,8 +14643,7 @@ var m=d.materials["node:"+r.start];if(!m)return;
 var name=flowTodayNames([r]).join("、")+(flowTodayMid(r).cond?"（条件次第）":"");
 rects.push({x:FLOW_VIEW.x+m.x*unit-name.length*13/2,
 y:FLOW_VIEW.y+(m.y+28)*unit-14,w:name.length*13,h:18});
-var mm=flowTodayMid(r),unk=null;
-r.news.forEach(function(id){if(FLOW_TODAY_UNKNOWN[id])unk=FLOW_TODAY_UNKNOWN[id]});
+var mm=flowTodayMid(r),unk=flowUnknownText(r.news);
 var lab=(FLOW_SEL.market==="usdjpy"&&unk?unk:mm.label).split("\n");
 var i=r.nodes.indexOf(mm.node),pt=i>=0?flowPathPts(r)[i]:null;
 if(pt){var mw=Math.max.apply(null,lab.map(function(t){return t.length}))*13;
@@ -14674,7 +14733,7 @@ var r=m.kind==="news"?8:5;
 var isTodayStart=m.kind==="node"&&d.todayStarts[m.id];
 h+='<g class="fdot'+(isTodayStart?" today":"")+'" data-fmat="'+esc(m.key)+'" tabindex="0" role="button" aria-pressed="false" '
 +'aria-label="'+esc((m.kind==="news"?"ニュース：":"材料：")+m.label+"（経路"+m.pathIds.length+"本）"
-+(isTodayStart?"。今日の関連ニュースの起点":""))+'">'
++(isTodayStart?"。"+newsDayLabel()+"の関連ニュースの起点":""))+'">'
 +'<circle cx="'+m.x+'" cy="'+m.y+'" r="13" fill="transparent"/>'
 +'<circle class="fdotring" cx="'+m.x+'" cy="'+m.y+'" r="'+(r+(isTodayStart?5:4))+'"/>'
 +'<circle cx="'+m.x+'" cy="'+m.y+'" r="'+r+'" fill="var(--fc'+m.cat+')"'
@@ -14703,14 +14762,17 @@ svg.innerHTML=h;
 var newsCount=d.matList.filter(function(m){return m.kind==="news"}).length;
 var todayPathCount=d.paths.filter(function(r){return r.news.length}).length;
 document.getElementById("flowlegend").textContent=
-"輪のある点は今日の関連ニュース";
+"輪のある点は"+newsDayLabel()+"の関連ニュース";
 var detailNote=document.getElementById("flowdetailnote");
 if(detailNote)detailNote.textContent=
-"輪のある点は今日の関連ニュースがつながる起点で、大きな点は今日のニュース"+newsCount+"件です。"
+"輪のある点は"+newsDayLabel()+"の関連ニュースがつながる起点で、大きな点は"
++newsDayLabel()+"のニュース"+newsCount+"件です。"
 +"小さな点は研究経路の入口項目です。"
-+"線は研究経路"+d.paths.length+"本で、そのうち今日のニュースが通る経路は"
++"線は研究経路"+d.paths.length+"本で、そのうち"+newsDayLabel()
++"のニュースが通る経路は"
 +todayPathCount+"本です。ニュースの件数と経路の本数は別の集計です。"
-+"今日のニュースと結びつかない線は、今日の反応ではありません。"
++newsDayLabel()+"のニュースと結びつかない線は、"
++(newsAgeDays()>=1?"その日":"今日")+"の反応ではありません。"
 +"分類は表示上の振り分けで、線の接続は研究データのままです。";
 svg.querySelectorAll("[data-fmat]").forEach(function(el){
 function go(){flowSelectMaterial(el.dataset.fmat)}
@@ -14752,15 +14814,61 @@ if(FLOW_SEL.material)return"#/map/flow/mat~"+FLOW_SEL.material.replace(":","~")
 +(FLOW_SEL.market?"~"+FLOW_SEL.market:"");
 if(FLOW_SEL.market)return"#/map/flow/"+FLOW_SEL.market;
 return"#/map/flow"}
-function flowCommit(){
+function flowPrevSnap(){
+return{sel:flowCloneSel(FLOW_SEL),view:flowViewSnap()}}
+function flowSelEqual(a,b){
+return!!(a&&b&&(a.material||null)===(b.material||null)
+&&(a.market||null)===(b.market||null)&&(a.path||null)===(b.path||null)
+&&(a.cond||null)===(b.cond||null))}
+/* 監督指示35: 市場（や材料）から個別経路を開くときは、直前の選択・
+   倍率・位置を今の履歴項目に残したうえで、経路用に履歴を1つ積む。
+   ブラウザの「戻る」で市場へ、「進む」で同じ経路へ戻れる。
+   同じ行を再度押して経路を閉じるとき、直前の履歴がその市場表示
+   そのものなら「戻る」に寄せ、履歴を二重にしない。直リンクで
+   経路を開いた場合は直前の履歴がないため、架空の履歴は作らない。
+   パン・ズームではこの関数は呼ばれず、履歴は増えない */
+function flowCommit(prev){
+var cur=location.hash||"#/";
+var onMap=/^#\/map(\/flow(\/.*)?)?$/.test(cur);
+if(prev&&onMap&&typeof CURRENT_ENTRY!=="undefined"&&CURRENT_ENTRY
+&&typeof NAVSTACK!=="undefined"){
+if(FLOW_SEL.path&&FLOW_SEL.path!==prev.sel.path){
+CURRENT_ENTRY.flow=flowCloneSel(prev.sel);
+CURRENT_ENTRY.flowView=prev.view;
+CURRENT_ENTRY.scroll=window.scrollY;
+if(typeof saveTabScroll==="function")
+saveTabScroll(CURRENT_ENTRY.hash,window.scrollY);
+if(typeof mapSnapshot==="function")CURRENT_ENTRY.map=mapSnapshot();
+NAVSTACK=NAVSTACK.slice(0,NAVIDX+1);
+var entry=JSON.parse(JSON.stringify(CURRENT_ENTRY));
+entry.id=++ENTRY_SEQ;entry.hash=flowHashForSel();
+entry.flow=flowCloneSel(FLOW_SEL);entry.flowView=null;
+entry.scroll=window.scrollY;
+entry.branch=null;entry.indBranch=null;entry.diagram=null;
+NAVSTACK.push(entry);
+if(NAVSTACK.length>80)NAVSTACK.shift();
+NAVIDX=NAVSTACK.length-1;CURRENT_ENTRY=entry;
+lastHash=entry.hash;
+try{history.pushState({navId:entry.id},"",entry.hash)}catch(err){}
+if(typeof saveStack==="function")saveStack(true);
+return"push"}
+if(prev.sel.path&&!FLOW_SEL.path&&NAVIDX>0){
+var backEntry=NAVSTACK[NAVIDX-1];
+if(backEntry&&flowSelEqual(backEntry.flow,FLOW_SEL)
+&&backEntry.hash===flowHashForSel()){
+/* 離れる側の保存で経路の選択と表示が上書きされないよう、
+   戻る前に経路表示へ戻しておく。「進む」で同じ経路を再現する */
+FLOW_SEL=flowCloneSel(prev.sel);
+history.back();
+return"back"}}}
 if(typeof CURRENT_ENTRY!=="undefined"&&CURRENT_ENTRY)
 CURRENT_ENTRY.flow=flowCloneSel(FLOW_SEL);
-var cur=location.hash||"#/";
-if(/^#\/map(\/flow(\/.*)?)?$/.test(cur)){
+if(onMap){
 var h=flowHashForSel();
 if(!flowHasSel()&&cur==="#/map")h=cur;
 if(h!==cur&&typeof replaceHashEntry==="function")replaceHashEntry(h)}
-if(typeof saveStack==="function")saveStack(true)}
+if(typeof saveStack==="function")saveStack(true);
+return"replace"}
 function flowSetFromToken(arg){
 FLOW_SEL=flowEmptySel();
 if(!arg)return;
@@ -14779,19 +14887,21 @@ if(seg[2]&&FLOW_MARKETS.some(function(m){return m.id===seg[2]}))
 FLOW_SEL.market=seg[2]}return}
 if(FLOW_MARKETS.some(function(m){return m.id===arg}))FLOW_SEL.market=arg}
 function flowSelectMaterial(key){
+var prev=flowPrevSnap();
 if(!flowHasSel())flowSaveView();
 FLOW_SEL.material=FLOW_SEL.material===key?null:key;
 FLOW_SEL.path=null;FLOW_SEL.cond=null;FLOW_SEL.showAll=false;
-flowSync();flowCommit();
+flowSync();if(flowCommit(prev)==="back")return;
 if(FLOW_SEL.material){var m=flowBuild().materials[key];
 if(m)flowEnsureRect(m.x-70,4,m.x+70,m.y+24)}
 else if(!flowHasSel())flowRestoreView()}
 function flowSelectMarket(id){
+var prev=flowPrevSnap();
 if(!flowHasSel())flowSaveView();
 FLOW_SEL.market=FLOW_SEL.market===id?null:id;
 FLOW_SEL.path=null;FLOW_SEL.cond=null;FLOW_SEL.showAll=false;
 FLOW_MARKET_VIEW=null;
-flowSync();flowCommit();
+flowSync();if(flowCommit(prev)==="back")return;
 if(FLOW_SEL.market){
 /* 狭い画面では起点・共通段・選択市場が入る初期表示にする。
    PCは従来どおりタイルが見える範囲への最小移動だけ */
@@ -14799,18 +14909,24 @@ if(!flowFitMarket()){var x=flowBuild().marketX[id];
 flowEnsureRect(x-76,648,x+76,712)}}
 else if(!flowHasSel())flowRestoreView()}
 function flowClear(){
+var prev=flowPrevSnap();
 FLOW_SEL=flowEmptySel();FLOW_MARKET_VIEW=null;
-flowSync();flowCommit();flowRestoreView()}
+flowSync();if(flowCommit(prev)==="back")return;flowRestoreView()}
 /* 日銀の枝から開く場合は、選んだ条件（早まる／遅れる）を保持する。
    研究上は条件付きの一本で、条件でドル円の向きが分かれる。
    対応のない方向の線は作らない */
-function flowApplyEntry(arg){
+function flowApplyEntry(arg,entry,mode){
 flowSetFromToken(arg);flowSync();
 if(arg&&!flowHasSel())flowCommit();
+/* 戻る・進む・再読み込みでは、この履歴項目に残した倍率と位置を
+   そのまま復元し、初期表示を作り直さない */
+if(entry&&entry.flowView
+&&(mode==="traversal"||mode==="initial"||mode==="rerender")){
+flowViewApply(entry.flowView);return}
 if(arg==="boj-hike"||arg==="boj-early"||arg==="boj-late"){
 flowSaveView();
 var sec=document.getElementById("flowsec");
-if(sec)sec.scrollIntoView();
+if(sec&&mode!=="traversal")sec.scrollIntoView();
 flowFitPath(flowBuild().byPid["meeting_windows::mw67_dollar"])}
 else if(FLOW_SEL.path&&flowBuild().byPid[FLOW_SEL.path]){
 /* 個別経路の直リンクも狭い画面では経路全体から開く。
@@ -14824,10 +14940,13 @@ FLOW_MARKET_VIEW=null;flowFitMarket()}}
    研究上の経路数と今日のニュースが通る経路を分け、重みがないため
    主因・優勢とは呼ばない */
 function flowTodayNames(recs){
-var seen={};
-recs.forEach(function(r){r.news.forEach(function(id){seen[id]=1})});
-return ED.news.filter(function(n){return seen[n.id]})
-.map(function(n){return flowNewsShort(n.id)})}
+var byKey={},order=[];
+recs.forEach(function(r){r.news.forEach(function(id){
+var k=flowMaterialKey(id);
+if(!byKey[k]){byKey[k]=[];order.push(k)}
+if(byKey[k].indexOf(id)<0)byKey[k].push(id)})});
+return order.map(function(k){
+return flowNewsShort(flowMaterialRepId(byKey[k]))})}
 /* 今日のニュースが通る経路で、向きを左右する中間点と、1本選んだときに
    展開する途中の段。ニュースと経路の対応は原文と照合したものだけを置き、
    対応表にない経路は中間の項目名から作る。方向が条件で変わるものは
@@ -14879,6 +14998,178 @@ var FLOW_TODAY_UNKNOWN={
 "electricity-jan":"浮いた分を家計が\n使うかは未定",
 "us-china-summit":"休戦の延長可否と\n関税負担は未定"};
 var FLOW_TODAY_ORDER={"boj-hike":0,"electricity-jan":1,"us-china-summit":2};
+/* 監督指示35・36: 日銀会見は予定・最終取得・結果の確認状況で切り替える。
+   date/at は会見予定、NEWS_FETCHED_AT は表示全体の最終取得で、判断の
+   基準日時はこの最終取得である。result は会見内容を取得したときだけ入れ、
+   fetchedAt にその取得日時を入れる。会見予定より前の取得日時しかない
+   result は会見後の確認として扱わない。expectedMoved は追加利上げ時期の
+   市場予想が実際に動いた場合だけ true にし、direction に "early"
+   （前倒し）か "late"（後ずれ）を入れる。発言の印象だけで前倒し・
+   後ずれを確定しない。予想が動いていないことを確認したら false、
+   まだ分からなければ null のままにする。同じ期間の日米予想金利の変化を
+   確認できた場合は rateDiff に {samePeriod:true,jp:"up"|"down"|"flat",
+   us:"up"|"down"|"flat"} を入れる（従来予想との比較） */
+var FLOW_BOJ_SCHEDULE={date:"2026-12-18",at:null,result:null};
+/* 材料ごとに次に確認する予定。ここに無い材料は条件の確認に戻るため、
+   ニュースが入れ替わっても古い予定は残らない */
+var FLOW_TODAY_NEXT={
+"us-china-summit":{date:"2027-01-10",label:"米中貿易休戦の期限",
+text:"{date}の米中貿易休戦の期限までに、延長の合意が示されるかを確認します。"},
+"electricity-jan":{date:"2027-02-01",label:"電気料金の補助",
+text:"電気料金の補助が続くかと、浮いた分が家計の消費に回るかを確認します。"}};
+function flowDateParts(s){
+var m=String(s||"").match(/^(\d+)-(\d+)-(\d+)/);
+return m?{y:+m[1],mo:+m[2],d:+m[3]}:null}
+function flowDateKey(p){return p.y*10000+p.mo*100+p.d}
+function flowBojDateLabel(){
+var s=flowDateParts(FLOW_BOJ_SCHEDULE.date),f=fetchedParts();
+if(!s)return"会見";
+if(s.y===f.y&&s.mo===f.mo)return s.d+"日";
+return(s.y!==f.y?s.y+"年":"")+s.mo+"月"+s.d+"日"}
+function flowPad2(n){return(n<10?"0":"")+n}
+/* 最終取得は判断文とは別行に、実際の取得日時で示す */
+function flowFetchedLabel(){
+var f=fetchedParts();
+return fetchedDayLabel()+" "+flowPad2(f.h)+":"+flowPad2(f.mi)}
+function flowDateLabel(s){
+var p=flowDateParts(s),f=fetchedParts();
+if(!p)return"";
+return(p.y!==f.y?p.y+"年":"")+p.mo+"月"+p.d+"日"}
+/* 会見内容の取得が会見予定以後であること。予定前の取得時刻を
+   会見後に確認した時刻として使わない */
+function flowBojResultValid(){
+var r=FLOW_BOJ_SCHEDULE.result;
+if(!r)return false;
+var fetched=Date.parse(r.fetchedAt||NEWS_FETCHED_AT);
+var start=FLOW_BOJ_SCHEDULE.at?Date.parse(FLOW_BOJ_SCHEDULE.at)
+:Date.parse(FLOW_BOJ_SCHEDULE.date+"T00:00:00+09:00");
+return isFinite(fetched)&&isFinite(start)&&fetched>=start}
+/* 同じ期間で片方だけが動いた場合だけ、金利差の向きを確定する。
+   両方が動いた場合は大きさが分からなければ差の向きは言えない */
+function flowBojRateDiff(){
+var r=FLOW_BOJ_SCHEDULE.result,d=r&&r.rateDiff;
+if(!d||d.samePeriod!==true)return null;
+if(d.jp==="up"&&d.us==="flat")
+return{dir:"down",label:"日米金利差は縮小",
+text:"同じ期間で日本の予想金利は従来予想より上がり、"
++"米国の予想金利は変わっていません。"
++"日米の予想金利差の縮小は円高要因です。"};
+if(d.jp==="down"&&d.us==="flat")
+return{dir:"up",label:"日米金利差は拡大",
+text:"同じ期間で日本の予想金利は従来予想より下がり、"
++"米国の予想金利は変わっていません。"
++"日米の予想金利差の拡大は円安要因です。"};
+if(d.jp==="flat"&&d.us==="down")
+return{dir:"down",label:"日米金利差は縮小",
+text:"同じ期間で日本の予想金利は変わらず、"
++"米国の予想金利は従来予想より下がっています。"
++"日米の予想金利差の縮小は円高要因です。"};
+if(d.jp==="flat"&&d.us==="up")
+return{dir:"up",label:"日米金利差は拡大",
+text:"同じ期間で日本の予想金利は変わらず、"
++"米国の予想金利は従来予想より上がっています。"
++"日米の予想金利差の拡大は円安要因です。"};
+return null}
+/* 会見の状態。基準は表示しているスナップショットの取得日時と現在。
+   予定を過ぎても結果を取得できていなければ未確認として扱い、
+   未来形の案内は残さない */
+function flowBojState(){
+if(flowBojResultValid())return"result";
+var s=flowDateParts(FLOW_BOJ_SCHEDULE.date);
+if(!s)return"before";
+var now=tokyoTodayParts(),f=fetchedParts();
+if(flowDateKey(now)>flowDateKey(s))return"passed";
+if(flowDateKey(now)===flowDateKey(s)
+&&flowDateKey(f)<flowDateKey(s))return"passed";
+if(FLOW_BOJ_SCHEDULE.at
+&&Date.now()>Date.parse(FLOW_BOJ_SCHEDULE.at))return"passed";
+return"before"}
+function flowBojResultText(){
+var r=FLOW_BOJ_SCHEDULE.result;
+if(!r||!flowBojResultValid())return"";
+var diff=flowBojRateDiff();
+if(diff)return diff.text;
+if(r.expectedMoved===true&&r.direction==="early")
+return"会見後、追加利上げ時期の市場予想は前倒しされました。";
+if(r.expectedMoved===true&&r.direction==="late")
+return"会見後、追加利上げ時期の市場予想は後ずれしました。";
+if(r.expectedMoved===false)
+return"会見後も、追加利上げ時期の市場予想は動いていません。";
+return"会見内容は確認できました。"
++"市場が次の利上げ時期をどう見直したかは、まだ分かりません。"}
+/* 未定条件の表示。日銀は会見の状態に合わせて文を切り替える */
+function flowUnknownText(ids){
+var unk=null;
+ids.forEach(function(id){
+if(FLOW_TODAY_UNKNOWN[id])unk=FLOW_TODAY_UNKNOWN[id]});
+if(ids.indexOf("boj-hike")>=0){
+var st=flowBojState(),r=FLOW_BOJ_SCHEDULE.result;
+if(st==="passed")return"会見後の情報は未確認";
+if(st==="result"){
+var diff=flowBojRateDiff();
+if(diff)return diff.label;
+if(r.expectedMoved===true&&r.direction==="early")
+return"追加利上げ予想は前倒し";
+if(r.expectedMoved===true&&r.direction==="late")
+return"追加利上げ予想は後ずれ";
+if(r.expectedMoved===false)return"追加利上げ予想は動いていない";
+return"予想が動いたかは未確認"}}
+return unk}
+/* 監督指示35: 関連材料の一覧・図の番号・判断文は同じ対象データから
+   作る。単位は独立した材料で、同じ発表の転載・更新は一つにまとめ、
+   1件から複数経路が出る場合は同じ番号の行を経路ごとに分ける。
+   材料の数と経路数は混同しない */
+function flowTodayEntries(){
+var recs=flowTodayRecs(),entries=[],nums={};
+recs.forEach(function(rec){
+var keys=[];
+rec.news.forEach(function(id){
+var k=flowMaterialKey(id);
+if(keys.indexOf(k)<0)keys.push(k)});
+keys.forEach(function(k){
+var ids=rec.news.filter(function(id){
+return flowMaterialKey(id)===k});
+if(nums[k]===undefined)nums[k]=Object.keys(nums).length+1;
+var rep=flowMaterialRepId(ids);
+var mid=flowTodayMid(rec);
+var unk=flowUnknownText(ids);
+entries.push({key:k,num:nums[k],rec:rec,newsIds:ids,repId:rep,
+name:flowNewsShort(rep),unknown:unk,
+cond:!!(mid.cond||unk||rec.dir==="cond"),
+dir:rec.dir||null})})});
+return entries.sort(function(a,b){
+return a.num-b.num
+||flowTodayOrderOf(a.rec)-flowTodayOrderOf(b.rec)
+||flowTodayNewsIndex(a.rec)-flowTodayNewsIndex(b.rec)})}
+function flowTodayMaterials(){
+var mats=[],byKey={};
+flowTodayEntries().forEach(function(e){
+if(!byKey[e.key]){
+byKey[e.key]={key:e.key,num:e.num,name:e.name,repId:e.repId,
+newsIds:[],entries:[],recs:[],unknown:null,cond:false,
+dirs:{},flat:false};
+mats.push(byKey[e.key])}
+var m=byKey[e.key];
+m.entries.push(e);
+if(m.recs.indexOf(e.rec)<0)m.recs.push(e.rec);
+e.newsIds.forEach(function(id){
+if(m.newsIds.indexOf(id)<0)m.newsIds.push(id)});
+if(!m.unknown&&e.unknown)m.unknown=e.unknown;
+if(e.cond)m.cond=true;
+else if(e.dir==="up"||e.dir==="down")m.dirs[e.dir]=1});
+/* 日銀は会見結果が確認できた場合だけ方向を確定する */
+mats.forEach(function(m){
+if(m.newsIds.indexOf("boj-hike")<0)return;
+var r=FLOW_BOJ_SCHEDULE.result;
+if(flowBojState()!=="result"||!r)return;
+var diff=flowBojRateDiff();
+if(diff){m.dirs={};m.dirs[diff.dir]=1;m.cond=false}
+else if(r.expectedMoved===true&&r.direction==="early"){
+m.dirs={down:1};m.cond=false}
+else if(r.expectedMoved===true&&r.direction==="late"){
+m.dirs={up:1};m.cond=false}
+else if(r.expectedMoved===false){m.dirs={};m.cond=false;m.flat=true}});
+return mats}
 function flowTodayMid(rec){
 var cur=null;
 rec.news.forEach(function(id){if(FLOW_TODAY_MID[id])cur=FLOW_TODAY_MID[id]});
@@ -14940,9 +15231,14 @@ return{anchor:"middle",x:x,unit:unit}}
    異なるため、共通段から先も各線を残して並走させる。全体図の
    静止背景と個別経路の線は作り直さない */
 var FLOW_COMMON_PT={x:1135,y:525};
+/* 共通段へ集めるのは、元データで日本の予想金利を通る経路だけ。
+   通らない経路は元の座標のまま描き、強制的に集約しない */
+function flowCommonRec(rec){
+return rec.nodes.indexOf("core_expected_policy_path")>=0}
 function flowCommonMode(){
-return FLOW_SEL.market==="usdjpy"&&!FLOW_SEL.path&&!FLOW_SEL.material}
-function flowCommonLineHTML(rec,order){
+return FLOW_SEL.market==="usdjpy"&&!FLOW_SEL.path&&!FLOW_SEL.material
+&&flowTodayRecs().filter(flowCommonRec).length>=2}
+function flowCommonLineHTML(rec,order,count){
 var ei=rec.nodes.indexOf("core_expected_policy_path");
 if(ei<0)return flowHypoOverlay(rec,2.6);
 var cur=flowTodayEntry(rec),hi=cur&&cur.hypo?rec.nodes.indexOf(cur.hypo):ei;
@@ -14968,7 +15264,7 @@ h+=seg("M"+p.x.toFixed(1)+" "+p.y.toFixed(1)
 +" "+(c.x-92)+" "+(c.y-12)+" "+c.x+" "+c.y,2.6,"7 6",0.95);
 /* 共通段からドル円までは、同じ金利見通しの変化を一度だけ扱いながら
    各経路の線を残す。並走のずれは表示上のもので、重みではない */
-var off=(order-1)*7,endX=1314+off*1.7;
+var off=(order-((count||3)-1)/2)*7,endX=1314+off*1.7;
 h+=seg("M"+(c.x+off*0.6).toFixed(1)+" "+(c.y+off*0.6).toFixed(1)
 +" C"+(c.x+72)+" "+(c.y+16+off)+" "+(endX-58)+" 606 "+endX.toFixed(1)+" 648",
 2.6,"7 6",0.95);
@@ -15034,8 +15330,12 @@ if(cur&&cur.steps)cur.steps.forEach(function(st){midLabel(rec,st[0],st[1])});
 else{var mm=flowTodayMid(rec);midLabel(rec,mm.node,mm.label)}}}}
 else if(FLOW_SEL.market){
 var todayRecs=flowTodayRecs();
-if(flowCommonMode()){
-todayRecs.forEach(function(rec,i){h+=flowCommonLineHTML(rec,i)});
+var commonRecs=flowCommonMode()?todayRecs.filter(flowCommonRec):[];
+if(commonRecs.length){
+todayRecs.forEach(function(rec){
+var ci=commonRecs.indexOf(rec);
+h+=ci>=0?flowCommonLineHTML(rec,ci,commonRecs.length)
+:flowHypoOverlay(rec,2.6)});
 h+=flowCommonNodeHTML()}
 else todayRecs.forEach(function(rec){
 h+=flowHypoOverlay(rec,2.6)});
@@ -15052,23 +15352,30 @@ if(numbered){
 /* 名前と未定条件が重なる縮尺では起点に番号だけを置く。
    名前と未定条件は図のすぐ下の同じ番号の行で読める */
 var unit=flowUnit()||1;
-todayRecs.forEach(function(rec,i){
+var entries=flowTodayEntries();
+todayRecs.forEach(function(rec){
 var m=d.materials["node:"+rec.start];if(!m)return;
 var name=flowTodayNames([rec]).join("、");
+/* 番号は材料の番号。同じ経路を複数の材料が通る場合は並べて示す */
+var nums=[];
+entries.forEach(function(e){
+if(e.rec===rec&&nums.indexOf(e.num)<0)nums.push(e.num)});
+var numText=nums.join("・")||"";
+var rx=Math.max(11,numText.length*7+4)/unit;
 h+='<g class="ftoday ftodaynum'+(FLOW_SEL.path===rec.pid?" sel":"")
 +'" data-ftoday="'+esc(rec.pid)
 +'" tabindex="0" role="button" aria-pressed="'+(FLOW_SEL.path===rec.pid)
-+'" aria-label="'+esc((i+1)+" "+name+"の経路を選ぶ")+'">'
-+'<circle cx="'+m.x+'" cy="'+m.y+'" r="'+(16/unit).toFixed(1)
-+'" fill="transparent"/>'
-+'<circle class="badge" cx="'+m.x+'" cy="'+m.y+'" r="'+(11/unit).toFixed(1)
++'" aria-label="'+esc(numText+" "+name+"の経路を選ぶ")+'">'
++'<ellipse cx="'+m.x+'" cy="'+m.y+'" rx="'+(rx+5/unit).toFixed(1)
++'" ry="'+(16/unit).toFixed(1)+'" fill="transparent"/>'
++'<ellipse class="badge" cx="'+m.x+'" cy="'+m.y+'" rx="'+rx.toFixed(1)
++'" ry="'+(11/unit).toFixed(1)
 +'" stroke-width="'+(1.6/unit).toFixed(2)+'"/>'
-+'<text x="'+m.x+'" y="'+m.y+'" dy="0.36em">'+(i+1)+"</text></g>"})}
++'<text x="'+m.x+'" y="'+m.y+'" dy="0.36em">'+esc(numText)+"</text></g>"})}
 else todayRecs.forEach(function(rec){
 startLabel(rec);
-var mm=flowTodayMid(rec),unk=null;
-rec.news.forEach(function(id){
-if(FLOW_TODAY_UNKNOWN[id])unk=FLOW_TODAY_UNKNOWN[id]});
+var mm=flowTodayMid(rec);
+var unk=flowUnknownText(rec.news);
 midLabel(rec,mm.node,
 FLOW_SEL.market==="usdjpy"&&unk?unk:mm.label)})}
 if(!FLOW_SEL.market){FLOW_NUM_MODE=false;
@@ -15087,24 +15394,31 @@ flowTodayRowsHTML()}
 function flowTodayRowsHTML(){
 var box=document.getElementById("flowtodayrows");if(!box)return;
 var vp=flowViewportEl();
-var recs=(FLOW_SEL.market&&vp&&vp.clientWidth<760)?flowTodayRecs():[];
-if(recs.length<2||(!FLOW_NUM_MODE&&!FLOW_SEL.path)){
+var entries=(FLOW_SEL.market&&vp&&vp.clientWidth<760)
+?flowTodayEntries():[];
+/* ドル円は材料が減って図上の名前が重ならなくなっても、一覧の行を
+   残す。番号と判断文と同じ材料データで読めるようにするため */
+if(entries.length<2||(!FLOW_NUM_MODE&&!FLOW_SEL.path
+&&FLOW_SEL.market!=="usdjpy")){
 box.hidden=true;box.innerHTML="";return}
 box.hidden=false;
-box.innerHTML=recs.map(function(rec,i){
-var unk=null;
-rec.news.forEach(function(id){
-if(FLOW_TODAY_UNKNOWN[id])unk=FLOW_TODAY_UNKNOWN[id]});
-var sub=unk?unk.replace(/\n/g,""):flowTodayMid(rec).label.replace(/\n/g,"");
+box.innerHTML=entries.map(function(e){
+var rec=e.rec;
+var sub=e.unknown?e.unknown.replace(/\n/g,"")
+:flowTodayMid(rec).label.replace(/\n/g,"");
+/* 1件から複数経路が出る材料は、同じ番号のまま経路の入口で分ける */
+var sameMat=entries.filter(function(x){return x.key===e.key}).length;
+if(sameMat>1)sub+="（"+plainLabel(rec.start)+"から）";
 return '<button type="button" class="flowtodayrow" data-ftodayrow="'
 +esc(rec.pid)+'" aria-pressed="'+(FLOW_SEL.path===rec.pid)+'">'
-+'<span class="ftrnum">'+(i+1)+'</span><span class="ftrmain">'
-+'<span class="ftrname">'+esc(flowTodayNames([rec]).join("、"))+"</span>"
++'<span class="ftrnum">'+e.num+'</span><span class="ftrmain">'
++'<span class="ftrname">'+esc(e.name)+"</span>"
 +'<span class="ftrunk">'+esc(sub)+"</span></span></button>"}).join("");
 box.querySelectorAll("[data-ftodayrow]").forEach(function(el){
 el.onclick=function(){flowSelectToday(el.dataset.ftodayrow)}})}
 function flowSelectToday(pid){
 var rec=flowBuild().byPid[pid];if(!rec)return;
+var prev=flowPrevSnap();
 if(!flowHasSel())flowSaveView();
 if(FLOW_SEL.market&&!FLOW_SEL.path&&FLOW_SEL.path!==pid)flowSaveMarketView();
 /* 図の上で選び直す操作は、記事で選んだ条件の試行ではない。
@@ -15112,10 +15426,129 @@ if(FLOW_SEL.market&&!FLOW_SEL.path&&FLOW_SEL.path!==pid)flowSaveMarketView();
 FLOW_SEL.cond=null;
 if(FLOW_SEL.path===pid){FLOW_SEL.path=null;FLOW_SEL.material=null}
 else{FLOW_SEL.path=pid;FLOW_SEL.market=rec.market;FLOW_SEL.material=null}
-flowSync();flowCommit();
+flowSync();if(flowCommit(prev)==="back")return;
 if(FLOW_SEL.path)flowFitPath(rec);
 else if(FLOW_SEL.market)flowRestoreMarketView();
 else if(!flowHasSel())flowRestoreView()}
+/* 次に見るものは、材料に付いた予定のうち最も近いものを一つだけ示す。
+   影響の大きさの順ではなく、確認できる予定の近さで選ぶ。
+   予定を過ぎて結果が未取得なら未確認と示し、古いスナップショット
+   では未来形の案内を残さない */
+function flowNextCheckText(mats,stale){
+var cands=[];
+var bojMat=null;
+mats.forEach(function(m){
+if(m.newsIds.indexOf("boj-hike")>=0)bojMat=m});
+/* 会見予定を過ぎた場合と会見内容を取得した場合の文は判断文側で
+   最終取得と分けて出すため、ここでは会見前だけを候補にする */
+if(bojMat&&flowBojState()==="before")
+cands.push({date:FLOW_BOJ_SCHEDULE.date,
+text:flowBojDateLabel()
++"の会見を受けて、市場が次の利上げ時期をどう見直すかに注目です。"});
+mats.forEach(function(m){
+var nx=null;
+m.newsIds.forEach(function(id){
+if(!nx&&FLOW_TODAY_NEXT[id])nx=FLOW_TODAY_NEXT[id]});
+if(nx)cands.push({date:nx.date,label:nx.label,
+text:nx.text.replace("{date}",flowDateLabel(nx.date))})});
+if(!cands.length)return"";
+cands.sort(function(a,b){
+return a.date<b.date?-1:a.date>b.date?1:0});
+var c=cands[0],today=tokyoTodayParts();
+var cp=flowDateParts(c.date);
+if(cp&&flowDateKey(cp)<flowDateKey(today)&&c.label)
+return c.label+"後の情報は未確認です。";
+if(stale&&cp&&flowDateKey(cp)>flowDateKey(today))
+return"その後の情報は未確認です。";
+return c.text}
+/* 監督指示35・36: 判断文は一覧・番号と同じ材料データから作る。
+   件数は必要な場合だけにし、未確認は未確認のまま扱う。不成立を
+   確認したように読める言い方はせず、確認できた範囲を述べる。
+   記事数・経路数の多数決や過去例の配分で方向は作らない。
+   会見予定・最終取得・判断の基準日時は分けて示す */
+function flowMarketLeadText(mk){
+var mats=flowTodayMaterials();
+var stale=newsAgeDays()>=1;
+var prefix=stale&&mk!=="usdjpy"
+?flowFetchedLabel()+"時点の情報では、":"";
+if(!mats.length)
+return prefix+flowMarketLabel(mk)+"の関連ニュースはありません。";
+var bojMat=null;
+mats.forEach(function(m){
+if(m.newsIds.indexOf("boj-hike")>=0)bojMat=m});
+var anyCond=mats.some(function(m){return m.cond});
+var confirmed=mats.filter(function(m){
+return Object.keys(m.dirs).length});
+var hasUp=mats.some(function(m){return m.dirs.up});
+var hasDown=mats.some(function(m){return m.dirs.down});
+var fetchedLine="\n最終取得 "+flowFetchedLabel();
+if(mk==="usdjpy"&&bojMat&&flowBojState()==="passed"){
+/* 予定を過ぎても会見後の情報が反映されていなければ、そのことを
+   先に述べ、最終取得を別行に出す。確認できた要因があれば伝える */
+var passedText=confirmed.length
+?confirmed.map(function(m){return m.name}).join("と")
++"は"+(hasUp&&hasDown?"円高・円安の両方向":hasUp?"円安":"円高")
++"方向に働きますが、会見後の情報はまだ反映されていないため、"
++"ドル円全体の方向は断定できません。"
+:"会見後の情報がまだ反映されていないため、"
++"ドル円の方向は判断できません。";
+return passedText+fetchedLine}
+if(mk==="usdjpy"&&bojMat&&flowBojState()==="result"){
+var resultText=flowBojResultText();
+var othersCond=mats.some(function(m){
+return m!==bojMat&&m.cond});
+var diff=flowBojRateDiff(),r=FLOW_BOJ_SCHEDULE.result;
+if(diff){
+/* 確認できた要因は伝えるが、全体の方向は一因で断定しない */
+resultText+=othersCond
+?"ほかの材料は未確認のため、ドル円全体の方向は"
++"この一因だけでは断定できません。"
+:"ドル円全体の方向は、この一因だけでは断定できません。"}
+else if(r.expectedMoved===true&&othersCond){
+resultText+="米金利の見通しが変わらなければ"
++(r.direction==="early"?"円高":"円安")
++"要因ですが、ほかの材料は未確認のため、"
++"ドル円全体の方向はこの一因だけでは断定できません。"}
+else if(othersCond
+&&(r.expectedMoved===false))
+resultText+="ほかの材料は未確認のため、円高・円安は絞れません。";
+else if(hasUp&&hasDown)
+resultText+="円高方向と円安方向の材料が混在するため、"
++"優勢は判定できません。";
+else if(mats.length===1&&hasDown)
+resultText+="米金利の見通しが変わらなければ、円高方向に働きます。";
+else if(mats.length===1&&hasUp)
+resultText+="米金利の見通しが変わらなければ、円安方向に働きます。";
+return resultText+fetchedLine}
+var s1;
+if(mk!=="usdjpy"){
+s1=anyCond?"条件が未確認の材料があるため、"
++flowMarketLabel(mk)+"の方向は絞れません。"
+:"関連材料は"+mats.map(function(m){return m.name}).join("、")+"です。"}
+else if(anyCond&&!confirmed.length){
+s1="今の材料からは、円高・円安を絞れません。"}
+else if(anyCond&&hasUp&&hasDown){
+s1="円高方向と円安方向の材料が混在し、"
++"未確認の材料もあるため、優勢は判定できません。"}
+else if(anyCond){
+s1=confirmed.map(function(m){return m.name}).join("と")
++"は"+(hasUp?"円安":"円高")
++"方向に働きますが、ほかの材料は未確認のため、"
++"ドル円全体の方向は絞れません。"}
+else if(hasUp&&hasDown){
+s1="円高方向と円安方向の材料が混在するため、優勢は判定できません。"}
+else if(confirmed.length){
+s1=(mats.length>1?"確認できる材料はいずれも"
+:confirmed[0].name+"は")
++(hasUp?"円安":"円高")+"方向に働きます。"}
+else s1="方向を決める材料は確認できていません。";
+var s2=flowNextCheckText(mats,stale);
+if(!s2&&anyCond&&!stale)
+s2="次は、各材料の条件が確認できるかを見ます。";
+if(!s2&&stale)s2="その後の情報は未確認です。";
+/* ドル円で古いスナップショットなら、基準日時を別行で分ける */
+return prefix+s1+s2
++(mk==="usdjpy"&&stale?fetchedLine:"")}
 function flowLeadText(list){
 var d=flowBuild();
 if(FLOW_SEL.path==="meeting_windows::mw67_dollar"){
@@ -15131,12 +15564,19 @@ rec.news.forEach(function(id){if(FLOW_TODAY_LEAD[id])curLead=FLOW_TODAY_LEAD[id]
 if(curLead)return curLead;
 var base=plainLabel(rec.start)+"から"+flowMarketLabel(rec.market)+"へ届く研究上の経路です。";
 return base+(rec.news.length
-?"今日のニュース「"+flowTodayNames([rec]).join("、")+"」がこの経路を通ります。"
-:"今日のニュースとは結びついていないため、今日の反応とは分けています。")}
+?newsDayLabel()+"のニュース「"+flowTodayNames([rec]).join("、")+"」がこの経路を通ります。"
+:newsDayLabel()+"のニュースとは結びついていないため、"
++(newsAgeDays()>=1?"その日":"今日")+"の反応とは分けています。")}
 if(FLOW_SEL.material&&FLOW_SEL.market){
 var m=d.materials[FLOW_SEL.material];
-if(m&&m.kind==="news"&&FLOW_SEL.market==="usdjpy"&&m.id==="boj-hike")
-return "日銀会合からドル円へは、会見の姿勢で次の利上げ時期の予想が変わり、向きは条件次第です。";
+if(m&&m.kind==="news"&&FLOW_SEL.market==="usdjpy"&&m.id==="boj-hike"){
+if(flowBojState()==="passed")
+return "会見後の情報がまだ反映されていないため、"
++"ドル円の方向は判断できません。"
++"\n最終取得 "+flowFetchedLabel();
+if(flowBojState()==="result")
+return flowBojResultText()+"\n最終取得 "+flowFetchedLabel();
+return "日銀会合からドル円へは、会見の姿勢で次の利上げ時期の予想が変わり、向きは条件次第です。"}
 if(m&&m.kind==="news")
 return flowNewsShort(m.id)+"から"+flowMarketLabel(FLOW_SEL.market)
 +"へ届く経路は"+list.length+"本です。";
@@ -15147,7 +15587,7 @@ var mm=d.materials[FLOW_SEL.material];
 var dests=[];list.forEach(function(r){
 var lab=flowMarketLabel(r.market);if(dests.indexOf(lab)<0)dests.push(lab)});
 if(mm&&mm.kind==="news")
-return "今日のニュース「"+flowNewsShort(mm.id)+"」の着地点は、"
+return newsDayLabel()+"のニュース「"+flowNewsShort(mm.id)+"」の着地点は、"
 +(dests.length?dests.join("、"):"ありません")+"です。";
 return "材料「"+(mm?mm.label:"")+"」から届く市場は、"
 +(dests.length?dests.join("、"):"ありません")+"です。"}
@@ -15162,19 +15602,9 @@ if(mk==="nikkei")
 return "東証プライムの約4分の3が下落する中、日経平均の下げは0.28％にとどまりました。";
 if(mk==="topix")
 return "TOPIX −0.99％｜下落要因は未特定（12月16日大引け）";
-/* ドル円は件数ではなく判断の一文を置く。日銀を先に確認するのは
-   確認できる予定が近いためで、影響が最大と判定したわけではない */
-if(mk==="usdjpy"){
-var ids={};
-all.forEach(function(r){r.news.forEach(function(id){ids[id]=1})});
-if(ids["boj-hike"]&&ids["electricity-jan"]&&ids["us-china-summit"])
-return "この3件からは、まだ円高・円安を絞れません。"
-+"18日の会見で、次の利上げ時期の予想が変わるかに注目です。"}
-var seen={};
-all.forEach(function(r){r.news.forEach(function(id){seen[id]=1})});
-var n=Object.keys(seen).length;
-return n?flowMarketLabel(mk)+"の関連ニュースは"+n+"件です"
-:flowMarketLabel(mk)+"の関連ニュースはありません"}
+/* 件数ではなく判断の一文を置く。材料が増減しても、一覧・番号と
+   同じ材料データから文を作るため、古い件数や予定は残らない */
+return flowMarketLeadText(mk)}
 return ""}
 /* 日銀の個別経路では、条件・金利差の見通し・円の売買・ドル円の向きを
    経路上で順に読めるよう段ラベルを置く */
@@ -15220,9 +15650,10 @@ if(FLOW_SEL.market)(d.byMarket[FLOW_SEL.market]||[]).forEach(function(rec){
 if(selRec?rec.pid!==selRec.pid:!onSet[rec.pid])path(rec,"faint")});
 if(selRec)path(selRec,"on");
 else list.forEach(function(rec){
-/* ドル円だけの選択では今日の3件を共通段経由で描くため、
-   元の座標のままドル円へ入る線はここでは描かない */
-if(flowCommonMode()&&rec.news.length)return;
+/* ドル円だけの選択では、共通段を通る経路だけを共通段経由で描くため、
+   その経路の元の座標の線はここでは描かない。共通段を通らない
+   経路は元の座標のまま描く */
+if(flowCommonMode()&&rec.news.length&&flowCommonRec(rec))return;
 path(rec,(rec.news.length||!FLOW_SEL.market)?"on":"sub")});
 return h}
 function flowSync(){
@@ -15315,7 +15746,7 @@ var hypoShown=!!(selRec&&flowTodayEntry(selRec)&&flowTodayEntry(selRec).hypo)
 var e=flowTodayEntry(r);return e&&e.hypo}));
 legend.textContent=hypoShown
 ?"実線は報道で確認できる区間、破線は仮定から先です。粒は仮定の点までで止まります。"
-:"輪のある点は今日の関連ニュース"}
+:"輪のある点は"+newsDayLabel()+"の関連ニュース"}
 flowStepsHTML();flowTodayHTML();
 flowRenderPanel(list);flowResetParticles()}
 /* 監督指示27・28: 重み付けは研究175の2026年11月の過去例だけで検証する。
@@ -15410,7 +15841,7 @@ return '<details class="flowpast-wrap">'
 +"いずれも−1〜＋1の点数です。"
 +"合計の点数は円・騰落率・確率のどれでもありません。"
 +"寄与と合計は元の精度の入力から計算し、表示は小数第3位に丸めています。"
-+"この配分は過去例の検証用で、今日の3件には使っていません。"
++"この配分は過去例の検証用で、今日の材料には使っていません。"
 +"配分で方向が変わるため、この例だけで優勢方向は決めません。</p>"
 +'<p class="flowpastnote">出典：'
 +'<a href="https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/mbos-2026-11" target="_blank" rel="noopener">フィラデルフィア連銀の製造業調査</a>、'
@@ -15422,7 +15853,9 @@ function flowRowStartLabel(rec){
 if(rec.news.indexOf("us-china-summit")>=0)
 return"米中の休戦が延びず、関税負担が予想を超える場合";
 if(rec.pid==="meeting_windows::mw67_dollar")
-return"18日の会見で次の利上げ予想が動く場合";
+return flowBojState()==="before"
+?flowBojDateLabel()+"の会見で次の利上げ予想が動く場合"
+:"会見で次の利上げ予想が動いた場合";
 return plainLabel(rec.start)}
 function flowRenderPanel(list){
 var panel=document.getElementById("flowpanel");if(!panel)return;
@@ -15491,7 +15924,7 @@ var dirLabel=rec.market==="usdjpy"
 ?(rec.pid==="meeting_windows::mw67_dollar"?"条件で向きが変わる"
 :rec.dir==="up"?"↑（円安）へ働く仕組み":rec.dir==="down"?"↓（円高）へ働く仕組み":"条件で向きが変わる"):"";
 var todayLabel=rec.news.length
-?"今日のニュース："+flowTodayNames([rec]).join("、"):"研究上の経路";
+?newsDayLabel()+"のニュース："+flowTodayNames([rec]).join("、"):"研究上の経路";
 return '<li><button type="button" class="flowpathbtn" data-fpath="'+esc(rec.pid)
 +'" aria-pressed="'+(FLOW_SEL.path===rec.pid)+'">'
 +'<span class="fplabel">'+esc(flowRowStartLabel(rec))+" → "
@@ -15502,12 +15935,12 @@ return '<li><button type="button" class="flowpathbtn" data-fpath="'+esc(rec.pid)
 +(dirLabel?'・<span class="fpseg">'+esc(dirLabel)+"</span>":"")
 +"</span></button></li>"}
 if(FLOW_SEL.market==="usdjpy"&&!FLOW_SEL.material&&list.length){
-/* 関連3件を先に示し、残りの一般経路は折りたたみの中へ入れる。
+/* 関連材料の経路を先に示し、残りの一般経路は折りたたみの中へ入れる。
    順番は確認できる予定の近さで、影響の大きさの順ではない */
 var related=sorted.filter(function(r){return r.news.length})
 .sort(function(a,b){
-var oa=FLOW_TODAY_ORDER[a.news[0]],ob=FLOW_TODAY_ORDER[b.news[0]];
-return (oa===undefined?9:oa)-(ob===undefined?9:ob)});
+return flowTodayOrderOf(a)-flowTodayOrderOf(b)
+||flowTodayNewsIndex(a)-flowTodayNewsIndex(b)});
 var general=sorted.filter(function(r){return!r.news.length});
 var vpRow=flowViewportEl();
 var rowsShown=!!(vpRow&&vpRow.clientWidth<760&&related.length>1);
@@ -15548,13 +15981,14 @@ panel.querySelectorAll("[data-fchip]").forEach(function(el){
 el.onclick=function(){flowSelectMarket(el.dataset.fchip)}});
 panel.querySelectorAll("[data-fpath]").forEach(function(el){
 el.onclick=function(){
+var prev=flowPrevSnap();
 if(!flowHasSel())flowSaveView();
 if(FLOW_SEL.market&&!FLOW_SEL.path&&FLOW_SEL.path!==el.dataset.fpath)
 flowSaveMarketView();
 FLOW_SEL.path=FLOW_SEL.path===el.dataset.fpath?null:el.dataset.fpath;
 /* 一覧から選び直す操作では、記事で選んだ条件を持ち越さない */
 FLOW_SEL.cond=null;
-flowSync();flowCommit();
+flowSync();if(flowCommit(prev)==="back")return;
 if(!FLOW_SEL.path&&FLOW_SEL.market)flowRestoreMarketView();
 else if(!flowHasSel())flowRestoreView()}});
 panel.querySelectorAll("[data-fmatbtn]").forEach(function(el){
@@ -15566,12 +16000,13 @@ var gen=panel.querySelector(".flowdirs-wrap");
 if(gen)gen.open=true};
 var untrace=document.getElementById("flowuntrace");
 if(untrace)untrace.onclick=function(){
+var prev=flowPrevSnap();
 /* 日銀記事から条件付きで開いた場合は、経路と一緒に付けた材料も外し、
-   ドル円単独表示（3件の総合判断）に戻す */
+   ドル円単独表示（材料全体の判断）に戻す */
 if(FLOW_SEL.material==="news:boj-hike"
 &&FLOW_SEL.path==="meeting_windows::mw67_dollar")FLOW_SEL.material=null;
 FLOW_SEL.path=null;FLOW_SEL.cond=null;
-flowSync();flowCommit();
+flowSync();if(flowCommit(prev)==="back")return;
 if(FLOW_SEL.market)flowRestoreMarketView();
 else if(!flowHasSel())flowRestoreView()}}
 /* 粒は今日のニュースが実際に通る経路だけ。位置は準備済みのサンプル点列
