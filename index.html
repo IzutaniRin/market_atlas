@@ -175,7 +175,7 @@ nav .wrap{padding-top:0;padding-bottom:0}
 .hero{gap:2px 36px;padding-top:0;padding-bottom:0}
 .hero h1{margin:0 0 2px;line-height:1.3}
 .hero .src{margin:0 0 2px;line-height:1.35}
-.hero .tnode{padding-top:3px;padding-bottom:3px}}</style>
+.hero .tnode{padding-top:3px;padding-bottom:3px}}.retail-ed .ind-series .r-vs small,.retail-ed .ind-series .r-vs b{white-space:normal;overflow-wrap:anywhere;line-height:1.55}</style>
 <style id="atlas-ui">
 
 :root{color-scheme:light;--paper:#fff;--bg:#fff;--card:#fff;--ink:#121e36;--mut:#62718a;--line:#e4e9f2;--light:#f5f7fb;--b:#285aee;--soft:#edf3ff;--sea:#007a8a;--s2:#e0f2f5;--negative:#b03a2c;--negative2:#fdefec;--dot:#b2c6e571;--mesh:#eff5ff;--haze:#d5e7ff;--shadow:0 7px 16px #1c3d8a09,0 2px 4px #14265909;--bar:#ffffffef;--acc:#285aee;--cool:#285aee;--warm:#007a8a;--chip:#edf3ff;--node:#fff;--edge:#aebfd9;--face:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI",sans-serif}
@@ -5046,6 +5046,42 @@ border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700
 .flowtodayrow[aria-pressed="true"] .ftrnum{background:var(--ink);color:var(--bg)}
 /* 監督指示36: 最終取得は判断文と分けて別行に出す */
 body[data-page="map"] .maplead{white-space:pre-line}
+/* 猿でもわかる経済（記事一覧と本文）: 文字は24/17/13pxのみ */
+body[data-page="sarudemo"] .single{max-width:800px}
+body[data-page="sarudemo"] .indlist{border-top:0}
+body[data-page="sarudemo"] .indrow{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 2px;border-bottom:1px solid var(--line);transition:background-color .18s ease}
+body[data-page="sarudemo"] .indrow:hover{background:var(--light)}
+body[data-page="sarudemo"] .indrow:active{background:var(--soft)}
+body[data-page="sarudemo"] .indmain{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+body[data-page="sarudemo"] .indname{font-size:17px;line-height:1.45;text-wrap:balance;word-break:auto-phrase}
+body[data-page="sarudemo"] .inddef{font-size:13px;line-height:1.55;color:var(--mut);white-space:normal;overflow:visible;text-overflow:clip}
+body[data-page="sarudemo"] .indrow .mn-arrow{flex:none;color:var(--mut);width:14px;text-align:right}
+body[data-page="sarudemo"] .indrow:hover .mn-arrow{color:var(--b)}
+body[data-page="sarudemo"] .indlist .indrow:last-child{border-bottom:0}
+.se-article h1{margin:4px 0 8px}
+.se-toc{position:static;background:transparent;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-bottom:1px solid var(--line);padding:6px 0 10px;margin:14px 0 6px}
+.se-toc a{display:flex;align-items:flex-start;min-height:44px;padding:8px 0;font-size:13px;font-weight:600;line-height:1.45;color:var(--b);text-decoration:none;border-top:1px solid var(--line)}
+.se-toc a:hover{background:var(--light);text-decoration:underline;text-underline-offset:3px}
+.se-toc a:active{background:var(--soft)}
+.se-toc .se-tocnum{color:var(--mut);font-variant-numeric:tabular-nums;width:20px;margin-right:8px;flex:none}
+@media(max-width:640px){.se-toc{grid-template-columns:1fr}}
+.se-body p{font-size:17px;line-height:1.8;margin:0 0 14px;max-width:44em}
+.se-body h2{font-size:24px;line-height:1.45;margin:36px 0 12px;min-height:0;display:block;scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}
+.se-body h2 .se-secnum{color:var(--mut);font-variant-numeric:tabular-nums;margin-right:10px}
+.se-body a.se-cite{color:var(--b);text-decoration:none;font-variant-numeric:tabular-nums}
+.se-body a.se-cite:hover{text-decoration:underline}
+.se-tablewrap{margin:16px 0;max-width:44em}
+.se-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}
+.se-table th,.se-table td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+.se-table th:first-child{text-align:left;font-weight:600}
+.se-table thead th{font-weight:700;border-bottom:2px solid var(--line)}
+.se-table tbody th{font-weight:400}
+.se-refs{margin:0;padding-left:22px;font-size:13px;line-height:1.65;max-width:44em}
+.se-refs li{margin:0 0 8px;scroll-margin-top:max(64px,calc(var(--navh,50px) + 6px))}
+.se-refs a{color:var(--b);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#app .se-body .se-refs a,#app .se-body a.se-cite{display:inline;min-height:0;padding:2px 0;margin:0;line-height:inherit}
+body[data-page="sarudemo"] .footlinks a[href="#/sarudemo"]{color:var(--b);font-weight:650}
+@media(prefers-reduced-motion:reduce){body[data-page="sarudemo"] .indrow{transition:none}}
 </style>
 </head><body>
 <header class="top"><div class="headwrap head" id="nav"><a class="brand" href="#/">ニュースと市場のつながり</a><nav class="topnav" aria-label="主要"><a href="#/" class="on" aria-current="page">今日</a><a href="#/news">ニュース</a><a href="#/market">主要相場</a><a href="#/indicators">指標</a><a href="#/map">全体図</a></nav></div></header><div id="stickyback" hidden></div>
@@ -6772,7 +6808,7 @@ var h='<section class="homecard market-strip" aria-label="主要相場"><div cla
 +'</span></div>'
 +'<div class="stripgrid">';
 rows.forEach(function(f){
-var pct=f.change.match(/（([+\-−][\d.]+％)）/);
+var pct=f.change.match(/（([+\-−][\d.]+％)）/)||f.change.match(/^([+\-−][\d.]+％)/);
 var delta=pct?pct[1]:((f.change.match(/（([^）]*bp)）/)||[])[1]||"—");
 var dir=" s-"+signClsText(delta);
 var val=f.value.replace(/(円|ドル)$/,"");
@@ -7450,10 +7486,39 @@ return '<div class="'+(soy?"detailcol":"retail-ed expert-ed")+'">'+backLinkHTML(
 +searchBoxHTML("expert-"+i)
 +endNavHTML("#/articles/experts","専門経路一覧","#/articles/expert-"+((i+1)%EXPERTS.length),expertHead((i+1)%EXPERTS.length),[],
 {home:true,wrap:i===EXPERTS.length-1})+"</div>"}
+/* 猿でもわかる経済: 原稿をそのまま載せる解説記事。一覧は名前と一言だけ。 */
+var SE_ARTICLES=[{"id": "SE-0001", "title": "年金の財政が改善したのに、なぜ国債が投げ売りされたのか？", "line": "積立比率が改善しても、証拠金の現金が足りなければ国債を売らざるを得ない話です。", "sections": ["そもそも年金は、何に困っていたのか", "正しくヘッジしているのに、現金が足りない", "国債の売り手には時間がなかった", "買い手には、待つという選択肢があった", "中銀は資金が届くまでの時間を作った", "参照資料"], "body": "<p>2022年、英国の確定給付型年金の積立比率は、全体で103％から118％に改善した。給付債務の評価額に対して、保有資産の割合が増えたのである。<a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-1\" aria-label=\"参照資料1\">[1]</a></p><p>ところが同じ年の9月、英国の年金運用に関連する多数のファンドは国債を手放す必要に迫られた。イングランド銀行が緊急の国債買い入れを実施するほどの事態である。</p><p>しかも、国債の利回り上昇は、年金財政が改善した理由でもある。</p><p>一体、年金にとって金利が上がるのは、良いことなのか、悪いことなのか。</p><h2 id=\"se-sec-1\"><span class=\"se-secnum\">01</span>そもそも年金は、何に困っていたのか</h2><p>確定給付型年金（DB）は、将来支払う年金額が制度の規則によって決まっている。</p><p>仮に20年後に100ポンドを支払う義務があるとしよう。割引率を年2％とすれば、今必要なのは約67ポンド。年4％なら、約46ポンドでよい。</p><p>つまり、将来の給付額が変わらなければ、割引率の上昇は現在の年金債務の評価額を減らす。反対に金利が低下すると、債務の評価額は増える。</p><p>ここで運用する側の問題が生じる。将来の給付に必要な資産を確保したいのに、金利の低下によって必要な金額が増えてしまうのである。</p><p>どうすればいいだろう。</p><p>金利が低下すると評価額が上がる資産を保有すればよい。長期国債がその一例である。資産と負債の金利感応度を近づけ、積立状態の悪化を防ぐ。</p><p>これが負債対応運用、LDI（Liability-Driven Investment）の発想だ。</p><p>ただし、運用資産の大部分を長期国債に振り向けると、株式などの成長資産に配分できる資金は少なくなる。積立不足のある年金は、将来の運用収益によって不足を埋めたい。</p><p>そこで英国では、レポによる資金調達や、固定金利を受け取る金利スワップを用いて、資金をすべて国債購入に使わずに金利感応度を確保するLDI戦略が広がった。<a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-2\" aria-label=\"参照資料2\">[2]</a></p><p>レバレッジを使うのは、必ずしも金利の方向に賭けるためではない。金利リスクを抑えながら、他の資産にも投資するためだった。</p><h2 id=\"se-sec-2\"><span class=\"se-secnum\">02</span>正しくヘッジしているのに、現金が足りない</h2><p>ここからが面白いところだ。</p><p>ある年金の資産が100、年金債務の評価額も100だったとする。このうち30をLDIファンドに投資し、70を年金が別に運用している。LDIファンドの30のうち、今すぐ証拠金に使える現金は5、残る25は支払期限までに担保化・現金化できない資産と仮定する。</p><p>LDIファンドは固定金利受けのスワップを利用している。その後、金利が上昇したとしよう。</p><p>負債の評価額は20減り、スワップで16の評価損が発生した。他の資産価格は変わらないと仮定する。</p><div class=\"se-tablewrap\"><table class=\"se-table\"><thead><tr><th scope=\"col\">年金全体（仮定例）</th><th scope=\"col\">金利上昇前</th><th scope=\"col\">金利上昇後</th></tr></thead><tbody><tr><th scope=\"row\">純運用資産（スワップ損益込み）</th><td>100</td><td>84</td></tr><tr><th scope=\"row\">年金債務の評価額</th><td>100</td><td>80</td></tr><tr><th scope=\"row\">積立比率</th><td>100％</td><td>105％</td></tr></tbody></table></div><p>資産は減ったが、それ以上に負債が減ったので年金の積立比率は改善した。</p><p>さて、スワップの取引相手はどうするか。</p><p>評価損に対応する16を変動証拠金として請求する。LDIファンド内の現金は5しかない。ほかに差し入れ可能な担保がないとすると、今すぐ追加で11を用意しなければならない。</p><p>確かに年金全体には資産がある。しかし、その多くは別の運用資産であり、LDIファンド内の現金ではない。売却して、決済して、ファンドに資金を移すには時間がかかる。</p><p>年金債務の評価額が20減ったという事実も、今日の入金を20増やしてはくれない。</p><p>これが今回の危機の核心である。</p><p>（この数字は仕組みを示すための仮定であり、実際のファンドの数値ではない。証拠金の支払いをスワップ評価損とは別の損失として二重計上していない。）</p><h2 id=\"se-sec-3\"><span class=\"se-secnum\">03</span>国債の売り手には時間がなかった</h2><p>2022年9月23日、英国政府が大規模な減税策を発表した。もともと世界的な金利上昇が進むなか、英国の国債利回りは急上昇した。9月下旬のある4営業日で、英国30年国債利回りは1.4％ポイント上昇した。<a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-3\" aria-label=\"参照資料3\">[3]</a><a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-4\" aria-label=\"参照資料4\">[4]</a></p><p>固定金利受けのスワップでは変動証拠金が必要になり、レポで国債を保有する戦略では、担保となる国債の価格下落に伴って追加の担保が求められる。</p><p>年金から十分な資金をすぐに受け取れないLDIファンドは、保有する国債を売り、レポによる借入を返済するなどしてポジションを縮小しなければならなかった。</p><p>特に複数の年金が参加する合同運用型のLDIファンドでは、多数の投資家から資金を集めるのに時間がかかった。<a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-2\" aria-label=\"参照資料2\">[2]</a></p><p>一つのファンドが国債を売るだけなら、さほど問題はない。しかし各ファンドが似た取引をしていれば、同じ金利変動で多数のファンドに資金不足が発生する。</p><p>国債売却が増えると、買い注文が十分にない市場では価格がさらに下がる。利回りが上がり、追加担保や変動証拠金が増え、また国債を売る必要が生じる。</p><p>そして、売り手の事情を知った買い手は、すぐに買うだろうか？</p><h2 id=\"se-sec-4\"><span class=\"se-secnum\">04</span>買い手には、待つという選択肢があった</h2><p>このとき、興味深い行動を取ったのがヘッジファンドである。</p><p>2024年に発表された英国中銀の研究論文では、減税策発表後の2週間にヘッジファンドが取得した英国国債の約44％が、9月28日朝、中銀が買い入れを発表する直前に集中していた。取得額は約37.6億ポンドだった。<a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-5\" aria-label=\"参照資料5\">[5]</a></p><p>売らなければならない投資家がいる。しかも売却が進むと、他のファンドにも売却が必要になる。</p><p>この状況では、国債が既に十分安く見えても、資金に余裕のある投資家には、もう少し待ってから買う理由がある。</p><p>論文の著者らは、取引データがこうした買い時を見極める行動と整合的だと指摘する。実際の動機を直接確認したわけではなく、先行きの価格下落や自身のリスク制約を恐れて購入が遅れた可能性もある。</p><p>同研究は、LDIファンドの強制売却による価格押し下げが、危機時の国債価格下落の概ね半分を占めたとも推計している。</p><p>財政政策による金利上昇という最初の変化を、金融機関のポジション、資金繰り、買い手の戦略が増幅したのである。</p><h2 id=\"se-sec-5\"><span class=\"se-secnum\">05</span>中銀は資金が届くまでの時間を作った</h2><p>イングランド銀行は9月28日から10月14日まで、合計193億ポンドの国債を購入した。目的は金融緩和ではなく、市場の機能を回復させることだった。<a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-6\" aria-label=\"参照資料6\">[6]</a></p><p>中銀が買い手となったことで、LDIファンドは資産を売却し、借入を減らし、年金から追加資金を受け取る時間を確保できた。</p><p>翌年、英国中銀の金融安定を担う委員会（FPC）は、LDIファンドが少なくとも約250bpの国債利回りショックに耐えられるようにすべきだと勧告した。日々の金利変動やその他のリスクに対しては、それとは別に余裕を持たせる。<a class=\"se-cite\" href=\"#/sarudemo/SE-0001/section-6\" data-sec=\"se-ref-7\" aria-label=\"参照資料7\">[7]</a></p><p>この事例から、金利急変時に確認すべきものが一つ増える。</p><p>損益や資産残高だけでなく、誰がいつまでにどれだけの現金・担保を用意しなければならないのか。その資産を保有している主体と、実際に支払いを要求される主体は同じなのか。そして、売り手に選択の余地があるのか。</p><p>年金の積立比率が改善しても金融危機は起こりうる。信用力の高い国債でさえ、保有者の資金繰り次第で大幅に下落する。</p><p>価格を読むときには、何がその金融資産の価値を変えたかだけでなく、誰がその価格で取引せざるを得なかったのかを考える必要がある。</p><h2 id=\"se-sec-6\"><span class=\"se-secnum\">06</span>参照資料</h2><ol class=\"se-refs\"><li id=\"se-ref-1\">The Pensions Regulator, <a class=\"ext\" href=\"https://www.thepensionsregulator.gov.uk/en/about-us/freedom-of-information/recently-released-information/discovery-of-the-ldi-crisis\" target=\"_blank\" rel=\"noopener\">Discovery of the LDI crisis</a>。2022年の集計推計。個別年金の結果は運用・積立方針により異なる。</li><li id=\"se-ref-2\">Bank of England, <a class=\"ext\" href=\"https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022\" target=\"_blank\" rel=\"noopener\">Financial Stability Report – December 2022</a>, Section 5（LDI）、および <a class=\"ext\" href=\"https://www.bankofengland.co.uk/speech/2024/july/nathanael-benjamin-speech-followed-by-panel-preparing-for-liquidity-stresses\" target=\"_blank\" rel=\"noopener\">Late call — speech by Nathanaël Benjamin, July 2024</a>。</li><li id=\"se-ref-3\">HM Treasury, <a class=\"ext\" href=\"https://www.gov.uk/government/publications/the-growth-plan-2022-documents/the-growth-plan-2022-html\" target=\"_blank\" rel=\"noopener\">The Growth Plan 2022</a>, 2022-09-23。</li><li id=\"se-ref-4\">Bank of England, <a class=\"ext\" href=\"https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022\" target=\"_blank\" rel=\"noopener\">Financial Stability Report – December 2022</a>, Section 5.2 / Chart 5.1。</li><li id=\"se-ref-5\">Gabor Pinter, Emil Siriwardane, Danny Walker (2024), <a class=\"ext\" href=\"https://www.bankofengland.co.uk/working-paper/2024/fire-sales-of-safe-assets\" target=\"_blank\" rel=\"noopener\">Fire sales of safe assets</a>, Staff Working Paper No. 1089, Sec. 3.3 / Figure 6（推計・取引データ）。</li><li id=\"se-ref-6\">Bank of England, <a class=\"ext\" href=\"https://www.bankofengland.co.uk/sterling-monetary-framework/report-2022-23\" target=\"_blank\" rel=\"noopener\">Report on the Bank&#x27;s official market operations 2022–23</a>。</li><li id=\"se-ref-7\">Bank of England, <a class=\"ext\" href=\"https://www.bankofengland.co.uk/financial-policy-summary-and-record/2023/bank-staff-paper-ldi-minimum-resilience\" target=\"_blank\" rel=\"noopener\">Bank staff paper: LDI minimum resilience – recommendation and explainer</a>, March 2023。</li></ol>"}];
+function seById(id){return SE_ARTICLES.filter(function(a){return a.id===id})[0]}
+function seListPage(){
+return '<p class="backrow"><a class="back" href="#/articles">‹ 記事</a></p>'
++ '<div class="single list-ed se-list"><h1 style="margin:8px 0 4px">猿でもわかる経済</h1>'
++ '<div class="indlist">'
++SE_ARTICLES.map(function(a){return '<a class="indrow" href="#/sarudemo/'+a.id+'" aria-label="'+esc(a.title)+'">'
++ '<span class="indmain"><span class="indname">'+esc(a.title)+'</span>'
++ '<span class="inddef inddef-full">'+esc(a.line)+'</span></span>'
++ '<span class="mn-arrow" aria-hidden="true">›</span></a>'}).join("")
++ "</div></div>"
++endNavHTML("#/articles","記事",null,"",[],{home:true})}
+function seArticlePage(id){var a=seById(id);
+if(!a)return notFoundHTML("#/sarudemo","猿でもわかる経済");
+var toc=a.sections.map(function(s,j){var no=("0"+(j+1)).slice(-2);
+return '<a href="#/sarudemo/'+a.id+'/section-'+(j+1)+'" data-sec="se-sec-'+(j+1)+'"'
++ ' aria-label="目次：'+no+" "+esc(s)+'"><span class="se-tocnum">'+no+"</span>"+esc(s)+"</a>"}).join("");
+return backLinkHTML("#/sarudemo","猿でもわかる経済","backrow")
++ '<article class="single se-article"><h1>'+esc(a.title)+"</h1>"
++ '<nav class="se-toc" aria-label="目次">'+toc+"</nav>"
++ '<div class="se-body">'+a.body+"</div></article>"
++endNavHTML("#/sarudemo","猿でもわかる経済",null,"",
+[["#/articles","記事を見る →"]],{home:true})}
 function articlesPage(){var day=newsDayLabel();
 return '<p class="backrow"><a class="back" href="#/">‹ 今日</a></p><div class="single list-ed">'
 +'<h1 style="margin:8px 0 4px">記事</h1>'
 +searchBoxHTML("articles")
++'<h2 class="indgroup">猿でもわかる経済（'+SE_ARTICLES.length+'本）</h2>'
++'<div class="indlist"><a class="indrow" href="#/sarudemo" aria-label="猿でもわかる経済">'
++'<span class="indmain"><span class="indname">猿でもわかる経済</span>'
++'<span class="inddef inddef-full">経済・金融・経営の仕組みを、読み物として解説する記事です。</span></span>'
++'<span class="mn-arrow" aria-hidden="true">›</span></a></div>'
 +'<h2 class="indgroup">'+day+"の材料と並べて読む（8話題）</h2>"
 +'<div class="indlist">'+ARTICLE_ORDER.slice(0,8).map(articleRow).join("")+"</div>"
 +'<h2 class="indgroup">市場の仕組みとして読む（21話題）</h2>'
@@ -10804,6 +10869,7 @@ if(page==="indicators")return"指標一覧";
 if(page==="indicator"){var ix2=typeof indById==="function"?indById(arg):null;return ix2?ix2[1]:"指標一覧"}
 if(page==="forecasts")return"機関予想の一覧";
 if(page==="other")return"その他";
+if(page==="sarudemo"){if(!arg)return"猿でもわかる経済";var seT=seById(arg);return seT?seT.title:"猿でもわかる経済"}
 if(page==="news"){var n=ED.news.filter(function(x){return x.id===arg})[0];
 return n?newsHeadline(n):newsDayLabel()+"のニュース"}
 if(page==="discovery"){var d=ED.discoveries.filter(function(x){return x.id===arg})[0];
@@ -10829,8 +10895,9 @@ var hash=prev.hash||"#/";
 var names={"#/":"今日","#/news":"ニュース","#/market":"主要相場","#/indicators":"指標",
 "#/map":"全体図","#/map/all":"全体図","#/discoveries":"発見","#/articles":"記事",
 "#/forecasts":"予想","#/other":"その他","#/articles/experts":"専門経路",
-"#/map/guides":"つながりの話","#/map/loops":"帰還経路"};
+"#/map/guides":"つながりの話","#/map/loops":"帰還経路","#/sarudemo":"猿でもわかる経済"};
 if(names[hash])return names[hash];
+if(/^#\/sarudemo\//.test(hash))return "猿でもわかる経済";
 if(/^#\/news\//.test(hash))return "ニュース";
 if(/^#\/indicator\//.test(hash)){var t=entryTitle(prev);return t&&t.length<=14?t:"指標"}
 if(/^#\/forecast\//.test(hash)){var t2=entryTitle(prev);return t2&&t2.length<=14?t2:"予想"}
@@ -10839,7 +10906,8 @@ function indicatorBackLabel(prev){return "‹ "+prevNavName(prev,"指標")}
 function isDetailHash(hash){
 return /^#\/(news|discovery|article|forecast|indicator)\//.test(hash)
 ||/^#\/articles\/expert-\d+$/.test(hash)
-||/^#\/map\/(guide|loop)\//.test(hash)}
+||/^#\/map\/(guide|loop)\//.test(hash)
+||/^#\/sarudemo\/SE-\d+/.test(hash)}
 function backLinkHTML(canonicalHref,canonicalLabel,cls){
 var prev=prevEntry(),cur=location.hash||"#/";
 var p='<p'+(cls?' class="'+cls+'"':"")+">";
@@ -11241,7 +11309,7 @@ var bar=document.getElementById("stickyback");if(!bar)return;
 bar.hidden=!(bar.dataset.has==="1"&&window.scrollY>600)}
 function setStickyBack(page){
 var bar=document.getElementById("stickyback");if(!bar)return;
-var detail=["news","discovery","article","expert","guide","loop","forecast","indicator"]
+var detail=["news","discovery","article","expert","guide","loop","forecast","indicator","sarudemo"]
 .indexOf(page)>=0;
 var src=(page==="indicator"||page==="news")?document.querySelector("#app .back[data-backprev-check]")
 :(detail?document.querySelector("#app .backlink"):null);
@@ -11491,6 +11559,9 @@ if(page==="expert"){
 var em=arg&&arg.match(/^expert-(\d+)$/);
 return em&&EXPERTS[+em[1]]?"#/articles/expert-"+em[1]:null}
 if(page==="articles")return"#/articles";
+if(page==="sarudemo"){if(!arg)return"#/sarudemo";var seA=seById(arg);if(!seA)return null;
+var seM=parts[2]&&parts[2].match(/^section-(\d+)$/);
+return"#/sarudemo/"+arg+(seM&&+seM[1]>=1&&+seM[1]<=seA.sections.length?"/section-"+seM[1]:"")}
 if(page==="guides")return"#/map/guides";
 if(page==="guide")return guideById(parts[2])?"#/map/guide/"+parts[2]:null;
 if(page==="loops")return"#/map/loops";
@@ -12025,7 +12096,7 @@ function marketRowsHTML(){
 var h="",lastGroup=null;
 MARKET_FRAME.forEach(function(f){
 if(f.group!==lastGroup){h+='<h2 class="mktgroup">'+esc(f.group)+"</h2>";lastGroup=f.group}
-var pct=f.change.match(/（([+\-−][\d.]+％)）/);
+var pct=f.change.match(/（([+\-−][\d.]+％)）/)||f.change.match(/^([+\-−][\d.]+％)/);
 var deltaShort=pct?pct[1]:(f.change.indexOf("明記なし")>=0?"比は未確認":((f.change.match(/（([^）]*bp)）/)||[])[1]||f.change));
 var dir=" s-"+signClsText(deltaShort);
 h+='<button type="button" class="quote" data-market-id="'+esc(f.id)+'" aria-haspopup="dialog" aria-label="'+esc(f.label+" "+f.value+" 前営業日比 "+f.change+"。押すと5年・10年の水準が見られます")+'">'
@@ -12035,10 +12106,10 @@ return h}
 function marketSourceHTML(){
 return '<details class="mktdetails srcfold"><summary>出典・計算方法・留保</summary>'
 +'<p class="small mktfoot">出典：米国株・為替・米国10年債利回り・WTI原油・NY金は'
-+'<a class="ext" href="https://www.reuters.com/jp/opinion/X6WJC24YANIJJOSPFB64TPBJSQ-2026-12-15/" target="_blank" rel="noopener">ロイター「ＮＹ市場サマリー（15日）」 ↗</a>'
++'<a class="ext" href="https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/" target="_blank" rel="noopener">ロイター「ＮＹ市場サマリー（16日）」 ↗</a>'
 +'、日経平均・TOPIX・日本10年債利回りは'
-+'<a class="ext" href="https://finance.yahoo.co.jp/news/detail/d04dad0e07d9cdf245d43a08889dea00fd92546c" target="_blank" rel="noopener">時事通信「東京市場サマリー（15日）」 ↗</a>'
-+'です。ドル円・ユーロドルは、出典本文に前営業日比の明記がないため、比は未確認として空けています。ユーロドルは近似表記です。日本10年債利回りは出典が「終値」と明記しておらず、15時台の別出典には2.555％・2.558％という値もあります。</p>'
++'<a class="ext" href="https://finance.yahoo.co.jp/news/detail/f06907ab6f9289615b3fa527e19bad7a25a3b3b3" target="_blank" rel="noopener">時事通信「東京市場サマリー（16日）」 ↗</a>'
++'です。ドル円は出典本文に前営業日比+0.28％と明記されていますが、円での幅の明記がないため幅は出しません。ユーロドルは近似表記です。日本10年債利回りは出典が「終値」と明記しておらず、15時台の別出典には2.555％・2.558％という値もあります。</p>'
 +'<ul class="plainlist mktnotes">'+MARKET_FRAME.map(function(f){
 return "<li>"+esc(f.label)+"："+esc(f.note)+"</li>"}).join("")+'</ul></details>'}
 function marketBoardHTML(){
@@ -12048,7 +12119,7 @@ var h='<div class="board" id="home-market"><div class="boardhead"><h2>主要相�
 +'<a class="textlink" href="#/market">詳細'+atlasIcon("next",14)+"</a></div>"
 +'<p class="small mktsub">'+esc(ltAsOfLong(MARKET_FRAME[0]))+'時点</p>';
 rows.forEach(function(f){
-var pct=f.change.match(/（([+\-−][\d.]+％)）/);
+var pct=f.change.match(/（([+\-−][\d.]+％)）/)||f.change.match(/^([+\-−][\d.]+％)/);
 var deltaShort=pct?pct[1]:(f.change.indexOf("明記なし")>=0?"":((f.change.match(/（([^）]*bp)）/)||[])[1]||f.change));
 var dir=" s-"+signClsText(deltaShort);
 h+='<button type="button" class="quote" data-market-id="'+esc(f.id)+'" aria-haspopup="dialog" aria-label="'+esc(f.label+" "+f.value+" 前営業日比 "+f.change+"。押すと5年・10年の水準が見られます")+'">'
@@ -12187,12 +12258,13 @@ if(hash.indexOf("#//")===0){page="unknown";arg=null;parts=["unknown"]}
 else{page=parts[0]||"home";arg=parts[1]}
 if(/^(retail|US_RETAIL)$/i.test(page)){page="indicator";arg="US_RETAIL";parts=["indicator","US_RETAIL"]}
 if(page==="indicator"&&arg&&typeof indById==="function"&&!indById(arg)){var upId=arg.toUpperCase();if(indById(upId)){arg=upId;parts[1]=upId}}
-var known=["home","","news","market","indicators","indicator","discoveries","discovery","articles","article","map","forecasts","forecast","other"];
+var known=["home","","news","market","indicators","indicator","discoveries","discovery","articles","article","map","forecasts","forecast","other","sarudemo"];
 if(["glossary","words","terms","yougo"].indexOf(page)>=0){
 page="other";arg="words";PENDING_SEC="other-words"}
 else if(known.indexOf(page)<0)page="unknown";
 if(page==="forecasts"&&arg)page="forecast";
 if(page==="indicator"&&parts[2]==="ppi-calc")PENDING_SEC="ppi-calc";
+if(page==="sarudemo"&&parts[2]){var seSecM=parts[2].match(/^section-(\d+)$/);if(seSecM)PENDING_SEC="se-sec-"+seSecM[1]}
 if(page==="map"&&(arg==="guides"||arg==="guide"||arg==="loops"||arg==="loop"))page=arg;
 if(page==="articles"&&arg==="experts")page="experts";
 else if(page==="articles"&&arg&&/^expert-/.test(arg))page="expert";
@@ -12289,6 +12361,7 @@ else if(page==="indicator"){html=indicatorPage(arg);navKey="indicators"}
 else if(page==="discoveries")html=discoveriesPage();
 else if(page==="discovery"){html=discoveryPage(arg);navKey="discoveries"}
 else if(page==="articles")html=articlesPage();
+else if(page==="sarudemo"){html=arg?seArticlePage(arg):seListPage();navKey="articles"}
 else if(page==="experts"){html=expertsListPage();navKey="articles"}
 else if(page==="expert"){html=expertDetailPage(arg);navKey="articles"}
 else if(page==="guides"){html=guidesListPage();navKey="map"}
@@ -12312,7 +12385,7 @@ var oldStale=appEl.querySelector(":scope > .stale");
 if(newsAgeDays()>=1){var tmp=document.createElement("div");tmp.innerHTML=freshnessHTML();
 if(oldStale)oldStale.replaceWith(tmp.firstChild);else appEl.insertBefore(tmp.firstChild,appEl.firstChild)}
 else if(oldStale)oldStale.remove()}
-else appEl.innerHTML=html+'<footer class="foot"><p class="footbrand">ニュースと市場のつながり　|　'+fetchedParts().y+"年"+fetchedParts().mo+"月"+fetchedParts().d+'日</p><p class="footlinks"><a href="#/discoveries">発見</a><a href="#/articles">記事</a><a href="#/forecasts">予想</a><a href="#/map/guides">つながりの話</a><a href="#/articles/experts">専門経路</a><a href="#/map/loops">帰還経路</a><a href="#/other" data-sec="other-words">用語</a><a href="#/other">その他</a></p></footer>';
+else appEl.innerHTML=html+'<footer class="foot"><p class="footbrand">ニュースと市場のつながり　|　'+fetchedParts().y+"年"+fetchedParts().mo+"月"+fetchedParts().d+'日</p><p class="footlinks"><a href="#/discoveries">発見</a><a href="#/articles">記事</a><a href="#/sarudemo">猿でもわかる経済</a><a href="#/forecasts">予想</a><a href="#/map/guides">つながりの話</a><a href="#/articles/experts">専門経路</a><a href="#/map/loops">帰還経路</a><a href="#/other" data-sec="other-words">用語</a><a href="#/other">その他</a></p></footer>';
 collectNotesToFold();
 fitPlaceholders();
 if(!reuseMap){
@@ -12688,9 +12761,9 @@ next:"実施が確認できるか、反対売買や米金利の動きで相殺�
 path:"fx_intervention::fx61_invoice",chips:["当局の注文","1ドルの円価格","未固定の輸入代金"]}]}};
 
 /* 指標一覧（第8通）: 値は確認できたものだけ。未確認は空欄にし、定義と読み方を残す */
-var INDICATORS=[["VIX","VIX","市場・株式","US","日中・日次","S&P500オプション価格が示す、先30日の年率換算予想変動率。","上昇は予想変動の拡大。水準と変化を分ける。","株価下落率・暴落確率ではない。VIX先物とも別。","core_equity_risk","株式投資に求めるリスクの上乗せ","https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ",["12月15日終値","25.39","前日比+0.79（+3.21％）","","","予想変動は拡大しました。株価が下がると決まったわけではありません。","TheStreet（12月15日終値の報道）","https://pro.thestreet.com/market-commentary/tuesdays-charts-the-nasdaq-100-and-nasdaq-composite-post-death-crosses-as-the-sp-500-closes-the-lowest-since-april","別集計では25.40と報じられており、丸めの差の範囲です。"],""],["SOX","SOX（PHLX半導体指数）","市場・株式","US","日中・日次","米国上場の半導体関連株の価格動向を、修正時価総額加重で測る指数。","前日比、S&P500比、構成銘柄の騰落の広がりを見る。","半導体の生産量・売上指数ではない。日本の半導体株との連動は別に点検。","core_index","構成・加重方法を指定した株価指数","https://indexes.nasdaq.com/docs/Methodology_SOX.pdf",["12月15日終値","8,840.19","前営業日比−45.90（−0.52％）","","","米国上場の半導体関連株は前営業日より下落しました。生産量や売上の変化ではなく、株価の動きです。","Nasdaq Indexes公式ページ（12月15日終値）","https://indexes.nasdaqomx.com/index/overview/sox","終値は公式ページと複数の集計で一致しました。変化幅は、公式ページ内の表示が食い違うため、一致する集計の−45.90（−0.52％、前営業日8,886.08）を使っています。"],""],["SP500","S&P500","市場・株式","US","日中・日次","米国大型株の市場動向を測る株価指数。","騰落率、利益予想、評価倍率、業種寄与を分ける。","実体経済全体の成長率ではない。価格/配当込み・通貨を固定。","core_index","構成・加重方法を指定した株価指数","https://www.spglobal.com/spdji/en/indices/equity/sp-500/",["12月16日終値","6,974.08","前営業日比+80.62（+1.17％）","","","米国大型株は半導体株主導で反発しました。利益予想の変化か、評価に使う金利の変化かは分けて見ます。","ロイター「ＮＹ市場サマリー（16日）」","https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/","主要相場のS&P500と同じ系列です。"],""],["NDX","Nasdaq100","市場・株式","US","日中・日次","Nasdaq上場の大型非金融企業群を測る修正時価総額加重指数。","大型成長株等の価格動向を点検。S&P500との差も見る。","Nasdaq総合と別。ハイテク以外も含み、利益増と金利要因を分ける。","core_index","構成・加重方法を指定した株価指数","https://indexes.nasdaq.com/Index/Overview/NDX",["12月15日終値","25,728.48","前営業日比−223.15（−0.86％）","","","Nasdaq上場の大型非金融企業群は下落しました。Nasdaq総合とは別の指数で、利益の伸びと金利の影響は分けて見ます。","FRED系列NASDAQ100を引用する集計（12月15日終値）","https://invvex.com/en/why/ndx/2026-12-15-ny","前営業日は25,951.63です。Nasdaq総合（23,106.43）とは別の指数です。"],""],["TOPIX","TOPIX","市場・株式","JP","日中・日次","日本株を広く対象にする浮動株時価総額加重指数。","市場全体、業種別寄与、日経平均との相対推移を見る。","構成・方法時点と価格/配当込みを固定。","core_index","構成・加重方法を指定した株価指数","https://www.jpx.co.jp/markets/indices/topix/index.html",["12月16日大引け","3,748.34","前営業日比−37.50（−0.99％）","","","日本株は広く下落しました。日経平均との差で、値がさ株の影響と分けられます。","時事通信「東京市場サマリー（16日）」","https://finance.yahoo.co.jp/news/detail/f06907ab6f9289615b3fa527e19bad7a25a3b3b3","主要相場のTOPIXと同じ系列です。"],""],["N225","日経平均株価","市場・株式","JP","日中・日次","東証プライムから選定する225銘柄の株価平均型指数。","構成銘柄の寄与とTOPIXとの差を確認。","値がさ株の影響があり、日本企業すべての均等な動きではない。","core_index","構成・加重方法を指定した株価指数","https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225",["12月16日大引け","58,033円11銭","前営業日比−165円10銭（−0.28％）","","","日経平均は下落しましたが、半導体株の買い戻しで下げ幅は縮みました。TOPIXとの差で、値がさ株の影響と分けます。","時事通信「東京市場サマリー（16日）」","https://finance.yahoo.co.jp/news/detail/f06907ab6f9289615b3fa527e19bad7a25a3b3b3","主要相場の日経平均と同じ系列です。"],""],["MOVE","MOVE","市場・金利と信用","US","日中・日次","米国金利オプションに基づく債券市場の予想変動の指標。","上昇は金利変動への警戒を点検する材料。","金利の上昇方向は示さない。ICE掲載説明と旧DBの原資産表現の整合は保留し、期間・版を照合。","core_term_premium","長期間の金利リスク等への上乗せ","https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-move-index",null,"定義の照合が終わるまで、値は保留しています。照合が終わるまでは、金利の向きを判定しません。"],["UST2","米国2年国債利回り","市場・金利と信用","US","営業日","2年一定年限の米国債市場利回り。","政策金利予想を考える材料として変化幅をbpで見る。","政策予想そのものではなく、プレミアム等も含む。","core_short_rate","短期金融市場の金利","https://fred.stlouisfed.org/series/DGS2",["12月15日","4.67％","前営業日比−0.05ポイント（−5bp）","","","2年金利は前営業日より低下しました。先の政策金利の見込みを考える材料ですが、政策予想そのものではありません。","米財務省Daily Treasury Par Yield Curve Ratesを引用する集計（12月15日）","https://retailinterest.com/treasury/yield-curve","パー利回り／一定年限の系列です。前営業日は4.72％でした。"],""],["UST10","米国10年国債利回り","市場・金利と信用","US","営業日","10年一定年限の米国債市場利回り。","予想短期金利・期間プレミアム等を分け、株式の評価金利へつなぐ。","利回り上昇を機械的に景気改善や利上げ予想にしない。","core_ten_year_yield","対象国の10年国債利回り","https://fred.stlouisfed.org/series/DGS10",["12月16日","4.891％","前営業日比+0.052ポイント（+5.2bp）","","","米国10年債利回りは上昇しました。予想短期金利と期間の上乗せは分けて見ます。","ロイター「ＮＹ市場サマリー（16日）」","https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/","主要相場の米国10年債利回りと同じ系列です。指標銘柄の利回りです。"],""],["US_10_2","米10年－2年金利差","市場・金利と信用","US","営業日","同時点の10年利回りから2年利回りを引いた差。","傾きの拡大/縮小と、どちらの年限が動いたかを見る。","逆イールドだけで景気後退の時期や確率を決めない。","core_term_premium","長期間の金利リスク等への上乗せ","https://fred.stlouisfed.org/series/DGS10",["12月15日","+0.17ポイント（+17bp）","前営業日+14bpから+3bp拡大","","","金利差は拡大しました。2年が5bp、10年が2bp下がり、2年側の低下が主因です。","米財務省パー利回りから計算（12月15日、10年4.84％－2年4.67％）","https://retailinterest.com/treasury/yield-curve","パー利回り同士の差です。指標一覧の米国10年4.837％（指標銘柄）とは別系列のため、混ぜて計算していません。"],""],["HY_OAS","米国ハイイールド債OAS","市場・金利と信用","US","営業日","低格付け米ドル社債群の、オプション調整後の国債曲線に対する上乗せ。","拡大は対象債券群の信用・流動性等の上乗せ増を示す。","倒産確率そのものではない。個別企業の借入金利と同一ではない。","core_credit_spread","借手の信用等に応じた金利上乗せ","https://fred.stlouisfed.org/series/BAMLH0A0HYM2",["12月14日","3.85％","12月11日3.80％から+0.05ポイント","","","低格付け社債の上乗せは前観測日より広がりました。同じ借手群が新たに借りる際の金利は上がりやすくなりますが、既存の固定金利には借換えまで届きません。","ICE BofA US High Yield Index OAS（FRED系列BAMLH0A0HYM2を引用する集計）","https://marketxls.com/indicators/ice_bofa_us_high_yield_oas","FREDの最新観測日は12月14日で、12月15日分は未掲載のため12月14日の値として示しています。"],""],["USDJPY","ドル円","市場・為替","JP","日中・日次","1米ドル当たりの円額。","上昇＝対ドル円安、低下＝対ドル円高。同時点を比較。","通貨ペアの表示方向と時刻を固定。ヘッジ・契約を確認して輸入費へ接続。","core_fx","通貨ペアと表示方向を指定した為替レート","https://www.boj.or.jp/statistics/market/forex/fxdaily/index.htm",["12月16日","162.24円","前営業日比+0.28％（幅は出典に明記なし）","","","円安の効き方は、受け取る側と支払う側で逆です。どちらが大きいかは企業ごとに逆であり、ヘッジの有無で変わります。","ロイター「ＮＹ市場サマリー（16日）」","https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/","主要相場のドル円と同じ系列です。集計元で終値の定義が違うため、他の値と平均していません。"],""],["ISM_MFG","ISM製造業PMI","景況感","US","月次","製造業の新規受注、生産、雇用等の変化の広がりを合成した調査指数。","50の上下、前月差、予想差、内訳を別々に読む。","50超でも前月から低下なら拡大ペース鈍化。納期指数の上昇は納期遅延。","core_activity","需要・生産と供給余力の関係","https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/october/",["2026年11月分","55.4","前回55.5から−0.1ポイント","2026年10月分55.5","55.0","製造業は拡大側を続け、伸びはほぼ横ばいでした。次回の新規受注で、拡大が続くかを見ます。","ISM発表（2026年12月3日）","https://tools.prnewswire.com:443/en-us/live/7802/release/20261203LA09630?filter=7802","季節調整済みの指数です。"],""],["ISM_SVC","ISMサービス業PMI","景況感","US","月次","サービス業の活動・受注・雇用・納期の変化を合成した調査指数。","50の上下と加速/減速を別々に読む。","製造業やS&P Global系列と合算しない。景気拡大は株高と同義ではない。","core_activity","需要・生産と供給余力の関係","https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/october/",["2026年11月分","55.8","前回54.5から+1.3ポイント","2026年10月分54.5","54.5","サービス業は拡大を続け、伸びは強まりました。次回の受注で、拡大が続くかを見ます。","ISM発表（2026年12月3日）","https://tools.prnewswire.com:443/en-us/live/7802/release/20261203LA09630?filter=7802","季節調整済みの指数です。2026年10月分の54.5は前回値であり、本日値ではありません。"],""],["SP_PMI_MFG","S&P Global製造業PMI","景況感","COUNTRY_REQUIRED","月次・速報/確報","対象国の製造業企業の活動変化を調査した指数。","50は前月比の変化なしが基準。速報/確報を区別。","国、製造業/生産指数、速報/確報を指定。ISMとは別調査。","core_activity","需要・生産と供給余力の関係","https://www.spglobal.com/market-intelligence/en/solutions/products/resources/pmi-faq",null,"対象国が定まるまで、値は保留しています。国と系列が定まれば、読み方を示します。"],["SP_PMI_SVC","S&P Globalサービス業活動指数","景況感","COUNTRY_REQUIRED","月次・速報/確報","対象国のサービス業の活動の変化を測る調査指数。","50の上下と前月差、受注・価格・雇用を併読。","サービス業活動指数と総合PMIは別の系列。","core_activity","需要・生産と供給余力の関係","https://www.spglobal.com/market-intelligence/en/solutions/products/resources/pmi-faq",null,"対象国が定まるまで、値は保留しています。国と系列が定まれば、読み方を示します。"],["TANKAN","日銀短観・業況判断DI","景況感","JP","四半期","業況が良いと答えた企業割合から、悪いと答えた割合を引いた差。","0の上下、前期差、先行き、規模・業種を分ける。","PMIと違い50を基準にしない。最近は水準判断で、前期比成長率ではない。","core_activity","需要・生産と供給余力の関係","https://www.boj.or.jp/statistics/outline/exp/tk/faqtk03.htm",["2026年12月調査","大企業・製造業+27／非製造業+36","製造業は前回+24から+3ポイント、非製造業は+35から+1ポイント","2026年9月調査 大企業・製造業+24／非製造業+35","製造業+26。非製造業は調査で分かれる（+34／+35）","大企業の業況判断は製造業・非製造業とも前回より改善しました。先行き判断で、改善が続くかを見ます。","日本銀行「短観（要旨）（2026年12月）」2026年12月14日公表","https://www.boj.or.jp/statistics/tk/yoshi/tk2612.htm","全規模・全産業は+22（前回+21）です。先行きは大企業・製造業+23、非製造業+31で、これは企業の見通しであり市場予想ではありません。予想は日経・ロイター集計です。"],""],["WATCH","景気ウォッチャー現状判断DI","景況感","JP","月次","身近な景気が3か月前からどう変わったかの判断を5段階で集計。","50の上下と前月差を別々に読む。先行きDIは2〜3か月先の判断。","50未満で上昇しても、改善優勢へ転じたとは限らない。季調/原数値を固定。","core_activity","需要・生産と供給余力の関係","https://www5.cao.go.jp/keizai3/watcher/250623shiryou21.pdf",["2026年11月分","45.7","前月46.1から−0.4ポイント","2026年10月分46.1","未確認","現状判断は2か月連続で低下しました。50を下回っており、先行き判断は上がりました。","ロイター「街角景気11月は2カ月連続低下」（内閣府発表に基づく、2026年12月8日）","https://www.newsweekjapan.jp/articles/-/342578","季節調整値です。調査期間は11月25〜30日です。発表前の予想は主要報道で確認できなかったため、予想差は未確認としています。内閣府の基調判断は「持ち直しの動きがこのところ緩やかになっている」へ下方修正されました。原数値45.9とは別系列です。"],""],["US_CPI","米CPI総合","物価","US","月次","米都市消費者の財・サービスの購入価格の変化。","前月比・前年比、総合/内訳、予想差を区別。","インフレ率低下と価格水準低下を分ける。季調と前年比の扱いを指定。","core_headline_inflation","比較時点を固定した総合物価上昇率","https://www.bls.gov/cpi/questions-and-answers.htm",["2026年11月分","前月比−0.1％","前回+0.4％から鈍化","2026年10月分 前月比+0.4％","前月比−0.1％（報道の集計と一致）","総合の価格は前月より下がりました。食品とエネルギーを除くコアは上がっており、物価全体が一律に下がったわけではありません。","米労働統計局（BLS）2026年12月10日発表","https://www.bls.gov/news.release/cpi.nr0.htm","前月比は季節調整済み、前年比は総合+3.7％です。予想は報道の集計です。"],""],["US_CORE_CPI","米CPI・食品エネルギー除く","物価","US","月次","米CPIから食品とエネルギーを除いた系列。","短期の前月比、複数月の持続性、住居・サービス等を見る。","日本の生鮮食品除くコアとは別定義。単月で基調を確定しない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.bls.gov/cpi/questions-and-answers.htm",["2026年11月分","前月比+0.2％","前回+0.3％から鈍化","2026年10月分 前月比+0.3％","調査で分かれる（+0.2％／+0.3％）","コアは上がり続けましたが、伸びは前回より鈍りました。予想との差は調査によって違うため、単一の差としては言えません。","米労働統計局（BLS）2026年12月10日発表","https://www.bls.gov/news.release/cpi.nr0.htm","前月比は季節調整済み、前年比は+2.9％です。単月で基調は確定しません。"],""],["US_PCE","米PCE価格指数","物価","US","月次","米国の個人消費支出に関わる財・サービスの価格変化。","総合/コア、前月比/前年比、改訂を確認。","個人消費支出の金額・数量と価格指数を取り違えない。CPIと対象・ウエイトが異なる。","core_headline_inflation","比較時点を固定した総合物価上昇率","https://www.bea.gov/data/personal-consumption-expenditures-price-index",["2026年10月分","前月比+0.3％（前年比+3.8％）","前月比は前月+0.5％から鈍化、前年比は+3.7％から拡大","2026年9月分（改定後）前月比+0.5％・前年比+3.7％","前月比+0.3％・前年比+3.8％（一致）","価格の伸びは前月比で鈍りました。前年比では拡大しており、基調は食品とエネルギーを除く系列で見ます。","米経済分析局（BEA）「Personal Income and Outlays, October 2026」2026年11月25日発表","https://bea.gov/news/2026/personal-income-and-outlays-october-2026","前回差は改定後の9月分と比べています。次回は12月23日に11月分が発表予定です。予想はロイター調査を報じた報道です。"],""],["US_CORE_PCE","米コアPCE価格指数","物価","US","月次","PCE価格指数から食品とエネルギーを除いた系列。","持続的なインフレの手掛かりとして政策予想と照合。","CPIと重複する物価情報を独立証拠として足し続けない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy",["2026年10月分","前月比+0.3％（前年比+3.3％）","前月比は前月+0.3％と横ばい、前年比は+3.1％から拡大","2026年9月分（改定後）前月比+0.3％・前年比+3.1％","前月比+0.3％（一致）・前年比+3.2％","食品とエネルギーを除く価格の伸びは横ばいです。前年比では拡大しており、持続するかどうかが政策金利見通しを読み直す材料になります。","米経済分析局（BEA）「Personal Income and Outlays, October 2026」2026年11月25日発表","https://bea.gov/news/2026/personal-income-and-outlays-october-2026","前回差は改定後の9月分と比べています。次回は12月23日に11月分が発表予定です。予想はロイター調査等を報じた報道です。CPIと重なる物価情報を独立した証拠として重ねて数えません。"],""],["JP_CPI","日本CPI総合","物価","JP","月次","日本の家計が購入する財・サービスの価格変化。","前年比・前月比、全国/東京都、補助金等の寄与を分ける。","政策で一時的に下がった総合と基調の鈍化を分ける。","core_headline_inflation","比較時点を固定した総合物価上昇率","https://www.stat.go.jp/data/cpi/4-1.html",["2026年10月分（全国）","前年比+2.3％","前月+2.1％から拡大","2026年9月分 前年比+2.1％","+2.5％","総合は予想を下回りました。前月より伸びが拡大しても、基調は生鮮食品を除く系列で確認します。","2026年10月分発表の整理（2026年11月20日発表）","https://www.oanda.jp/lab-education/market_news/jpcpi-oct-2026-review/","東京都区部の先行値とは対象範囲が違うため、全国値として扱っていません。"],""],["JP_CORE_CPI","日本CPI・生鮮食品除く","物価","JP","月次","総合CPIから生鮮食品を除いた系列。","加工食品・エネルギー・サービス等を分けて読む。","エネルギーを含む。米国のコアと同一にしない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.stat.go.jp/data/cpi/4-1.html",["2026年10月分（全国）","前年比+2.2％","前月+2.1％から拡大","2026年9月分 前年比+2.1％","+2.3％","生鮮食品を除く系列は予想を下回りました。エネルギーを含むため、基調は生鮮食品とエネルギーを除く系列でも確認します。","2026年10月分発表の整理（2026年11月20日発表）","https://www.oanda.jp/lab-education/market_news/jpcpi-oct-2026-review/","米国のコア（食品・エネルギー除く）とは定義が違います。"],""],["JP_EXFRESH_ENERGY","日本CPI・生鮮食品エネルギー除く","物価","JP","月次","生鮮食品とエネルギーを除いたCPI系列。","総合や生鮮食品除く系列との差から構成を確認。","コアコアという呼称だけで他の除外系列と同一視しない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.stat.go.jp/data/cpi/4-1.html",["2026年10月分（全国）","前年比+2.2％","前月+2.4％から鈍化","2026年9月分 前年比+2.4％","+2.3％","生鮮食品とエネルギーを除く系列の伸びは鈍りました。基調の物価圧力が強まっているとは読めません。","2026年10月分発表の整理（2026年11月20日発表）","https://www.oanda.jp/lab-education/market_news/jpcpi-oct-2026-review/","総合や生鮮食品除く系列との差で、構成を確認します。"],""],["JP_CGPI","日本・国内企業物価指数","物価","JP","月次","国内で企業間取引される財の価格の変化を測る指数。","原材料・中間財・最終財、為替・輸入物価との関係を見る。","企業向けサービス価格指数や消費者物価とは対象が異なる。","core_import_cost","自国通貨建ての輸入投入費用","https://www.boj.or.jp/statistics/pi/cgpi_2020/index.htm",["2026年11月分（速報）","138.0（前年比+7.7％）","前年比は前月+7.4％から+0.3ポイント拡大","2026年10月分（訂正値）137.2・前年比+7.4％・前月比+1.0％","前年比+7.2％・前月比+0.4％","企業間で取引される財の価格は予想を上回りました。消費者物価へ届くかは、企業が販売価格へ転嫁できるかで決まります。","日本銀行調査統計局「企業物価指数（2026年11月速報）」2026年12月10日公表","https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf","2020年平均=100、総平均です。前月比は+0.6％でした。速報値のため訂正され得ます。予想はロイター集計の民間調査機関予測中央値です。連鎖方式の指数（136.0）とは混ぜていません。"],""],["US_PPI","米PPI・最終需要","物価","US","月次","米国内生産者が受け取る販売価格の変化のうち最終需要の系列。","財・サービスの内訳と企業収益/転嫁へのつながりを確認。","CPIへの完全転嫁を仮定しない。PPI全体の各分類を混ぜない。","core_cost_pass_through","投入費の販売価格への転嫁","https://www.bls.gov/ppi/overview.htm",["2026年11月分","前月比−0.1％（前年比+5.7％）","前回 前月比+0.1％・前年比+6.3％から鈍化","2026年10月分（改定後）前月比+0.1％","総合は調査で分かれる。コアは前月比+0.2％","サービス価格の上昇が続いています。全体の鈍化はエネルギー価格の低下によるもので、次に見るのは消費者物価です。","米労働統計局（BLS）2026年12月15日発表の整理","https://www.oanda.jp/lab-education/market_news/usppi-nov-2026-review/","前月比は季節調整済みです。総合はガソリン−15.6％が押し下げ、サービスは+0.5％でした。"],""],["US_NFP","米非農業部門雇用者数","雇用・消費・実体","US","月次","事業所調査による非農業部門の給与支払対象雇用。","前月増減、予想差、過去改訂、業種の広がりを読む。","人数の点推計の増減と統計的に明瞭な変化は別。失業率の家計調査と違う。","core_employment","雇用・賃金・労働供給","https://www.bls.gov/ces/",["2026年11月分","−6,000人","点推計は小幅な減少","過去分は下方改訂（9月・10月合計−78,000人）","約+90,000人","雇用者数は概ね横ばいで、予想を大きく下回りました。過去分も下方改訂され、雇用の勢いは弱まっています。","米労働統計局（BLS）2026年12月4日発表","https://www.bls.gov/news.release/pdf/empsit.pdf","季節調整済みの前月増減です。点推計の符号だけで雇用が減ったとは断定しません。"],""],["US_UR","米失業率","雇用・消費・実体","US","月次","労働力人口に占める失業者の割合。","就業・失業・労働参加率を併読。","低下が就職増だけでなく労働市場退出から起きる場合がある。","core_employment","雇用・賃金・労働供給","https://www.bls.gov/cps/definitions.htm",["2026年11月分","4.0％","前月4.1％から低下","2026年10月分4.1％","4.1％","失業率は下がりました。就業の増加か労働市場からの退出かは、労働参加率で分けます。","米労働統計局（BLS）2026年12月4日発表","https://www.bls.gov/news.release/pdf/empsit.pdf","家計調査による割合です。非農業部門雇用者数の事業所調査とは別の調査です。"],""],["US_AHE","米平均時給","雇用・消費・実体","US","月次","事業所調査で捉える対象雇用者の平均時間当たり賃金。","前月比/前年比、労働時間、業種構成、実質賃金を見る。","平均の上昇を全員の賃上げや単位労働コスト上昇と同一視しない。","core_employment","雇用・賃金・労働供給","https://www.bls.gov/ces/",["2026年11月分","前月比+0.2％（38.10ドル）","","","未確認","平均時給は前月より上がりました。全員の賃上げや単位労働コストの上昇と同一視はできません。","米労働統計局（BLS）2026年12月4日発表","https://www.bls.gov/news.release/pdf/empsit.pdf","業種構成と労働時間で平均は動きます。"],""],["US_GDP","米実質GDP","雇用・消費・実体","US","四半期・改訂あり","物価変動を除いた国内の財・サービス生産。","前期比年率と内訳を読み、在庫・純輸出・最終需要を分ける。","年率を前年比と混ぜない。株価指数の騰落とは別の量。","core_activity","需要・生産と供給余力の関係","https://www.bea.gov/data/gdp/gross-domestic-product",["2026年第3四半期・2次推計","前期比年率+4.3％","前四半期+2.2％から加速","2026年第2四半期 前期比年率+2.2％","前期比年率+3.5％","実質GDPは加速し、速報値から上方改定されました。在庫や純輸出の寄与が大きい場合は、国内需要の強さの読みが変わります。","米経済分析局（BEA）「GDP (Second Estimate), 3rd Quarter 2026」2026年11月25日発表","https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf","2次推計のため、12月23日の3次推計で変わり得ます。予想はロイター調査です。年率であり前年比ではありません。"],""],["US_RETAIL","米小売売上高","雇用・消費・実体","US","月次・改訂あり","小売業と飲食サービス（外食）の売上。季節調整済みの名目金額で、物価変動を含む。","全体、自動車を除く範囲、自動車と給油所を除く範囲を分け、業種別の寄与と物価調整後の実質売上を見る。","名目金額のため、値上がりだけでも増える。サービスを含む家計消費全体とは対象が違う。","core_consumption","家計の実質消費","https://www.census.gov/retail/marts/www/timeseries.html",["2026年11月分","前月比横ばい（0.0％）","前回10月+0.4％（下方修正）から鈍化","2026年10月分 前月比+0.4％","予想横ばいと一致（予想通り）","見出しの横ばいはガソリン安によるもので、自動車・ガソリンなどを除くコア小売は0.7％増と予想を上回りました。","ロイター「米小売売上高、11月は横ばいで予想と一致　ガソリン安響く」2026年12月16日発表","https://www.reuters.com/jp/economy/K3GLK3IG2BLVHEMOL75OYK5RNM-2026-12-16/","季節調整済みの名目売上です。コア小売は予想0.4％増を上回る0.7％増でした。業種別の金額は未取得のため、詳細の図は10月分のまま日付を明記しています。"],""],["US_IP","米鉱工業生産","雇用・消費・実体","US","月次・改訂あり","製造業、鉱業、公益事業の実質的な生産動向。","製造業と公益の天候要因、稼働率、改訂を分ける。","サービス業を含む経済全体の生産ではない。","core_activity","需要・生産と供給余力の関係","https://www.federalreserve.gov/releases/g17/current/",["2026年10月分","前月比−0.4％","前月+0.6％から低下","2026年9月分（改定後）前月比+0.6％","前月比+0.1％","鉱工業生産は前月より減り、予想を下回りました。製造業の生産が戻るかどうかで、読みが変わります。","米連邦準備制度理事会（FRB）G.17（2026年11月17日発表、11月24日年次改定後）","https://www.federalreserve.gov/RELEASES/G17/CURRENT/table0.htm","年次改定で基準年は2022年=100に変わり、10月の水準は102.2です。旧基準の水準とは混ぜていません。11月分は12月16日23時15分（日本時間）発表予定で、確認時点では未公表です。"],""]];
+var INDICATORS=[["VIX","VIX","市場・株式","US","日中・日次","S&P500オプション価格が示す、先30日の年率換算予想変動率。","上昇は予想変動の拡大。水準と変化を分ける。","株価下落率・暴落確率ではない。VIX先物とも別。","core_equity_risk","株式投資に求めるリスクの上乗せ","https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ",["12月16日終値", "23.77", "前日比−1.63（−6.42％）", "12月15日終値25.40", "", "予想変動は縮小しました。水準は23.77で、株価が上がると決まったわけではありません。", "ロイター「米国株式市場＝反発、半導体主導でハイテク株に買い」（12月16日）", "https://www.newsweekjapan.jp/articles/-/343553", "前営業日は25.40です。"],""],["SOX","SOX（PHLX半導体指数）","市場・株式","US","日中・日次","米国上場の半導体関連株の価格動向を、修正時価総額加重で測る指数。","前日比、S&P500比、構成銘柄の騰落の広がりを見る。","半導体の生産量・売上指数ではない。日本の半導体株との連動は別に点検。","core_index","構成・加重方法を指定した株価指数","https://indexes.nasdaq.com/docs/Methodology_SOX.pdf",["12月16日終値", "9,369.93", "前営業日比+529.74（+5.99％）", "12月15日終値8,840.19", "", "米国上場の半導体関連株は大きく上昇し、同じ日のS&P500（+1.17％）を4.82ポイント上回りました。生産量や売上の変化ではなく、株価の動きです。", "ロイター「米国株式市場＝反発、半導体主導でハイテク株に買い」（12月16日）", "https://www.newsweekjapan.jp/articles/-/343553", "前営業日は8,840.19です。"],""],["SP500","S&P500","市場・株式","US","日中・日次","米国大型株の市場動向を測る株価指数。","騰落率、利益予想、評価倍率、業種寄与を分ける。","実体経済全体の成長率ではない。価格/配当込み・通貨を固定。","core_index","構成・加重方法を指定した株価指数","https://www.spglobal.com/spdji/en/indices/equity/sp-500/",["12月16日終値", "6,974.08", "前営業日比+80.62（+1.17％）", "12月15日終値6,893.46", "", "米国大型株は半導体株主導で反発しました。利益予想の変化か、評価に使う金利の変化かは分けて見ます。", "ロイター「ＮＹ市場サマリー（16日）」", "https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/", "主要相場のS&P500と同じ系列です。前営業日終値は6,893.46です。"],""],["NDX","Nasdaq100","市場・株式","US","日中・日次","Nasdaq上場の大型非金融企業群を測る修正時価総額加重指数。","大型成長株等の価格動向を点検。S&P500との差も見る。","Nasdaq総合と別。ハイテク以外も含み、利益増と金利要因を分ける。","core_index","構成・加重方法を指定した株価指数","https://indexes.nasdaq.com/Index/Overview/NDX",["12月16日終値", "26,252.68", "前営業日比+524.20（+2.04％）", "12月15日終値25,728.48", "", "Nasdaq上場の大型非金融企業群は上昇し、同じ日のS&P500（+1.17％）を0.87ポイント上回りました。Nasdaq総合とは別の指数です。", "12月16日終値の集計", "https://prompttape.quagmirelabs.com/markets/index", "前営業日は25,728.48です。Nasdaq総合（23,448.50、+1.48％）とは別の指数です。"],""],["TOPIX","TOPIX","市場・株式","JP","日中・日次","日本株を広く対象にする浮動株時価総額加重指数。","市場全体、業種別寄与、日経平均との相対推移を見る。","構成・方法時点と価格/配当込みを固定。","core_index","構成・加重方法を指定した株価指数","https://www.jpx.co.jp/markets/indices/topix/index.html",["12月16日大引け", "3,748.34", "前営業日比−37.50（−0.99％）", "12月15日終値3,785.84", "", "日本株は広く下落しました。東証プライムは値下がり1,167銘柄・値上がり343銘柄でした。", "時事通信「東京市場サマリー（16日）」", "https://finance.yahoo.co.jp/news/detail/f06907ab6f9289615b3fa527e19bad7a25a3b3b3", "主要相場のTOPIXと同じ系列です。前営業日終値は3,785.84です。"],""],["N225","日経平均株価","市場・株式","JP","日中・日次","東証プライムから選定する225銘柄の株価平均型指数。","構成銘柄の寄与とTOPIXとの差を確認。","値がさ株の影響があり、日本企業すべての均等な動きではない。","core_index","構成・加重方法を指定した株価指数","https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225",["12月16日大引け", "58,033円11銭", "前営業日比−165円10銭（−0.28％）", "12月15日終値58,198円21銭", "", "日経平均は下落しましたが、半導体株の買い戻しで下げ幅は縮みました。TOPIX（−0.99％）より下げ幅が小さいのは、寄与の大きい2銘柄の押し上げによります。", "時事通信「東京市場サマリー（16日）」", "https://finance.yahoo.co.jp/news/detail/f06907ab6f9289615b3fa527e19bad7a25a3b3b3", "主要相場の日経平均と同じ系列です。前営業日終値は58,198円21銭です。"],""],["MOVE","MOVE","市場・金利と信用","US","日中・日次","米国金利オプションに基づく債券市場の予想変動の指標。","上昇は金利変動への警戒を点検する材料。","金利の上昇方向は示さない。ICE掲載説明と旧DBの原資産表現の整合は保留し、期間・版を照合。","core_term_premium","長期間の金利リスク等への上乗せ","https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-move-index",null,"定義の照合が終わるまで、値は保留しています。照合が終わるまでは、金利の向きを判定しません。"],["UST2","米国2年国債利回り","市場・金利と信用","US","営業日","2年一定年限の米国債市場利回り。","政策金利予想を考える材料として変化幅をbpで見る。","政策予想そのものではなく、プレミアム等も含む。","core_short_rate","短期金融市場の金利","https://fred.stlouisfed.org/series/DGS2",["12月16日", "4.711％", "前営業日比+1.96bp", "12月15日4.691％", "", "2年金利は前営業日より上昇しました。先の政策金利の見込みを考える材料ですが、政策予想そのものではありません。", "ロイター「ＮＹ市場サマリー（16日）」本文の値", "https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/", "前営業日の値は今回の値と前営業日比から計算しています。"],""],["UST10","米国10年国債利回り","市場・金利と信用","US","営業日","10年一定年限の米国債市場利回り。","予想短期金利・期間プレミアム等を分け、株式の評価金利へつなぐ。","利回り上昇を機械的に景気改善や利上げ予想にしない。","core_ten_year_yield","対象国の10年国債利回り","https://fred.stlouisfed.org/series/DGS10",["12月16日", "4.891％", "前営業日比+5.2bp", "12月15日4.839％", "", "米国10年債利回りは上昇しました。予想短期金利と期間の上乗せは分けて見ます。", "ロイター「ＮＹ市場サマリー（16日）」本文の値", "https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/", "主要相場の米国10年債利回りと同じ系列です。指標銘柄の利回りで、同じ記事の17時05分の表とは観測時刻が違います。"],""],["US_10_2","米10年－2年金利差","市場・金利と信用","US","営業日","同時点の10年利回りから2年利回りを引いた差。","傾きの拡大/縮小と、どちらの年限が動いたかを見る。","逆イールドだけで景気後退の時期や確率を決めない。","core_term_premium","長期間の金利リスク等への上乗せ","https://fred.stlouisfed.org/series/DGS10",["12月16日", "+18.0bp", "前営業日+14.8bpから+3.2bp拡大", "12月15日+14.8bp", "", "金利差は拡大しました。10年が5.2bp、2年が1.96bp上がり、長期側の上昇が主因です。", "ロイター「ＮＹ市場サマリー（16日）」本文の値から計算（10年4.891％－2年4.711％）", "https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/", "前営業日は10年4.839％・2年4.691％で+14.8bpです。"],""],["HY_OAS","米国ハイイールド債OAS","市場・金利と信用","US","営業日","低格付け米ドル社債群の、オプション調整後の国債曲線に対する上乗せ。","拡大は対象債券群の信用・流動性等の上乗せ増を示す。","倒産確率そのものではない。個別企業の借入金利と同一ではない。","core_credit_spread","借手の信用等に応じた金利上乗せ","https://fred.stlouisfed.org/series/BAMLH0A0HYM2",["12月14日","3.85％","12月11日3.80％から+0.05ポイント","","","低格付け社債の上乗せは前観測日より広がりました。同じ借手群が新たに借りる際の金利は上がりやすくなりますが、既存の固定金利には借換えまで届きません。","ICE BofA US High Yield Index OAS（FRED系列BAMLH0A0HYM2を引用する集計）","https://marketxls.com/indicators/ice_bofa_us_high_yield_oas","FREDの最新観測日は12月14日で、12月15日分は未掲載のため12月14日の値として示しています。"],""],["USDJPY","ドル円","市場・為替","JP","日中・日次","1米ドル当たりの円額。","上昇＝対ドル円安、低下＝対ドル円高。同時点を比較。","通貨ペアの表示方向と時刻を固定。ヘッジ・契約を確認して輸入費へ接続。","core_fx","通貨ペアと表示方向を指定した為替レート","https://www.boj.or.jp/statistics/market/forex/fxdaily/index.htm",["12月16日", "162.24円", "前営業日比+0.28％（円での幅は出典に明記なし）", "", "", "円安が進みました。効き方は、受け取る側と支払う側で逆であり、ヘッジの有無で変わります。", "ロイター「ＮＹ市場サマリー（16日）」", "https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/", "主要相場のドル円と同じ系列です。騰落率は確認できていますが、円での幅は出典に明記がないため前営業日の水準は出しません。"],""],["ISM_MFG","ISM製造業PMI","景況感","US","月次","製造業の新規受注、生産、雇用等の変化の広がりを合成した調査指数。","50の上下、前月差、予想差、内訳を別々に読む。","50超でも前月から低下なら拡大ペース鈍化。納期指数の上昇は納期遅延。","core_activity","需要・生産と供給余力の関係","https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/october/",["2026年11月分","55.4","前回55.5から−0.1ポイント","2026年10月分55.5","55.0","製造業は拡大側を続け、伸びはほぼ横ばいでした。次回の新規受注で、拡大が続くかを見ます。","ISM発表（2026年12月3日）","https://tools.prnewswire.com:443/en-us/live/7802/release/20261203LA09630?filter=7802","季節調整済みの指数です。"],""],["ISM_SVC","ISMサービス業PMI","景況感","US","月次","サービス業の活動・受注・雇用・納期の変化を合成した調査指数。","50の上下と加速/減速を別々に読む。","製造業やS&P Global系列と合算しない。景気拡大は株高と同義ではない。","core_activity","需要・生産と供給余力の関係","https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/october/",["2026年11月分","55.8","前回54.5から+1.3ポイント","2026年10月分54.5","54.5","サービス業は拡大を続け、伸びは強まりました。次回の受注で、拡大が続くかを見ます。","ISM発表（2026年12月3日）","https://tools.prnewswire.com:443/en-us/live/7802/release/20261203LA09630?filter=7802","季節調整済みの指数です。2026年10月分の54.5は前回値であり、本日値ではありません。"],""],["SP_PMI_MFG","S&P Global製造業PMI","景況感","COUNTRY_REQUIRED","月次・速報/確報","対象国の製造業企業の活動変化を調査した指数。","50は前月比の変化なしが基準。速報/確報を区別。","国、製造業/生産指数、速報/確報を指定。ISMとは別調査。","core_activity","需要・生産と供給余力の関係","https://www.spglobal.com/market-intelligence/en/solutions/products/resources/pmi-faq",null,"対象国が定まるまで、値は保留しています。国と系列が定まれば、読み方を示します。"],["SP_PMI_SVC","S&P Globalサービス業活動指数","景況感","COUNTRY_REQUIRED","月次・速報/確報","対象国のサービス業の活動の変化を測る調査指数。","50の上下と前月差、受注・価格・雇用を併読。","サービス業活動指数と総合PMIは別の系列。","core_activity","需要・生産と供給余力の関係","https://www.spglobal.com/market-intelligence/en/solutions/products/resources/pmi-faq",null,"対象国が定まるまで、値は保留しています。国と系列が定まれば、読み方を示します。"],["TANKAN","日銀短観・業況判断DI","景況感","JP","四半期","業況が良いと答えた企業割合から、悪いと答えた割合を引いた差。","0の上下、前期差、先行き、規模・業種を分ける。","PMIと違い50を基準にしない。最近は水準判断で、前期比成長率ではない。","core_activity","需要・生産と供給余力の関係","https://www.boj.or.jp/statistics/outline/exp/tk/faqtk03.htm",["2026年12月調査","大企業・製造業+27／非製造業+36","製造業は前回+24から+3ポイント、非製造業は+35から+1ポイント","2026年9月調査 大企業・製造業+24／非製造業+35","製造業+26。非製造業は調査で分かれる（+34／+35）","大企業の業況判断は製造業・非製造業とも前回より改善しました。先行き判断で、改善が続くかを見ます。","日本銀行「短観（要旨）（2026年12月）」2026年12月14日公表","https://www.boj.or.jp/statistics/tk/yoshi/tk2612.htm","全規模・全産業は+22（前回+21）です。先行きは大企業・製造業+23、非製造業+31で、これは企業の見通しであり市場予想ではありません。予想は日経・ロイター集計です。"],""],["WATCH","景気ウォッチャー現状判断DI","景況感","JP","月次","身近な景気が3か月前からどう変わったかの判断を5段階で集計。","50の上下と前月差を別々に読む。先行きDIは2〜3か月先の判断。","50未満で上昇しても、改善優勢へ転じたとは限らない。季調/原数値を固定。","core_activity","需要・生産と供給余力の関係","https://www5.cao.go.jp/keizai3/watcher/250623shiryou21.pdf",["2026年11月分","45.7","前月46.1から−0.4ポイント","2026年10月分46.1","未確認","現状判断は2か月連続で低下しました。50を下回っており、先行き判断は上がりました。","ロイター「街角景気11月は2カ月連続低下」（内閣府発表に基づく、2026年12月8日）","https://www.newsweekjapan.jp/articles/-/342578","季節調整値です。調査期間は11月25〜30日です。発表前の予想は主要報道で確認できなかったため、予想差は未確認としています。内閣府の基調判断は「持ち直しの動きがこのところ緩やかになっている」へ下方修正されました。原数値45.9とは別系列です。"],""],["US_CPI","米CPI総合","物価","US","月次","米都市消費者の財・サービスの購入価格の変化。","前月比・前年比、総合/内訳、予想差を区別。","インフレ率低下と価格水準低下を分ける。季調と前年比の扱いを指定。","core_headline_inflation","比較時点を固定した総合物価上昇率","https://www.bls.gov/cpi/questions-and-answers.htm",["2026年11月分","前月比−0.1％","前回+0.4％から鈍化","2026年10月分 前月比+0.4％","前月比−0.1％（報道の集計と一致）","総合の価格は前月より下がりました。食品とエネルギーを除くコアは上がっており、物価全体が一律に下がったわけではありません。","米労働統計局（BLS）2026年12月10日発表","https://www.bls.gov/news.release/cpi.nr0.htm","前月比は季節調整済み、前年比は総合+3.7％です。予想は報道の集計です。"],""],["US_CORE_CPI","米CPI・食品エネルギー除く","物価","US","月次","米CPIから食品とエネルギーを除いた系列。","短期の前月比、複数月の持続性、住居・サービス等を見る。","日本の生鮮食品除くコアとは別定義。単月で基調を確定しない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.bls.gov/cpi/questions-and-answers.htm",["2026年11月分","前月比+0.2％","前回+0.3％から鈍化","2026年10月分 前月比+0.3％","調査で分かれる（+0.2％／+0.3％）","コアは上がり続けましたが、伸びは前回より鈍りました。予想との差は調査によって違うため、単一の差としては言えません。","米労働統計局（BLS）2026年12月10日発表","https://www.bls.gov/news.release/cpi.nr0.htm","前月比は季節調整済み、前年比は+2.9％です。単月で基調は確定しません。"],""],["US_PCE","米PCE価格指数","物価","US","月次","米国の個人消費支出に関わる財・サービスの価格変化。","総合/コア、前月比/前年比、改訂を確認。","個人消費支出の金額・数量と価格指数を取り違えない。CPIと対象・ウエイトが異なる。","core_headline_inflation","比較時点を固定した総合物価上昇率","https://www.bea.gov/data/personal-consumption-expenditures-price-index",["2026年10月分","前月比+0.3％（前年比+3.8％）","前月比は前月+0.5％から鈍化、前年比は+3.7％から拡大","2026年9月分（改定後）前月比+0.5％・前年比+3.7％","前月比+0.3％・前年比+3.8％（一致）","価格の伸びは前月比で鈍りました。前年比では拡大しており、基調は食品とエネルギーを除く系列で見ます。","米経済分析局（BEA）「Personal Income and Outlays, October 2026」2026年11月25日発表","https://bea.gov/news/2026/personal-income-and-outlays-october-2026","前回差は改定後の9月分と比べています。次回は12月23日に11月分が発表予定です。予想はロイター調査を報じた報道です。"],""],["US_CORE_PCE","米コアPCE価格指数","物価","US","月次","PCE価格指数から食品とエネルギーを除いた系列。","持続的なインフレの手掛かりとして政策予想と照合。","CPIと重複する物価情報を独立証拠として足し続けない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy",["2026年10月分","前月比+0.3％（前年比+3.3％）","前月比は前月+0.3％と横ばい、前年比は+3.1％から拡大","2026年9月分（改定後）前月比+0.3％・前年比+3.1％","前月比+0.3％（一致）・前年比+3.2％","食品とエネルギーを除く価格の伸びは横ばいです。前年比では拡大しており、持続するかどうかが政策金利見通しを読み直す材料になります。","米経済分析局（BEA）「Personal Income and Outlays, October 2026」2026年11月25日発表","https://bea.gov/news/2026/personal-income-and-outlays-october-2026","前回差は改定後の9月分と比べています。次回は12月23日に11月分が発表予定です。予想はロイター調査等を報じた報道です。CPIと重なる物価情報を独立した証拠として重ねて数えません。"],""],["JP_CPI","日本CPI総合","物価","JP","月次","日本の家計が購入する財・サービスの価格変化。","前年比・前月比、全国/東京都、補助金等の寄与を分ける。","政策で一時的に下がった総合と基調の鈍化を分ける。","core_headline_inflation","比較時点を固定した総合物価上昇率","https://www.stat.go.jp/data/cpi/4-1.html",["2026年10月分（全国）","前年比+2.3％","前月+2.1％から拡大","2026年9月分 前年比+2.1％","+2.5％","総合は予想を下回りました。前月より伸びが拡大しても、基調は生鮮食品を除く系列で確認します。","2026年10月分発表の整理（2026年11月20日発表）","https://www.oanda.jp/lab-education/market_news/jpcpi-oct-2026-review/","東京都区部の先行値とは対象範囲が違うため、全国値として扱っていません。"],""],["JP_CORE_CPI","日本CPI・生鮮食品除く","物価","JP","月次","総合CPIから生鮮食品を除いた系列。","加工食品・エネルギー・サービス等を分けて読む。","エネルギーを含む。米国のコアと同一にしない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.stat.go.jp/data/cpi/4-1.html",["2026年10月分（全国）","前年比+2.2％","前月+2.1％から拡大","2026年9月分 前年比+2.1％","+2.3％","生鮮食品を除く系列は予想を下回りました。エネルギーを含むため、基調は生鮮食品とエネルギーを除く系列でも確認します。","2026年10月分発表の整理（2026年11月20日発表）","https://www.oanda.jp/lab-education/market_news/jpcpi-oct-2026-review/","米国のコア（食品・エネルギー除く）とは定義が違います。"],""],["JP_EXFRESH_ENERGY","日本CPI・生鮮食品エネルギー除く","物価","JP","月次","生鮮食品とエネルギーを除いたCPI系列。","総合や生鮮食品除く系列との差から構成を確認。","コアコアという呼称だけで他の除外系列と同一視しない。","core_inflation_persistence","基調的な物価圧力と持続性","https://www.stat.go.jp/data/cpi/4-1.html",["2026年10月分（全国）","前年比+2.2％","前月+2.4％から鈍化","2026年9月分 前年比+2.4％","+2.3％","生鮮食品とエネルギーを除く系列の伸びは鈍りました。基調の物価圧力が強まっているとは読めません。","2026年10月分発表の整理（2026年11月20日発表）","https://www.oanda.jp/lab-education/market_news/jpcpi-oct-2026-review/","総合や生鮮食品除く系列との差で、構成を確認します。"],""],["JP_CGPI","日本・国内企業物価指数","物価","JP","月次","国内で企業間取引される財の価格の変化を測る指数。","原材料・中間財・最終財、為替・輸入物価との関係を見る。","企業向けサービス価格指数や消費者物価とは対象が異なる。","core_import_cost","自国通貨建ての輸入投入費用","https://www.boj.or.jp/statistics/pi/cgpi_2020/index.htm",["2026年11月分（速報）","138.0（前年比+7.7％）","前年比は前月+7.4％から+0.3ポイント拡大","2026年10月分（訂正値）137.2・前年比+7.4％・前月比+1.0％","前年比+7.2％・前月比+0.4％","企業間で取引される財の価格は予想を上回りました。消費者物価へ届くかは、企業が販売価格へ転嫁できるかで決まります。","日本銀行調査統計局「企業物価指数（2026年11月速報）」2026年12月10日公表","https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf","2020年平均=100、総平均です。前月比は+0.6％でした。速報値のため訂正され得ます。予想はロイター集計の民間調査機関予測中央値です。連鎖方式の指数（136.0）とは混ぜていません。"],""],["US_PPI","米PPI・最終需要","物価","US","月次","米国内生産者が受け取る販売価格の変化のうち最終需要の系列。","財・サービスの内訳と企業収益/転嫁へのつながりを確認。","CPIへの完全転嫁を仮定しない。PPI全体の各分類を混ぜない。","core_cost_pass_through","投入費の販売価格への転嫁","https://www.bls.gov/ppi/overview.htm",["2026年11月分","前月比−0.1％（前年比+5.7％）","前回 前月比+0.1％・前年比+6.3％から鈍化","2026年10月分（改定後）前月比+0.1％","総合は調査で分かれる。コアは前月比+0.2％","サービス価格の上昇が続いています。全体の鈍化はエネルギー価格の低下によるもので、次に見るのは消費者物価です。","米労働統計局（BLS）2026年12月15日発表の整理","https://www.oanda.jp/lab-education/market_news/usppi-nov-2026-review/","前月比は季節調整済みです。総合はガソリン−15.6％が押し下げ、サービスは+0.5％でした。"],""],["US_NFP","米非農業部門雇用者数","雇用・消費・実体","US","月次","事業所調査による非農業部門の給与支払対象雇用。","前月増減、予想差、過去改訂、業種の広がりを読む。","人数の点推計の増減と統計的に明瞭な変化は別。失業率の家計調査と違う。","core_employment","雇用・賃金・労働供給","https://www.bls.gov/ces/",["2026年11月分","−6,000人","点推計は小幅な減少","過去分は下方改訂（9月・10月合計−78,000人）","約+90,000人","雇用者数は概ね横ばいで、予想を大きく下回りました。過去分も下方改訂され、雇用の勢いは弱まっています。","米労働統計局（BLS）2026年12月4日発表","https://www.bls.gov/news.release/pdf/empsit.pdf","季節調整済みの前月増減です。点推計の符号だけで雇用が減ったとは断定しません。"],""],["US_UR","米失業率","雇用・消費・実体","US","月次","労働力人口に占める失業者の割合。","就業・失業・労働参加率を併読。","低下が就職増だけでなく労働市場退出から起きる場合がある。","core_employment","雇用・賃金・労働供給","https://www.bls.gov/cps/definitions.htm",["2026年11月分","4.0％","前月4.1％から低下","2026年10月分4.1％","4.1％","失業率は下がりました。就業の増加か労働市場からの退出かは、労働参加率で分けます。","米労働統計局（BLS）2026年12月4日発表","https://www.bls.gov/news.release/pdf/empsit.pdf","家計調査による割合です。非農業部門雇用者数の事業所調査とは別の調査です。"],""],["US_AHE","米平均時給","雇用・消費・実体","US","月次","事業所調査で捉える対象雇用者の平均時間当たり賃金。","前月比/前年比、労働時間、業種構成、実質賃金を見る。","平均の上昇を全員の賃上げや単位労働コスト上昇と同一視しない。","core_employment","雇用・賃金・労働供給","https://www.bls.gov/ces/",["2026年11月分","前月比+0.2％（38.10ドル）","","","未確認","平均時給は前月より上がりました。全員の賃上げや単位労働コストの上昇と同一視はできません。","米労働統計局（BLS）2026年12月4日発表","https://www.bls.gov/news.release/pdf/empsit.pdf","業種構成と労働時間で平均は動きます。"],""],["US_GDP","米実質GDP","雇用・消費・実体","US","四半期・改訂あり","物価変動を除いた国内の財・サービス生産。","前期比年率と内訳を読み、在庫・純輸出・最終需要を分ける。","年率を前年比と混ぜない。株価指数の騰落とは別の量。","core_activity","需要・生産と供給余力の関係","https://www.bea.gov/data/gdp/gross-domestic-product",["2026年第3四半期・2次推計","前期比年率+4.3％","前四半期+2.2％から加速","2026年第2四半期 前期比年率+2.2％","前期比年率+3.5％","実質GDPは加速し、速報値から上方改定されました。在庫や純輸出の寄与が大きい場合は、国内需要の強さの読みが変わります。","米経済分析局（BEA）「GDP (Second Estimate), 3rd Quarter 2026」2026年11月25日発表","https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf","2次推計のため、12月23日の3次推計で変わり得ます。予想はロイター調査です。年率であり前年比ではありません。"],""],["US_RETAIL","米小売売上高","雇用・消費・実体","US","月次・改訂あり","小売業と飲食サービス（外食）の売上。季節調整済みの名目金額で、物価変動を含む。","全体、自動車を除く範囲、自動車と給油所を除く範囲を分け、業種別の寄与と物価調整後の実質売上を見る。","名目金額のため、値上がりだけでも増える。サービスを含む家計消費全体とは対象が違う。","core_consumption","家計の実質消費","https://www.census.gov/retail/marts/www/timeseries.html",["2026年11月分", "前月比横ばい（0.0％）", "前回10月+0.3％（上方修正）から減速", "2026年10月分 前月比+0.3％（改定後）", "予想横ばい（0.0％）と一致", "全体の横ばいはガソリン価格の低下による給油所の減収が主で、コア小売は0.7％増と予想を上回りました。", "ロイター「米小売売上高、11月は横ばいで予想と一致　ガソリン安響く」2026年12月16日発表", "https://www.reuters.com/jp/economy/K3GLK3IG2BLVHEMOL75OYK5RNM-2026-12-16/", "季節調整済みの名目売上です。コア小売は予想0.4％増を上回る0.7％増で、10月分は0.6％増から0.4％増へ下方修正されました。業種別の金額は未取得のため、寄与度の図は出しません。"],""],["US_IP","米鉱工業生産","雇用・消費・実体","US","月次・改訂あり","製造業、鉱業、公益事業の実質的な生産動向。","製造業と公益の天候要因、稼働率、改訂を分ける。","サービス業を含む経済全体の生産ではない。","core_activity","需要・生産と供給余力の関係","https://www.federalreserve.gov/releases/g17/current/",["2026年11月分", "前月比−0.1％", "前月−0.4％から減少幅縮小", "2026年10月分（改定後）前月比−0.4％", "全体の予想は未確認（製造業は+0.2％）", "鉱工業生産は2か月連続で減りました。製造業は予想に反して減少し、鉱業の増加が一部を補いました。", "米連邦準備制度理事会（FRB）G.17（2026年12月16日発表）", "https://www.federalreserve.gov/releases/g17/current/", "11月分は速報で水準は102.3（2022年平均=100）、前年比+1.8％です。製造業−0.2％、鉱業+2.1％、公益事業−2.2％でした。"],""]];
 /* 指標の判断文案: [見出し判断,根拠,次の見方,主因,次回も続くか,違う説明,判断が分かれる観測,次に見るもの一つ]。数値は図に任せ、文では繰り返さない。 */
-var IND_DEEP={"VIX":["米株の値動きへの警戒が強まった","VIXが示すのは予想される値動きの大きさです。上昇だけで株安が続くとは判断できません。","翌営業日に予想変動が戻れば、警戒の強まりは一時的だったと読み替えます。","当日の主因は、株安と同時に先30日の振れの見込みが広がったことです。前日からの変化と水準は別の情報で、水準だけでは警戒の強さの変化は言えません。","予想変動は価格付けの話で、企業の売上や利益の数量ではありません。出来事が過ぎれば速く戻る性質があり、持続は翌日以降の水準で確かめます。","オプションの買い需要が一時的に集中しただけでも、実際の下落見込みが同じだけ強まらなくても指数は上がります。","翌営業日の米国株と予想変動が同じ向きに動くか、逆に株が戻して予想変動だけ残るかで読みが分かれます。","翌営業日のVIXが上昇前の24.60付近まで戻るかどうかです。"],"SOX":["全体より下げが小さく、半導体固有の弱さには弱気","米国大型株全体より下げ幅が小さかったため、半導体株だけが売られたという見方には弱気で、市場全体の下落の一部と見ます。","次に市場全体が戻る局面で半導体株だけ置いていかれれば、固有の弱さへ読み替えます。","当日の下げは構成銘柄の株価の話で、半導体の生産量や売上の寄与ではありません。前営業日との差と、市場全体との差を分けると、固有の下げは小さい側です。","株価は利益期待と評価金利の両方で動くため、数量の需要が続くかどうかはこの指数だけでは決まりません。広がりは構成銘柄の騰落で確かめます。","大型株全体への売りが指数に映っただけで、半導体の受注や出荷が悪化したわけではない、という説明が成り立ちます。","市場全体との差が広がるか縮むかで、固有の話か全体の話かが分かれます。","S&P500との差です。"],"SP500":["大型株がまとまって下がり、株式評価は弱気寄り","大型株がまとまって下がったため、株式評価については前営業日より弱気です。ただし利益予想の下げか評価金利の上昇かは分けられていません。","利益予想が下げ止まり、金利も落ち着けば、弱気の理由は薄れます。","当日の主因は特定できていません。指数は利益期待と評価金利を受けて付いた価格の集計で、寄与の内訳はこの値には含まれません。","価格の動きであり、数量の需要ではありません。利益予想の改定が続く形なら持続しやすく、金利の一時的な振れなら戻りやすい、という違いがあります。","特定業種の売りが時価総額の大きい銘柄を通じて指数を押し下げただけで、企業全体の利益見通しは変わっていない、という説明も成り立ちます。","利益予想の改定方向と評価金利の動き、どちらが下げと並行するかで読みが分かれます。","利益予想の改定方向です。"],"NDX":["全体より下げが小さく、企業群固有の弱さには弱気","下げはあったものの米国大型株全体より幅が小さかったため、この企業群固有の弱さについては弱気の度合いを抑えます。","市場全体との差が逆転して下げが大きくなれば、固有の弱さへ読み替えます。","当日の動きは構成銘柄の株価であり、利益の伸びそのものではありません。市場全体との差で見ると、固有の寄与は小さい側です。","金利に敏感な評価の企業が多いため、価格要因は金利で振れやすく、数量の需要の持続とは分けて見ます。","金利の振れで評価が下がっただけで、対象企業の売上や利益の見通しは変わっていない、という説明が成り立ちます。","利益予想と評価金利のどちらが動いたかで、次に見るものが分かれます。","S&P500との差です。"],"TOPIX":["全体に広がる下げで、日本株には弱気寄り","値がさ株中心の指数とほぼ同じ幅で下がったため、一部銘柄だけの話ではなく、日本株全体の評価については弱気です。","業種別の寄与で下げが一部の業種に集中していると分かれば、全体の弱さという読みを弱めます。","当日の主因は業種別寄与が確認できていないため特定できません。日経平均との差が小さいことは、下げが値がさ株だけに寄っていないことを示します。","価格の動きで、企業の販売数量ではありません。広がりがある分、一銘柄の材料よりは戻りにくい可能性がありますが、海外株安への連動なら一時的でもあります。","海外市場の下落を受けた売りが広く出ただけで、日本企業の利益見通しは変わっていない、という説明が成り立ちます。","業種別寄与の集中度で、全体の話か一部業種の話かが分かれます。","業種別の寄与です。"],"N225":["全体と同じ幅で下がり、値がさ株だけの話には弱気","TOPIXとほぼ同じ幅の下げだったため、値がさ株だけが押し下げたという読みには弱気で、日本株全体の下げと見ます。","寄与の大きい銘柄が確認でき、TOPIXとの差が広がれば、銘柄固有の話へ読み替えます。","当日の下げのうち値がさ株の寄与は未確認です。全体を広く測る指数との差が小さいため、主因を一部銘柄に置く根拠は弱い側です。","株価平均型のため、価格の高い銘柄の振れが残りやすい構造です。数量の需要ではなく、評価の話として持続を見ます。","指数の算出方法による見かけの下げで、市場全体の評価はそこまで下がっていない、という説明は、全体指数も同じ幅で下がったため成り立ちにくい側です。","寄与上位銘柄の集中度で、全体の下落か一部銘柄の動きかが分かれます。","寄与の大きい銘柄です。"],"MOVE":["値がなく、金利の振れへの警戒は保留","値そのものを載せていないため、金利の振れへの警戒については強気とも弱気とも言わず、判断を保留します。","定義と期間の照合が終わり、値と前回差が出せるようになれば判定を始めます。","主因は数値ではなく定義の不整合です。原資産の表現が資料間で合わない間は、変化の寄与を分ける以前に、測っている対象が定まりません。","金利の向きではなく振れの大きさへの警戒を示す指標のため、照合後も上昇を金利上昇と読むことはありません。","別の期間や版の系列を当てはめれば値は出せますが、それは対象の違う数値を同じ名前で読むことになります。","照合結果で対象が確定するかどうかが、判定を始める分かれ目です。","定義の照合結果です。"],"UST2":["長期より大きく下がり、利下げ側の見直しにやや強気","2年金利が10年金利より大きく下がったため、近い将来の政策金利が下がる側への見直しについては、発表前よりやや強気です。","予想短期金利の成分が下がっていないと分かれば、この読みは取り下げます。","当日の低下のうち、政策経路の見直しと期間の上乗せの寄与は分けられていません。年限の短い側が大きく動いたことは、政策側の材料と整合的です。","金利は価格の話で、景気の数量ではありません。政策見通しの見直しなら次の会合まで残りやすく、需給の一時的な振れなら戻ります。","安全資産への買いが短期債に集まっただけで、政策見通しは変わっていない、という説明も成り立ちます。","予想短期金利成分の変化が確認できるかどうかで読みが分かれます。","予想短期金利の成分です。"],"UST10":["低下は小幅で内訳が分けられず、評価金利は据え置き","低下幅が小さく、予想短期金利と期間の上乗せのどちらが下がったか分けられないため、株式の評価金利についての見方は据え置きです。","内訳が分かり、評価金利の低下が続けば、株式評価への追い風として読み替えます。","当日の主因は未分離です。2年金利の方が大きく下がったため、長期側の材料は相対的に小さい側です。","期間の上乗せは需給や財政への警戒で動き、政策見通しとは持続の仕方が違います。どちらが動いたかで次回の残り方が変わります。","株安を受けた安全資産買いが長期債にも入っただけで、金利の基調は変わっていない、という説明が成り立ちます。","予想短期金利と期間の上乗せの内訳で、評価金利への届き方が分かれます。","予想短期金利と期間の上乗せの内訳です。"],"US_10_2":["短期側の低下が主因で、期間の上乗せ増には弱気","差の拡大は2年側の低下が主因のため、期間の上乗せが増えたという見方には弱気で、政策見通しの見直し側と見ます。","10年側の上昇で差が広がる形に変われば、期間の上乗せを疑う読みへ替えます。","当月の寄与ではなく当日の寄与として、両年限とも下がり、2年の下げ幅が大きかった分だけ差が広がりました。差の変化と水準の変化は別の情報です。","政策見通しの見直しによる拡大は会合まで残りやすく、期間の上乗せによる拡大は需給で長く残ることがあります。今回は前者の形です。","短期債への買い集中が2年を押し下げただけで、政策見通しは変わっていない、という説明も成り立ちます。","次にどちらの年限が動いて差が変わるかで、読みが分かれます。","10年と2年のそれぞれの変化です。"],"HY_OAS":["上乗せが広がり、低格付けの新規調達には弱気","上乗せが前観測日から広がったため、低格付け企業の新規調達条件については弱気です。既存の固定金利には借換えまで届きません。","次の掲載で上乗せが戻れば、警戒の強まりは一時的だったと読み替えます。","当日の拡大のうち、信用そのものへの警戒と流動性の寄与は分けられていません。株安と同時期の動きである点は、警戒の広がりと整合的です。","上乗せは価格の話で、倒産の数量ではありません。広がりが続けば借換えのたびに調達金利へ残り、一観測日だけなら戻ることがあります。","債券の売り手が一時的に増えた流動性の話で、借り手の返済能力の見通しは変わっていない、という説明も成り立ちます。","次の観測で拡大が続くかどうかが、警戒の持続の分かれ目です。","次に掲載される上乗せの水準です。"],"USDJPY":["前日比未確認で方向は保留、効き方は企業で逆","前営業日比が確認できていないため、円安が進んだかどうかについては強気とも弱気とも言いません。水準の効き方は受け取る側と支払う側で逆です。","前営業日比が確認でき、162円台が定着するかどうかで、方向の読みを始めます。","当日の変化の寄与は、差そのものが未確認のため分けられません。水準が高いことと、その日に円安が進んだことは別の情報です。","為替は価格であり、企業の数量ではありません。ヘッジ済みや円建て契約では水準が残っても円換算額は動きません。","集計元の終値定義の違いで、実際には大きな変化がなかった、という説明を排除できません。","前営業日比の確認と、162円台の定着かどうかで読みが分かれます。","ドル円162円台が定着するかどうかです。"],"ISM_MFG":["予想超えでも横ばいで、製造業は据え置き","予想を上回り拡大側を保った一方、前回からはほぼ横ばいのため、製造業の活動についての見方は発表前から据え置きです。","次回、新規受注が縮小側へ落ちれば、拡大の持続という読みを取り下げます。","当月の水準が示すのは拡大の広がりで、前回からの変化が示すのは勢いの変化です。今回は広がりは保たれ、勢いの寄与はほぼありません。内訳の寄与は確認できていません。","調査は数量の増減の広がりを聞くもので、価格ではありません。受注が支える形なら持続しやすく、在庫調整の反動なら一時的です。","納期の遅れが指数を押し上げただけで、需要そのものは強まっていない、という説明を内訳なしには排除できません。","新規受注の内訳が拡大側を保つかどうかで、持続の読みが分かれます。","次回の新規受注です。"],"ISM_SVC":["前回・予想を上回り、サービス業は強気寄り","前回と予想のどちらも上回り拡大側を保ったため、サービス業の活動については発表前より強気です。","次回、受注の勢いが前回を下回れば、加速の読みは弱めます。","当月の水準は拡大の広がり、前回からの変化は勢いの強まりを示し、今回は両方が同じ向きです。内訳の寄与は確認できていません。","活動と受注の数量の広がりを聞く調査で、価格の話ではありません。受注が伴う拡大は持続しやすく、雇用だけの動きとは分けて見ます。","回答企業の構成の振れで、実際の活動量はそこまで増えていない、という説明は単月では排除できません。","受注の内訳が次回も拡大側で強まるかどうかで読みが分かれます。","次回の受注です。"],"SP_PMI_MFG":["対象国が定まらず、製造業は判断保留","どの国の系列か定まらないため、製造業の活動については強気とも弱気とも言わず、値も載せていません。","対象国と速報・確報の別が定まれば、値と前回差・予想差の判定を始めます。","主因は数値ではなく対象の未指定です。主体が定まらなければ、寄与を分ける相手も波及先も定まりません。","ISMとは別の調査のため、ISMの結果で代用すると対象の違う広がりを測ることになります。","主要国の系列を当てはめれば読めますが、それは指定されていない対象を勝手に決めることになります。","対象国と系列の指定が、判定を始める分かれ目です。","対象国と系列の指定です。"],"SP_PMI_SVC":["対象国が定まらず、サービス業は判断保留","どの国の系列か定まらないため、サービス業の活動については強気とも弱気とも言わず、値も載せていません。","対象国と速報・確報の別が定まれば、値と前回差・予想差の判定を始めます。","主因は数値ではなく対象の未指定です。サービス業活動指数と総合PMIも別の系列で、混ぜると対象がずれます。","ISMサービス業の結果で代用すると、調査対象の違う広がりを測ることになります。","主要国の系列を当てはめれば読めますが、それは指定されていない対象を勝手に決めることになります。","対象国と系列の指定が、判定を始める分かれ目です。","対象国と系列の指定です。"],"TANKAN":["両業種の改善で業況は強気寄り、先行きは慎重","製造業・非製造業とも前回より改善し、製造業は予想も上回ったため、現在の業況については発表前より強気です。ただし企業の先行き判断は現在より慎重です。","先行き判断の慎重さが次回も残り、現在の判断が下がり始めれば、改善の持続という読みを弱めます。","当期の寄与は製造業の改善が大きく、非製造業の改善は小幅です。前回からの変化と水準は別で、どちらも良いと答える企業が多い側にあります。非製造業の予想は調査で分かれたため、予想差は単一には言いません。","DIは水準判断で成長率ではなく、価格でも数量でもありません。先行きが現在を下回る形は、改善が続く前提を企業自身が置いていないことを示します。","業況の良さが価格転嫁による採算の改善で、販売数量の増加ではない、という説明も成り立ちます。","先行き判断と現在の判断の差が縮むかどうかで、持続の読みが分かれます。","先行き判断です。"],"WATCH":["2か月連続の低下で、足元の景気は弱気寄り","現状判断が2か月連続で下がり、改善より悪化の判断が優勢なため、足元の景気については弱気です。予想は確認できていないため、予想差では判定しません。","先行き判断の持ち直しが現状判断にも届けば、弱気の度合いを弱めます。","当月の低下と、50を下回る水準は別の情報です。水準は悪化優勢、変化は悪化の勢いが続いたことを示します。先行き判断は上がっており、向きが分かれています。","身近な景気の判断は価格高騰への実感に振れやすく、数量の需要そのものではありません。基調判断も下方修正されており、単月の振れだけとは言いにくい側です。","物価高への不満が判断を押し下げただけで、実際の消費数量はそこまで落ちていない、という説明も成り立ちます。","現状判断が50へ戻るかどうかで、悪化優勢からの転換が分かれます。","次回の現状判断DIです。"],"US_CPI":["コアの上昇が続き、基調の鈍化には弱気","総合は予想通りに下がった一方、食品とエネルギーを除くコアは上がり続けたため、物価の基調が鈍ったという見方には弱気です。","コアの伸びが複数月鈍り続ければ、基調も鈍ったと読み替えます。","当月の総合の下げは、食品とエネルギーを含む部分の寄与が主で、コアの寄与は上昇側に残りました。前回からの鈍化と、価格水準が下がったことは別の話です。","エネルギー価格は振れやすく一時的になりやすい一方、住居やサービスを含むコアは持続しやすい構成です。今回は持続側が残っています。","季節調整の振れで総合が下がっただけで、基調の価格圧力は変わっていない、という説明がコアの上昇と整合的です。","コアの複数月の伸びが、基調の鈍化か一時的な総合の低下かを分けます。","コアの複数月の伸びです。"],"US_CORE_CPI":["鈍っても上昇は続き、基調物価は据え置き","コアの伸びは前回より鈍ったものの上昇が続いたため、基調物価についての見方は発表前から据え置きです。予想は調査で分かれたため、予想差は単一には言いません。","鈍化が複数月続けば基調の鈍化へ、再び強まれば一時的な鈍化だったと読み替えます。","当月の寄与の内訳は確認できていません。前回からの変化は鈍化ですが、水準としては価格が上がり続けている側です。","住居やサービスなど持続しやすい項目を含む系列のため、単月の鈍化で持続が切れたとは言えません。価格の話であり数量ではありません。","一時的な値下げや季節要因で伸びが鈍っただけで、基調は変わっていない、という説明を単月では排除できません。","複数月の伸びの並びが、基調の鈍化と一時的な振れを分けます。","複数月のコアの伸びです。"],"US_PCE":["前月比の鈍化で直近は弱気寄り、前年比は拡大","前月比は予想通り鈍った一方、前年比は拡大したため、直近の勢いについては弱気、1年を通した伸びについては強気と、向きを分けます。","次回も前月比の鈍化が続けば、直近の勢いが弱まった読みを強めます。","当月の寄与は前月比の鈍化側にあり、前年比の拡大は過去の月の積み上がりです。直近の変化と1年の変化を混ぜると、勢いの読みが逆になります。","総合系列のため食品とエネルギーの振れを含み、持続の判断はコア側で見ます。価格の話であり、消費の数量ではありません。","前年比の拡大は比較対象の月の低さによる見かけで、直近の圧力は弱まっている、という説明が前月比の鈍化と整合的です。","次回の前月比が、鈍化の持続と一時的な振れを分けます。","次回発表の前月比です。"],"US_CORE_PCE":["伸びが横ばいで前年比も拡大、基調は据え置き","前月比の伸びが横ばいで続き、前年比は予想を上回って拡大したため、基調物価についての見方は据え置きで、政策金利見通しを緩和寄りに見直す材料にはなりません。","前月比の鈍化が複数月続けば、基調の鈍化へ読み替えます。","当月の寄与は前回と同程度の上昇で、勢いの変化はありません。前年比の拡大は過去分の積み上がりを含み、直近の変化とは分けて読みます。","食品とエネルギーを除くため持続しやすい項目が中心で、横ばいの伸びが続く形は持続側です。CPIと重なる情報を独立した証拠として重ねて数えません。","改訂で前月分が動いた結果として横ばいに見えるだけで、実勢は鈍っている、という説明は次回改訂で確かめます。","次回の前月比が横ばいを保つかどうかで、持続の読みが分かれます。","次に発表される11月分の前月比です。"],"JP_CPI":["政策要因が混ざり、基調の判断は保留寄り","前年比の伸びは前月より拡大した一方、予想は下回ったため、発表前の見方に対しては物価圧力の強まりに弱気です。補助金等の政策要因が混ざるため、基調はこの系列だけでは判定しません。","政策要因の寄与が分けられ、基調の系列も同じ向きを示せば、判定を進めます。","当月の拡大のうち、政策要因と基調の寄与は分けられていません。前月からの拡大と予想を下回ったことは、別の比較です。","補助金等で一時的に下がった分は反動で戻りやすく、持続の読みには基調の系列が要ります。価格の話であり数量ではありません。","政策要因の反動で伸びが拡大しただけで、需要側の価格圧力は強まっていない、という説明が成り立ちます。","生鮮食品を除く系列と、エネルギーを除く系列の向きの一致が、基調の読みを分けます。","生鮮食品を除く系列です。"],"JP_CORE_CPI":["予想を下回り、物価圧力の強まりには弱気","伸びは前月より拡大した一方、予想は下回ったため、物価圧力が一段と強まったという見方には弱気です。エネルギーを含む系列のため、拡大の理由は分けて見ます。","サービスの内訳で伸びが広がっていれば、基調の圧力が残る読みを強めます。","当月の拡大のうちエネルギーの寄与は確認できていません。生鮮食品とエネルギーを除く系列は鈍っており、拡大が基調側から来たとは言いにくい並びです。","エネルギーは振れやすく、サービスは賃金と連動して持続しやすい項目です。どちらが主かで次回の残り方が変わります。","エネルギー価格の反動で伸びが拡大しただけで、国内の需要側の圧力は強まっていない、という説明が、エネルギーを除く系列の鈍化と整合的です。","サービスの内訳の広がりが、持続する圧力と一時的な反動を分けます。","サービスの内訳です。"],"JP_EXFRESH_ENERGY":["伸びの鈍化で、基調圧力の強まりには弱気","生鮮食品とエネルギーを除く系列の伸びが鈍り、予想も下回ったため、基調の物価圧力が強まっているという見方には弱気です。","鈍化が複数月続けば基調の鈍化へ、再び拡大すれば一時的な鈍化だったと読み替えます。","当月の鈍化は、総合や生鮮食品除く系列の拡大と向きが分かれています。系列間の差は、エネルギー側の寄与が拡大の主であった可能性を示します。","基調に近い系列のため、鈍化が続けば持続の読みに効きます。ただし単月の前年比は過去の積み上がりを含み、直近の勢いとは分けて見ます。","一時的な値下げや反動で伸びが鈍っただけで、基調は変わっていない、という説明を単月では排除できません。","次回の伸びが鈍化を保つかどうかで、基調の読みが分かれます。","次回の前年比です。"],"JP_CGPI":["予想を上回り伸びも拡大、企業間圧力は強気寄り","前年比・前月比とも予想を上回り、伸びも拡大したため、企業間で取引される財の価格圧力については発表前より強気です。消費者物価へ届くかは転嫁次第です。","消費者物価側で同じ向きの動きが確認できれば、転嫁が進んだと読み替えます。","当月の寄与の内訳は確認できていません。前年比の拡大と前月比の上振れが同じ向きのため、過去の積み上がりだけではなく直近も強い並びです。速報値のため訂正され得ます。","原材料や輸入価格に振れる財の価格で、持続は為替と原料市況に左右されます。サービス価格や消費者物価とは対象が違います。","為替や原料の一時的な上昇が企業間価格を押し上げただけで、最終需要の強さではない、という説明も成り立ちます。","消費者物価への転嫁の有無が、価格圧力の到達範囲を分けます。","消費者物価の動きです。"],"US_PPI":["サービス価格の上昇が続き、圧力が消えた見方には弱気","全体はエネルギー価格の低下で鈍った一方、コアとサービス価格は上がり続けたため、物価圧力が消えたという見方には弱気です。総合の予想は調査で分かれたため、予想差は単一には言いません。","サービス価格の伸びが鈍り、消費者物価にも届かなければ、全体の鈍化が基調の鈍化だったと読み替えます。","当月の寄与は、ガソリン価格の低下が全体を押し下げ、サービス価格の上昇が押し上げました。前回からの鈍化はエネルギー側の寄与の変化が主で、サービス側の寄与は残っています。","エネルギー価格は振れやすく一時的になりやすい一方、サービス価格は賃金等と連動して持続しやすい項目です。今回は持続側が残っています。","生産者価格の上昇が企業の採算の吸収で止まり、消費者物価へ届かない、という説明も成り立ちます。","消費者物価にサービス価格の上昇が届くかどうかで、圧力の持続が分かれます。","消費者物価です。"],"US_NFP":["予想を下回り、改訂も下方で雇用は弱気寄り","雇用者数が概ね横ばいで予想を大きく下回り、過去分も下方改訂されたため、雇用の勢いについては発表前より弱気です。","次回の増減と改訂で勢いが戻れば、横ばいの読みを取り下げます。","当月の点推計は小幅な減少で、符号だけで雇用が減ったとは断定しません。主因は当月の弱さに加え、過去分の下方改訂が勢いの水準そのものを下げたことです。業種の広がりは確認できていません。","雇用は数量の話で、賃金の価格とは分けて見ます。改訂が同じ向きに続く形は、一時的な振れより持続の弱さと整合的です。","調査の回答率や季節要因の振れで当月が弱く出ただけで、実際の雇用はそこまで弱くない、という説明は改訂の向きで確かめます。","次回の増減と過去分の改訂が、勢いの弱さの持続を分けます。","次回の雇用者数の増減です。"],"US_UR":["理由が分けられず、雇用の強さは据え置き","失業率は前月と予想のどちらも下回りましたが、低下の理由が就業の増加か労働市場からの退出か分けられないため、雇用の強さについての見方は据え置きです。","労働参加率の動きで理由が分けられれば、強さの判定を進めます。","当月の低下の寄与は未分離です。雇用者数の勢いが弱かった同じ月に失業率が下がった並びは、就業の増加だけでは説明しにくい側です。","失業率は割合であり、数量の増減そのものではありません。退出による低下は雇用の強さを示さず、持続の読みも逆になります。","仕事探しをやめた人が増えた結果として失業率が下がっただけで、雇用環境は良くなっていない、という説明が成り立ちます。","労働参加率の向きが、就業増による低下と退出による低下を分けます。","労働参加率です。"],"US_AHE":["予想・前回が未確認で、賃金の勢いは据え置き","平均時給は前月より上がりましたが、発表前の予想が確認できていないため、予想を上回ったとは言わず、賃金の勢いについての見方は据え置きです。前回の値も確認できていないため、勢いの変化は判定しません。","業種別の賃金で広がりが確認できれば、全般的な賃上げとして読み替えます。","当月の上昇のうち、業種構成の変化と各業種の賃上げの寄与は分けられていません。平均は構成でも動くため、主因は特定できません。","賃金は価格の話で、労働時間や雇用数量とは分けて見ます。構成要因による上昇は持続せず、業種横断の賃上げは持続しやすい形です。","賃金の高い業種の雇用割合が増えただけで、誰の賃金も上がっていないのに平均が上がった、という説明が成り立ちます。","業種別の賃金の広がりが、構成要因と全般的な賃上げを分けます。","業種別の賃金です。"],"US_GDP":["加速して予想も上回り、成長の勢いは強気寄り","実質GDPは前四半期から加速し、予想と速報値のどちらも上回ったため、成長の勢いについては発表前より強気です。在庫や純輸出の寄与が大きい場合は、国内需要の強さの読みが変わります。","国内の最終需要の寄与が確認できれば、需要の強さとして読みを確定させます。","当期の寄与の内訳は確認できていません。上方改定は勢いの水準を上げましたが、改定の主因が需要側かどうかは分けられていません。年率であり前年比ではありません。","在庫の積み上がりや純輸出の振れは反動で戻りやすく、国内最終需要の伸びは持続しやすい構成です。どちらが主かで次期の残り方が変わります。","輸入の減少や在庫の積み上がりが見かけの成長を押し上げただけで、国内需要はそこまで強くない、という説明を内訳なしには排除できません。","国内の最終需要の寄与が、需要の強さと見かけの成長を分けます。","国内の最終需要の寄与です。"],"US_RETAIL":["10月の米小売は予想通り減速。消費が全般に弱まったとはまだ言えません","自動車と給油所を除く売上は、9月も10月も前月比0.5％増えました。","11月に無店舗小売を除く売上も増えれば、回復が一部にとどまらない兆しです。","当月の増収の主は無店舗小売で、残る業種を合計するとほぼ横ばいでした。前月からの鈍化は、ガソリン価格の上昇率の縮小と自動車の販売台数の落ち込みが寄与しました。","名目金額のため価格要因を含みます。物価調整後の参考値では、10月は9月を下回り、8月とほぼ同じです。増加が一業種に集中する形は、幅広い加速より持続しにくい側です。","無店舗小売の増加は、消費全体の増加ではなく実店舗からの購入先の移動でも起きます。","11月に無店舗小売を除く売上も増えるかどうかで、回復の広がりの読みが分かれます。","11月に無店舗小売を除く売上も増えるかどうかです。"],"US_IP":["予想を下回る減少で、鉱工業生産は弱気寄り","生産は前月から減り、予想も下回ったため、鉱工業の生産の勢いについては発表前より弱気です。サービス業を含む経済全体の生産ではありません。","製造業の生産が受注を伴って戻れば、弱気の読みを取り下げます。","当月の減少のうち、製造業と公益事業の寄与は確認できていません。前月が伸びていた分、反動の可能性も含めて主因は特定できません。年次改定後の系列で比べています。","生産は数量の話で、価格ではありません。公益事業は天候で振れやすく一時的になりやすく、製造業の受注を伴う動きは持続しやすい形です。","天候要因で公益事業の生産が減っただけで、製造業の需要は弱まっていない、という説明を内訳なしには排除できません。","製造業の受注と生産の内訳が、需要の弱さと天候要因を分けます。","製造業の受注です。"]};
+var IND_DEEP={"VIX":["米株の値動きへの警戒は前日より和らいだ", "半導体株主導で株価が反発し、先30日の予想変動は縮小しました。水準23.77は、振れへの警戒が消えた水準とは言えません。", "翌営業日に予想変動が再び広がれば、警戒の後退は一時的だったと読み替えます。", "当日の主因は、株高と同時に先30日の振れの見込みが縮んだことです。前日からの変化（−1.63ポイント）と水準（23.77）は別の情報です。", "予想変動は価格付けの話で、企業の売上や利益の数量ではありません。出来事が過ぎれば速く戻る性質があり、持続は翌日以降の水準で確かめます。", "オプションの売り需要が一時的に集中しただけでも、実際の上昇見込みが同じだけ強まらなくても指数は下がります。", "翌営業日の米国株と予想変動が同じ向きに動くか、株が戻しても予想変動だけ残るかで読みが分かれます。", "翌営業日のVIXが25.40付近へ戻るかどうかです。"],"SOX":["半導体株が市場全体を大きく上回って上がった", "同じ12月16日のS&P500（+1.17％）を4.82ポイント上回る上昇で、半導体固有の材料が効いた形です。生産量や売上の増加そのものではありません。", "次に市場全体が下がる局面で半導体株だけ大きく崩れれば、固有の材料の持続を疑います。", "当日の上げは構成銘柄の株価の話で、半導体の生産量や売上の寄与ではありません。市場全体との差で見ると、固有の上げが大きい側です。", "株価は利益期待と評価金利の両方で動くため、数量の需要が続くかどうかはこの指数だけでは決まりません。広がりは構成銘柄の騰落で確かめます。", "契約などの材料で一部の大型株が買われただけで、半導体の受注や出荷全体が増えたわけではない、という説明も成り立ちます。", "S&P500との差が保たれるか縮むかで、固有の話か全体の話かが分かれます。", "S&P500との差です。"],"SP500":["半導体株主導で反発したが、全面高とは言えない", "情報技術株が約2.5％上がって押し上げた一方、値上がり・値下がり銘柄数は取引所で分かれました。利益予想の上げか評価金利の変化かは分けられていません。", "利益予想の改定が下げ止まらず、金利も上がり続ければ、反発の持続は弱まります。", "当日の主因は半導体株への買いです。指数は利益期待と評価金利を受けて付いた価格の集計で、寄与の内訳はこの値には含まれません。", "価格の動きであり、数量の需要ではありません。利益予想の改定が続く形なら持続しやすく、材料への一時的な買いなら戻りやすい、という違いがあります。", "半導体など一部の業種の買いが時価総額の大きい銘柄を通じて指数を押し上げただけで、企業全体の利益見通しは変わっていない、という説明も成り立ちます。", "利益予想の改定方向と評価金利の動き、どちらが上げと並行するかで読みが分かれます。", "利益予想の改定方向です。"],"NDX":["市場全体より大きく上がり、大型非金融株に買いが集まった", "同じ12月16日のS&P500（+1.17％）を0.87ポイント上回りました。Nasdaq総合（+1.48％）とも別の指数で、市場全体の動きとは分けて読みます。", "市場全体との差が逆転して下げが大きくなれば、固有の弱さへ読み替えます。", "当日の動きは構成銘柄の株価であり、利益の伸びそのものではありません。市場全体との差で見ると、固有の寄与は大きい側です。", "金利に敏感な評価の企業が多いため、価格要因は金利で振れやすく、数量の需要の持続とは分けて見ます。", "半導体株への買いが指数を押し上げただけで、対象企業全体の売上や利益の見通しは変わっていない、という説明も成り立ちます。", "利益予想と評価金利のどちらが動いたかで、次に見るものが分かれます。", "S&P500との差です。"],"TOPIX":["値下がり銘柄が75％を占め、日本株全体が下がった", "東証プライムは値下がり1,167銘柄・値上がり343銘柄で、33業種中29業種が下がりました。下落の広がりは言えますが、原因は海外株安への連動か利益見通しの悪化か分けられていません。", "次に指数が戻るとき、値上がり銘柄も増えれば、下落は一時的な連動だったと読み替えます。", "当日の主因は業種別寄与だけでは特定できません。日経平均（−0.28％）より下げ幅が大きいことは、値がさ株の押し上げを除いた全体の弱さを示します。", "価格の動きで、企業の販売数量ではありません。広がりがある分、一銘柄の材料よりは戻りにくい可能性がありますが、海外株安への連動なら一時的でもあります。", "海外市場の下落を受けた売りが広く出ただけで、日本企業の利益見通しは変わっていない、という説明も成り立ちます。", "業種別寄与の集中度と利益予想の改定で、全体の話か一部業種の話かが分かれます。", "値上がり銘柄数が増えるかどうかです。"],"N225":["一時1,395円安から戻したが、市場全体の弱さは残った", "大引けは165円10銭安で、日中安値から1,229円48銭戻しました。ただしソフトバンクグループと東京エレクトロンの2銘柄で約355円押し上げており、TOPIXは−0.99％、値下がり銘柄は75％を占めました。", "次に指数が戻るとき、値上がり銘柄も増えれば、全体の弱さという読みを弱めます。", "当日の下げ幅の小ささは、寄与の大きい2銘柄の押し上げによります。前日終値比（−0.28％）と、日中安値からの戻りは別の情報です。", "株価平均型のため、価格の高い銘柄の振れが残りやすい構造です。数量の需要ではなく、評価の話として持続を見ます。", "半導体株の買い戻しが指数を戻しただけで、市場全体の評価はそこまで戻っていない、という説明が、TOPIXと銘柄数から成り立ちます。", "寄与上位銘柄の集中度と値上がり銘柄数で、全体の戻りか一部銘柄の動きかが分かれます。", "値上がり銘柄数が増えるかどうかです。"],"MOVE":["値がなく、金利の振れへの警戒は保留","値そのものを載せていないため、金利の振れへの警戒については強気とも弱気とも言わず、判断を保留します。","定義と期間の照合が終わり、値と前回差が出せるようになれば判定を始めます。","主因は数値ではなく定義の不整合です。原資産の表現が資料間で合わない間は、変化の寄与を分ける以前に、測っている対象が定まりません。","金利の向きではなく振れの大きさへの警戒を示す指標のため、照合後も上昇を金利上昇と読むことはありません。","別の期間や版の系列を当てはめれば値は出せますが、それは対象の違う数値を同じ名前で読むことになります。","照合結果で対象が確定するかどうかが、判定を始める分かれ目です。","定義の照合結果です。"],"UST2":["2年金利も上がり、利下げ側への見直しは進まなかった", "2年債利回りは+1.96bp上がりました。10年債（+5.2bp）より上げ幅は小さいものの、近い将来の政策金利が下がる側への見直しとは逆の動きです。", "予想短期金利の成分が下がっていると分かれば、この読みは取り下げます。", "当日の上昇のうち、政策経路の見直しと期間の上乗せの寄与は分けられていません。年限の短い側も上がったことは、緩和側の材料とは整合的ではありません。", "金利は価格の話で、景気の数量ではありません。政策見通しの見直しなら次の会合まで残りやすく、需給の一時的な振れなら戻ります。", "株価と原油価格の上昇を受けた債券売りで上がっただけで、政策見通しは変わっていない、という説明も成り立ちます。", "予想短期金利成分の変化が確認できるかどうかで読みが分かれます。", "予想短期金利の成分です。"],"UST10":["10年金利が5.2bp上がり、株式の評価金利は重くなった", "指標銘柄の利回りは4.839％から4.891％へ上がりました。予想短期金利と期間の上乗せのどちらが上がったかは分けられないため、理由の断定はしません。", "内訳が分かり、評価金利の上昇が続けば、株式評価への逆風として読み替えます。", "当日の主因は未分離です。2年金利（+1.96bp）より10年の上げ幅が大きく、長期側の材料が相対的に大きい側です。", "期間の上乗せは需給や財政への警戒で動き、政策見通しとは持続の仕方が違います。どちらが動いたかで次回の残り方が変わります。", "株価や原油価格の上昇を受けた債券売りで上がっただけで、金利の基調は変わっていない、という説明も成り立ちます。", "予想短期金利と期間の上乗せの内訳で、評価金利への届き方が分かれます。", "予想短期金利と期間の上乗せの内訳です。"],"US_10_2":["長期側の上昇で差が広がり、期間の上乗せを疑う形になった", "差は前営業日の+14.8bpから+18.0bpへ+3.2bp広がりました。10年が5.2bp、2年が1.96bp上がっており、拡大は長期側の上昇が主です。", "次に2年側の低下で差が広がる形に変われば、政策見通しの見直し側へ読み替えます。", "当日の寄与として、両年限とも上がり、10年の上げ幅が大きかった分だけ差が広がりました。差の水準（+18.0bp）と変化（+3.2bp）は別の情報です。", "期間の上乗せによる拡大は需給で長く残ることがあり、政策見通しの見直しによる拡大は会合まで残りやすい形です。今回は前者を疑う形です。", "長期債への売りが一時的に集中しただけで、期間の上乗せの基調は変わっていない、という説明も成り立ちます。", "次にどちらの年限が動いて差が変わるかで、読みが分かれます。", "10年と2年のそれぞれの変化です。"],"HY_OAS":["上乗せが広がり、低格付けの新規調達には弱気","上乗せが前観測日から広がったため、低格付け企業の新規調達条件については弱気です。既存の固定金利には借換えまで届きません。","次の掲載で上乗せが戻れば、警戒の強まりは一時的だったと読み替えます。","当日の拡大のうち、信用そのものへの警戒と流動性の寄与は分けられていません。株安と同時期の動きである点は、警戒の広がりと整合的です。","上乗せは価格の話で、倒産の数量ではありません。広がりが続けば借換えのたびに調達金利へ残り、一観測日だけなら戻ることがあります。","債券の売り手が一時的に増えた流動性の話で、借り手の返済能力の見通しは変わっていない、という説明も成り立ちます。","次の観測で拡大が続くかどうかが、警戒の持続の分かれ目です。","次に掲載される上乗せの水準です。"],"USDJPY":["円安が進み、162円台前半で引けた", "ドル円は前営業日比+0.28％の162.24円でした。円での幅は出典に明記がないため、前営業日の水準は出しません。効き方は受け取る側と支払う側で逆です。", "18日の日銀会見の受け止めで162円台が定着するか、円高へ戻るかで読みが変わります。", "当日の変化の寄与は、円での幅が未確認のため分けられません。水準が高いことと、その日に円安が進んだことは別の情報です。", "為替は価格であり、企業の数量ではありません。ヘッジ済みや円建て契約では水準が残っても円換算額は動きません。", "集計元の終値定義の違いで、実際には大きな変化がなかった、という説明を排除できません。", "日銀会見後の162円台の定着かどうかで読みが分かれます。", "ドル円162円台が定着するかどうかです。"],"ISM_MFG":["予想を上回り拡大側を保ったが、勢いは前月並み","11月は55.4で前月（55.5）からほぼ横ばい、予想（55.0）は上回りました。拡大の広がりは保たれ、勢いの加速は見られません。","次回、新規受注が縮小側へ落ちれば、拡大の持続という読みを取り下げます。","当月の水準が示すのは拡大の広がりで、前回からの変化が示すのは勢いの変化です。今回は広がりは保たれ、勢いの寄与はほぼありません。内訳の寄与は確認できていません。","調査は数量の増減の広がりを聞くもので、価格ではありません。受注が支える形なら持続しやすく、在庫調整の反動なら一時的です。","納期の遅れが指数を押し上げただけで、需要そのものは強まっていない、という説明を内訳なしには排除できません。","新規受注の内訳が拡大側を保つかどうかで、持続の読みが分かれます。","次回の新規受注です。"],"ISM_SVC":["前回・予想を上回り、サービス業は強気寄り","前回と予想のどちらも上回り拡大側を保ったため、サービス業の活動については発表前より強気です。","次回、受注の勢いが前回を下回れば、加速の読みは弱めます。","当月の水準は拡大の広がり、前回からの変化は勢いの強まりを示し、今回は両方が同じ向きです。内訳の寄与は確認できていません。","活動と受注の数量の広がりを聞く調査で、価格の話ではありません。受注が伴う拡大は持続しやすく、雇用だけの動きとは分けて見ます。","回答企業の構成の振れで、実際の活動量はそこまで増えていない、という説明は単月では排除できません。","受注の内訳が次回も拡大側で強まるかどうかで読みが分かれます。","次回の受注です。"],"SP_PMI_MFG":["対象国が定まらず、製造業は判断保留","どの国の系列か定まらないため、製造業の活動については強気とも弱気とも言わず、値も載せていません。","対象国と速報・確報の別が定まれば、値と前回差・予想差の判定を始めます。","主因は数値ではなく対象の未指定です。主体が定まらなければ、寄与を分ける相手も波及先も定まりません。","ISMとは別の調査のため、ISMの結果で代用すると対象の違う広がりを測ることになります。","主要国の系列を当てはめれば読めますが、それは指定されていない対象を勝手に決めることになります。","対象国と系列の指定が、判定を始める分かれ目です。","対象国と系列の指定です。"],"SP_PMI_SVC":["対象国が定まらず、サービス業は判断保留","どの国の系列か定まらないため、サービス業の活動については強気とも弱気とも言わず、値も載せていません。","対象国と速報・確報の別が定まれば、値と前回差・予想差の判定を始めます。","主因は数値ではなく対象の未指定です。サービス業活動指数と総合PMIも別の系列で、混ぜると対象がずれます。","ISMサービス業の結果で代用すると、調査対象の違う広がりを測ることになります。","主要国の系列を当てはめれば読めますが、それは指定されていない対象を勝手に決めることになります。","対象国と系列の指定が、判定を始める分かれ目です。","対象国と系列の指定です。"],"TANKAN":["両業種の改善で業況は強気寄り、先行きは慎重","製造業・非製造業とも前回より改善し、製造業は予想も上回ったため、現在の業況については発表前より強気です。ただし企業の先行き判断は現在より慎重です。","先行き判断の慎重さが次回も残り、現在の判断が下がり始めれば、改善の持続という読みを弱めます。","当期の寄与は製造業の改善が大きく、非製造業の改善は小幅です。前回からの変化と水準は別で、どちらも良いと答える企業が多い側にあります。非製造業の予想は調査で分かれたため、予想差は単一には言いません。","DIは水準判断で成長率ではなく、価格でも数量でもありません。先行きが現在を下回る形は、改善が続く前提を企業自身が置いていないことを示します。","業況の良さが価格転嫁による採算の改善で、販売数量の増加ではない、という説明も成り立ちます。","先行き判断と現在の判断の差が縮むかどうかで、持続の読みが分かれます。","先行き判断です。"],"WATCH":["2か月連続の低下で、足元の景気は弱気寄り","現状判断が2か月連続で下がり、改善より悪化の判断が優勢なため、足元の景気については弱気です。予想は確認できていないため、予想差では判定しません。","先行き判断の持ち直しが現状判断にも届けば、弱気の度合いを弱めます。","当月の低下と、50を下回る水準は別の情報です。水準は悪化優勢、変化は悪化の勢いが続いたことを示します。先行き判断は上がっており、向きが分かれています。","身近な景気の判断は価格高騰への実感に振れやすく、数量の需要そのものではありません。基調判断も下方修正されており、単月の振れだけとは言いにくい側です。","物価高への不満が判断を押し下げただけで、実際の消費数量はそこまで落ちていない、という説明も成り立ちます。","現状判断が50へ戻るかどうかで、悪化優勢からの転換が分かれます。","次回の現状判断DIです。"],"US_CPI":["11月は総合が下がりましたが、食品とエネルギーを除く物価は上がりました","前月比で総合は0.1％下落し、コアは0.2％上昇しました。コアの伸びは10月の0.3％から鈍っています。","コアの伸びが複数月鈍り続ければ、基調も鈍ったと読み替えます。","当月の総合の下げは、食品とエネルギーを含む部分の寄与が主で、コアの寄与は上昇側に残りました。前回からの鈍化と、価格水準が下がったことは別の話です。","エネルギー価格は振れやすく一時的になりやすい一方、住居やサービスを含むコアは持続しやすい構成です。今回は持続側が残っています。","季節調整の振れで総合が下がっただけで、基調の価格圧力は変わっていない、という説明がコアの上昇と整合的です。","コアの複数月の伸びが、基調の鈍化か一時的な総合の低下かを分けます。","コアの複数月の伸びです。"],"US_CORE_CPI":["コアの伸びは鈍ったが、価格自体は上がり続けている","食品とエネルギーを除く価格は前月比+0.2％で、10月の+0.3％から伸びが鈍りました。予想は調査で分かれたため、予想差は単一には言いません。","鈍化が複数月続けば基調の鈍化へ、再び強まれば一時的な鈍化だったと読み替えます。","当月の寄与の内訳は確認できていません。前回からの変化は鈍化ですが、水準としては価格が上がり続けている側です。","住居やサービスなど持続しやすい項目を含む系列のため、単月の鈍化で持続が切れたとは言えません。価格の話であり数量ではありません。","一時的な値下げや季節要因で伸びが鈍っただけで、基調は変わっていない、という説明を単月では排除できません。","複数月の伸びの並びが、基調の鈍化と一時的な振れを分けます。","複数月のコアの伸びです。"],"US_PCE":["前月比の鈍化で直近は弱気寄り、前年比は拡大","前月比は予想通り鈍った一方、前年比は拡大したため、直近の勢いについては弱気、1年を通した伸びについては強気と、向きを分けます。","次回も前月比の鈍化が続けば、直近の勢いが弱まった読みを強めます。","当月の寄与は前月比の鈍化側にあり、前年比の拡大は過去の月の積み上がりです。直近の変化と1年の変化を混ぜると、勢いの読みが逆になります。","総合系列のため食品とエネルギーの振れを含み、持続の判断はコア側で見ます。価格の話であり、消費の数量ではありません。","前年比の拡大は比較対象の月の低さによる見かけで、直近の圧力は弱まっている、という説明が前月比の鈍化と整合的です。","次回の前月比が、鈍化の持続と一時的な振れを分けます。","次回発表の前月比です。"],"US_CORE_PCE":["前月比の伸びが横ばいで続き、基調の圧力は残っている","食品とエネルギーを除く価格は前月比+0.3％の伸びが続き、前年比は予想を上回って拡大しました。価格自体が横ばいなのではありません。","前月比の鈍化が複数月続けば、基調の鈍化へ読み替えます。","当月の寄与は前回と同程度の上昇で、勢いの変化はありません。前年比の拡大は過去分の積み上がりを含み、直近の変化とは分けて読みます。","食品とエネルギーを除くため持続しやすい項目が中心で、横ばいの伸びが続く形は持続側です。CPIと重なる情報を独立した証拠として重ねて数えません。","改訂で前月分が動いた結果として横ばいに見えるだけで、実勢は鈍っている、という説明は次回改訂で確かめます。","次回の前月比が横ばいを保つかどうかで、持続の読みが分かれます。","次に発表される11月分の前月比です。"],"JP_CPI":["政策要因が混ざり、基調の判断は保留寄り","前年比の伸びは前月より拡大した一方、予想は下回ったため、発表前の見方に対しては物価圧力の強まりに弱気です。補助金等の政策要因が混ざるため、基調はこの系列だけでは判定しません。","政策要因の寄与が分けられ、基調の系列も同じ向きを示せば、判定を進めます。","当月の拡大のうち、政策要因と基調の寄与は分けられていません。前月からの拡大と予想を下回ったことは、別の比較です。","補助金等で一時的に下がった分は反動で戻りやすく、持続の読みには基調の系列が要ります。価格の話であり数量ではありません。","政策要因の反動で伸びが拡大しただけで、需要側の価格圧力は強まっていない、という説明が成り立ちます。","生鮮食品を除く系列と、エネルギーを除く系列の向きの一致が、基調の読みを分けます。","生鮮食品を除く系列です。"],"JP_CORE_CPI":["予想を下回り、物価圧力の強まりには弱気","伸びは前月より拡大した一方、予想は下回ったため、物価圧力が一段と強まったという見方には弱気です。エネルギーを含む系列のため、拡大の理由は分けて見ます。","サービスの内訳で伸びが広がっていれば、基調の圧力が残る読みを強めます。","当月の拡大のうちエネルギーの寄与は確認できていません。生鮮食品とエネルギーを除く系列は鈍っており、拡大が基調側から来たとは言いにくい並びです。","エネルギーは振れやすく、サービスは賃金と連動して持続しやすい項目です。どちらが主かで次回の残り方が変わります。","エネルギー価格の反動で伸びが拡大しただけで、国内の需要側の圧力は強まっていない、という説明が、エネルギーを除く系列の鈍化と整合的です。","サービスの内訳の広がりが、持続する圧力と一時的な反動を分けます。","サービスの内訳です。"],"JP_EXFRESH_ENERGY":["伸びの鈍化で、基調圧力の強まりには弱気","生鮮食品とエネルギーを除く系列の伸びが鈍り、予想も下回ったため、基調の物価圧力が強まっているという見方には弱気です。","鈍化が複数月続けば基調の鈍化へ、再び拡大すれば一時的な鈍化だったと読み替えます。","当月の鈍化は、総合や生鮮食品除く系列の拡大と向きが分かれています。系列間の差は、エネルギー側の寄与が拡大の主であった可能性を示します。","基調に近い系列のため、鈍化が続けば持続の読みに効きます。ただし単月の前年比は過去の積み上がりを含み、直近の勢いとは分けて見ます。","一時的な値下げや反動で伸びが鈍っただけで、基調は変わっていない、という説明を単月では排除できません。","次回の伸びが鈍化を保つかどうかで、基調の読みが分かれます。","次回の前年比です。"],"JP_CGPI":["予想を上回り伸びも拡大、企業間圧力は強気寄り","前年比・前月比とも予想を上回り、伸びも拡大したため、企業間で取引される財の価格圧力については発表前より強気です。消費者物価へ届くかは転嫁次第です。","消費者物価側で同じ向きの動きが確認できれば、転嫁が進んだと読み替えます。","当月の寄与の内訳は確認できていません。前年比の拡大と前月比の上振れが同じ向きのため、過去の積み上がりだけではなく直近も強い並びです。速報値のため訂正され得ます。","原材料や輸入価格に振れる財の価格で、持続は為替と原料市況に左右されます。サービス価格や消費者物価とは対象が違います。","為替や原料の一時的な上昇が企業間価格を押し上げただけで、最終需要の強さではない、という説明も成り立ちます。","消費者物価への転嫁の有無が、価格圧力の到達範囲を分けます。","消費者物価の動きです。"],"US_PPI":["全体は鈍ったが、サービス価格の上昇が続いている","全体はエネルギー価格の低下で前月比−0.1％となった一方、サービス価格は+0.5％上がりました。総合の予想は調査で分かれたため、予想差は単一には言いません。","サービス価格の伸びが鈍り、消費者物価にも届かなければ、全体の鈍化が基調の鈍化だったと読み替えます。","当月の寄与は、ガソリン価格の低下が全体を押し下げ、サービス価格の上昇が押し上げました。前回からの鈍化はエネルギー側の寄与の変化が主で、サービス側の寄与は残っています。","エネルギー価格は振れやすく一時的になりやすい一方、サービス価格は賃金等と連動して持続しやすい項目です。今回は持続側が残っています。","生産者価格の上昇が企業の採算の吸収で止まり、消費者物価へ届かない、という説明も成り立ちます。","消費者物価にサービス価格の上昇が届くかどうかで、圧力の持続が分かれます。","消費者物価です。"],"US_NFP":["予想を下回り、改訂も下方で雇用は弱気寄り","雇用者数が概ね横ばいで予想を大きく下回り、過去分も下方改訂されたため、雇用の勢いについては発表前より弱気です。","次回の増減と改訂で勢いが戻れば、横ばいの読みを取り下げます。","当月の点推計は小幅な減少で、符号だけで雇用が減ったとは断定しません。主因は当月の弱さに加え、過去分の下方改訂が勢いの水準そのものを下げたことです。業種の広がりは確認できていません。","雇用は数量の話で、賃金の価格とは分けて見ます。改訂が同じ向きに続く形は、一時的な振れより持続の弱さと整合的です。","調査の回答率や季節要因の振れで当月が弱く出ただけで、実際の雇用はそこまで弱くない、という説明は改訂の向きで確かめます。","次回の増減と過去分の改訂が、勢いの弱さの持続を分けます。","次回の雇用者数の増減です。"],"US_UR":["失業率は下がったが、雇用の強さとはまだ言えない","失業率は4.0％で前月と予想（どちらも4.1％）を下回りました。低下の理由が就業の増加か労働市場からの退出かは、労働参加率で分けます。","労働参加率の動きで理由が分けられれば、強さの判定を進めます。","当月の低下の寄与は未分離です。雇用者数の勢いが弱かった同じ月に失業率が下がった並びは、就業の増加だけでは説明しにくい側です。","失業率は割合であり、数量の増減そのものではありません。退出による低下は雇用の強さを示さず、持続の読みも逆になります。","仕事探しをやめた人が増えた結果として失業率が下がっただけで、雇用環境は良くなっていない、という説明が成り立ちます。","労働参加率の向きが、就業増による低下と退出による低下を分けます。","労働参加率です。"],"US_AHE":["平均時給は上がったが、勢いの変化は判定できない","平均時給は前月比+0.2％（38.10ドル）でした。発表前の予想と前回の伸びが確認できていないため、予想差と勢いの変化は判定しません。","業種別の賃金で広がりが確認できれば、全般的な賃上げとして読み替えます。","当月の上昇のうち、業種構成の変化と各業種の賃上げの寄与は分けられていません。平均は構成でも動くため、主因は特定できません。","賃金は価格の話で、労働時間や雇用数量とは分けて見ます。構成要因による上昇は持続せず、業種横断の賃上げは持続しやすい形です。","賃金の高い業種の雇用割合が増えただけで、誰の賃金も上がっていないのに平均が上がった、という説明が成り立ちます。","業種別の賃金の広がりが、構成要因と全般的な賃上げを分けます。","業種別の賃金です。"],"US_GDP":["加速して予想も上回り、成長の勢いは強気寄り","実質GDPは前四半期から加速し、予想と速報値のどちらも上回ったため、成長の勢いについては発表前より強気です。在庫や純輸出の寄与が大きい場合は、国内需要の強さの読みが変わります。","国内の最終需要の寄与が確認できれば、需要の強さとして読みを確定させます。","当期の寄与の内訳は確認できていません。上方改定は勢いの水準を上げましたが、改定の主因が需要側かどうかは分けられていません。年率であり前年比ではありません。","在庫の積み上がりや純輸出の振れは反動で戻りやすく、国内最終需要の伸びは持続しやすい構成です。どちらが主かで次期の残り方が変わります。","輸入の減少や在庫の積み上がりが見かけの成長を押し上げただけで、国内需要はそこまで強くない、という説明を内訳なしには排除できません。","国内の最終需要の寄与が、需要の強さと見かけの成長を分けます。","国内の最終需要の寄与です。"],"US_RETAIL":["11月の全体は横ばいでも、給油所以外の消費は伸びた", "全体は前月比0.0％で予想通りでしたが、ガソリン価格の低下で給油所の売上は5.3％減り、コア小売は0.7％増と予想（0.4％増）を上回りました。", "12月分でコア小売の伸びが保たれ、11月分が下方修正されなければ、消費の勢いが続いたと読みます。", "当月の横ばいは給油所の減収が主で、給油所を除く売上は0.5％増えました。10月の全体は+0.3％へ上方修正され、コア小売は+0.4％へ下方修正されています。", "名目金額のため価格要因を含みます。ガソリン価格が下がれば、買う量が同じでも売上額は減ります。物価で調整した実質売上は確認できていません。", "無店舗小売（+0.9％）の増加は、消費全体の増加ではなく実店舗からの購入先の移動でも起きます。", "12月分でコア小売の伸びが保たれるかどうかで、勢いの持続の読みが分かれます。", "12月分のコア小売と、11月分の改定です。"],"US_IP":["生産は2か月連続で減り、製造業が予想に反して落ちた", "全体は前月比−0.1％で減少幅は縮みましたが、製造業は+0.4％から−0.2％へ転じ、予想（+0.2％）を下回りました。鉱業の+2.1％が一部を補いました。", "製造業の生産が受注を伴って戻れば、弱さの読みを取り下げます。", "当月の減少は製造業と公益事業（−2.2％）が主で、鉱業の増加が相殺しました。減少が続くことと、増加ペースが鈍ることは別の話です。", "生産は数量の話で、価格ではありません。公益事業は天候で振れやすく一時的になりやすく、製造業の受注を伴う動きは持続しやすい形です。", "天候要因で公益事業の生産が減っただけで、製造業の需要は弱まっていない、という説明は、製造業も減ったため成り立ちにくい側です。", "製造業の受注と生産の内訳が、需要の弱さと天候要因を分けます。", "製造業の受注です。"]};
 var IND_GROUPS=["市場・株式","市場・金利と信用","市場・為替","景況感","物価","雇用・消費・実体"];
 /* ニュース⇔指標: 詳細上部は「このニュースの指標」（米PPI組だけ「同じ答え」）、
    枝シートの「次に見るもの」は枝ごと・複数可・役割ラベル付き。指標側は逆向きに生成する。
@@ -12736,7 +12809,7 @@ return '<p class="indrole">'+esc(role)+'</p>'+conn
 +'<p class="indnewslink"><a href="#/news/'+r.newsId+'">「'
 +esc(newsHeadline(n))+'」を見る →</a></p>'}).join("")}
 function indById(id){return INDICATORS.filter(function(x){return x[0]===id})[0]}
-function indAns(x){var d=(typeof IND_DEEP!=="undefined")?IND_DEEP[x[0]]:null;if(d)return d[0]+"。"+d[1]+d[2];if(x[11])return x[11][5];var m=(typeof IND_MAP!=="undefined")?IND_MAP[x[0]]:null;return (m&&m.key)||x[12]||"値は未確認です。定義と読み方を示します。"}
+function indAns(x){var d=(typeof indDeepFor==="function")?indDeepFor(x,indObsFor(x)):null;if(d)return d[0]+"。"+d[1]+d[2];if(x[11])return x[11][5];var m=(typeof IND_MAP!=="undefined")?IND_MAP[x[0]]:null;return (m&&m.key)||x[12]||"値は未確認です。定義と読み方を示します。"}
 function indValueLine(x){if(x[11])return x[11][0]+"　"+x[11][1];return "値は保留"}
 function indicatorsPage(){
 var h='<div class="single">'
@@ -12746,7 +12819,7 @@ h+='<h2 class="indgroup" id="indgroup-'+gi+'">'+esc(g)+'</h2><div class="indlist
 INDICATORS.filter(function(x){return x[2]===g}).forEach(function(x){
 h+='<a class="indrow" href="#/indicator/'+x[0]+'"><span class="indmain">'
 +'<span class="indname">'+esc(x[1])+'</span>'
-+'<span class="inddef"><span class="inddeftext">'+esc(x[0]==="US_RETAIL"?"米国の家計が買い物や外食に使う金額から、消費の勢いを見る":x[5])+'</span></span></span>'
++'<span class="inddef"><span class="inddeftext">'+esc((typeof IND_LIST_DESC!=="undefined"&&IND_LIST_DESC[x[0]])||x[5])+'</span></span></span>'
 +'<span class="mn-arrow" aria-hidden="true">›</span></a>'});
 h+="</div>"});
 h+='</div>'+endNavHTML("#/","今日",null,null,[["#/market","主要相場を見る →"],["#/news","ニュースを見る →"]]);
@@ -12923,286 +12996,387 @@ if(prof)prof.textContent="営業利益は"+ppiProfitWord(v)}
 document.addEventListener("input",function(ev){
 if(!ev.target||ev.target.id!=="ppi-ratio")return;
 ppiCalcUpdate(+ev.target.value)});
-/* 米小売詳細（第11通）: 数値の正は RETAIL_OCT 1か所。金額は季節調整済み・百万ドル
-   （米国勢調査局 CB26-181 表1）。解釈文は2026年10月速報の発表時点のもので、
-   対象月が替わったら書き換えるまで専用描画を出さない（月ガード）。 */
-var RETAIL_OCT={
-month:"2026年10月",release:"2026年11月17日",error:0.4,
-rows:[
-{id:"total",label:"全体",sep:0.8,oct:0.2,forecast:0.2,change:"減速",diff:"予想通り",amountAug:740502,amountSep:746637,amountOct:748220},
-{id:"exauto",label:"自動車を除く",sep:1.1,oct:0.6,forecast:0.4,change:"減速",diff:"0.2ポイント上振れ",amountSep:607409,amountOct:611226},
-{id:"exautogas",label:"自動車・給油所を除く",sep:0.5,oct:0.5,forecast:0.3,change:"伸びを維持",diff:"0.2ポイント上振れ",amountSep:539828,amountOct:542618}],
-industries:[
-{id:"auto",name:"自動車・部品",aug:139501,sep:139228,oct:136994},
-{id:"furniture",name:"家具",aug:10555,sep:10931,oct:10685},
-{id:"electronics",name:"家電",aug:7796,sep:7816,oct:7818},
-{id:"building",name:"建材・園芸",aug:44305,sep:43959,oct:44164},
-{id:"food",name:"食品・飲料",aug:84709,sep:85211,oct:85057},
-{id:"health",name:"健康・身の回り",aug:39353,sep:39738,oct:40327},
-{id:"gas",name:"給油所",aug:63781,sep:67581,oct:68608},
-{id:"clothing",name:"衣料",aug:26505,sep:26575,oct:26377},
-{id:"sports",name:"スポーツ・趣味・書籍",aug:8734,sep:8730,oct:8670},
-{id:"general",name:"総合小売",aug:81825,sep:81718,oct:81828},
-{id:"other",name:"その他店舗",aug:16288,sep:15795,oct:16539},
-{id:"nonstore",name:"無店舗小売",aug:125300,sep:126661,oct:128232},
-{id:"foodservice",name:"外食",aug:91850,sep:92694,oct:92921}],
-real:{aug:221620,sep:222016,oct:221711},
-evidence:{gasPriceSep:9.1,gasPriceOct:1.0,newCarUnitsSep:16.444,newCarUnitsOct:16.139,newCarPriceOct:0.2,usedCarPriceOct:-1.2}};
-function retailValid(){
-if(typeof RETAIL_OCT==="undefined"||!RETAIL_OCT)return false;
-if(RETAIL_OCT.month!=="2026年10月")return false;
-var x=(typeof indById==="function")?indById("US_RETAIL"):null;
-var exp=(x&&x[11]&&x[11][0])?String(x[11][0]).replace(/分$/,""):null;
-if(!exp||RETAIL_OCT.month!==exp)return false;
-if(!RETAIL_OCT.rows||RETAIL_OCT.rows.length!==3)return false;
-if(!RETAIL_OCT.industries||RETAIL_OCT.industries.length!==13)return false;
-var sumSep=0,sumOct=0,i,ind;
-for(i=0;i<RETAIL_OCT.industries.length;i++){ind=RETAIL_OCT.industries[i];
-if(typeof ind.sep!=="number"||typeof ind.oct!=="number"||typeof ind.aug!=="number")return false;
-sumSep+=ind.sep;sumOct+=ind.oct}
-if(sumSep!==RETAIL_OCT.rows[0].amountSep||sumOct!==RETAIL_OCT.rows[0].amountOct)return false;
-var r=RETAIL_OCT.real;
-if(!r||!(r.aug>0)||!(r.sep>0)||!(r.oct>0))return false;
+/*IND-CORE-START*/
+/* 指標の観測データ（指示38）: 数値の正はここ1か所。各系列に対象期間・観測日時・単位・
+   比較基準・今回・前回・予想・改定を持たせ、差は文章から拾わず数値同士で照合する。
+   前回・予想の欠測は null / state で表し、ゼロと区別する。予想が分かれる場合は split。 */
+function indV(v,t,lab){return{v:v,t:t,lab:lab}}
+function indFc(v,t){return{state:"value",v:v,t:t}}
+function indSplit(t){return{state:"split",t:t}}
+var IND_FC_NONE={state:"none"},IND_FC_UNKNOWN={state:"unknown"};
+function indR(label,unit,prev,cur,fc,opt){
+return{label:label,unit:unit,prev:prev||null,cur:cur||null,forecast:fc||IND_FC_UNKNOWN,opt:opt||{}}}
+function indO(periodKey,period,at,basis,rows,extra){
+var o={periodKey:periodKey,period:period,at:at,basis:basis,rows:rows};
+if(extra)for(var k in extra)o[k]=extra[k];
+return o}
+var IND_OBS={
+VIX:indO("2026-12-16","12月16日終値","2026年12月16日（米国）","前営業日終値",
+[indR("VIX","ポイント",indV(25.40,"25.40","12月15日"),indV(23.77,"23.77","12月16日"),IND_FC_NONE,
+{diff:-1.63,pct:-6.42,level:true,j:["上昇","低下","横ばい"]})],
+{note:"水準は先30日の年率換算予想変動率で、株価の下落率ではありません。"}),
+SOX:indO("2026-12-16","12月16日終値","2026年12月16日（米国）","前営業日終値",
+[indR("SOX","ポイント",indV(8840.19,"8,840.19","12月15日"),indV(9369.93,"9,369.93","12月16日"),IND_FC_NONE,
+{diff:529.74,pct:5.99,level:true,j:["上昇","下落","横ばい"]})],
+{compare:"同じ12月16日のS&P500は+1.17％で、SOXの上昇率は4.82ポイント上回りました。半導体固有の材料があったかどうかは、構成銘柄の材料で分けます。"}),
+SP500:indO("2026-12-16","12月16日終値","2026年12月16日（米国）","前営業日終値",
+[indR("S&P500","ポイント",indV(6893.46,"6,893.46","12月15日"),indV(6974.08,"6,974.08","12月16日"),IND_FC_NONE,
+{diff:80.62,pct:1.17,level:true,j:["上昇","下落","横ばい"]})],
+{compare:"同じ12月16日に情報技術株指数は約2.5％上がり、半導体株が押し上げました。値上がり・値下がり銘柄数は取引所で分かれており、全面高とは言えません。"}),
+NDX:indO("2026-12-16","12月16日終値","2026年12月16日（米国）","前営業日終値",
+[indR("Nasdaq100","ポイント",indV(25728.48,"25,728.48","12月15日"),indV(26252.68,"26,252.68","12月16日"),IND_FC_NONE,
+{diff:524.20,pct:2.04,level:true,j:["上昇","下落","横ばい"]})],
+{compare:"同じ12月16日のS&P500は+1.17％で、Nasdaq100の上昇率は0.87ポイント上回りました。Nasdaq総合（+1.48％）とは別の指数です。"}),
+TOPIX:indO("2026-12-16","12月16日大引け","2026年12月16日（日本）","前営業日終値",
+[indR("TOPIX","ポイント",indV(3785.84,"3,785.84","12月15日"),indV(3748.34,"3,748.34","12月16日"),IND_FC_NONE,
+{diff:-37.50,pct:-0.99,level:true,j:["上昇","下落","横ばい"]})],
+{compare:"東証プライムは値下がり1,167銘柄・値上がり343銘柄・横ばい41銘柄で、33業種中29業種が下がりました。下落が広かったことは銘柄数で言えますが、下げた原因はこの数だけでは決まりません。"}),
+N225:indO("2026-12-16","12月16日大引け","2026年12月16日（日本）","前営業日終値",
+[indR("日経平均株価","円",indV(58198.21,"58,198円21銭","12月15日"),indV(58033.11,"58,033円11銭","12月16日"),IND_FC_NONE,
+{diff:-165.10,pct:-0.28,level:true,j:["上昇","下落","横ばい"],diffText:"−165円10銭（−0.28％）"})],
+{compare:"日中安値は56,803円63銭で前日比1,394円58銭安まで下げ、大引けはそこから1,229円48銭戻しました。ソフトバンクグループ（約+206円）と東京エレクトロン（約+149円）の2銘柄で約355円押し上げ、ファーストリテイリングが約112円押し下げました。TOPIX（−0.99％）より下げ幅が小さいのは、この寄与の偏りによります。"}),
+MOVE:indO("held","保留","観測日時は未確定","前回との比較は保留",
+[indR("MOVE","ポイント",null,null,IND_FC_NONE,{level:true,j:["上昇","低下","横ばい"]})],
+{held:"ICEの掲載説明と旧資料の原資産の表現が合わず、期間と版が定まらないため、値は載せていません。"}),
+UST2:indO("2026-12-16","12月16日","2026年12月16日（米国、ロイター本文の値）","前営業日",
+[indR("米国2年国債利回り","％",indV(4.6914,"4.691％","12月15日"),indV(4.711,"4.711％","12月16日"),IND_FC_NONE,
+{diff:0.0196,diffText:"+1.96bp",level:true,j:["上昇","低下","横ばい"]})],
+{note:"前営業日の値は、今回の値と前営業日比（+1.96bp）から計算しています。2年債利回りは政策金利の予想そのものではなく、期間の上乗せなども含みます。"}),
+UST10:indO("2026-12-16","12月16日","2026年12月16日（米国、ロイター本文の値）","前営業日",
+[indR("米国10年国債利回り","％",indV(4.839,"4.839％","12月15日"),indV(4.891,"4.891％","12月16日"),IND_FC_NONE,
+{diff:0.052,diffText:"+5.2bp",level:true,j:["上昇","低下","横ばい"]})],
+{note:"指標銘柄の利回りです。同じ記事の17時05分の表（4.903％）とは観測時刻が違うため、混ぜていません。予想短期金利と期間の上乗せの内訳は、この値だけでは分けられません。"}),
+US_10_2:indO("2026-12-16","12月16日","2026年12月16日（米国、ロイター本文の値）","前営業日",
+[indR("米10年－2年金利差","bp",indV(14.76,"+14.8bp","12月15日"),indV(18.0,"+18.0bp","12月16日"),IND_FC_NONE,
+{diff:3.24,diffText:"+3.2bp",j:["拡大","縮小","横ばい"]})],
+{note:"12月16日は10年4.891％－2年4.711％＝+18.0bpです。前営業日は10年4.839％・2年4.691％で+14.8bpのため、差の変化は+3.2bpです。10年の上昇幅（+5.2bp）が2年（+1.96bp）より大きく、拡大は長期側の上昇が主です。"}),
+HY_OAS:indO("2026-12-14","12月14日","2026年12月14日（FRED掲載の最新観測日）","前観測日（12月11日）",
+[indR("米国ハイイールド債OAS","％",indV(3.80,"3.80％","12月11日"),indV(3.85,"3.85％","12月14日"),IND_FC_NONE,
+{diff:0.05,diffText:"+0.05ポイント",level:true,j:["拡大","縮小","横ばい"]})],
+{note:"国債利回りへの上乗せ幅です。企業の調達金利の総額は、国債利回りとこの上乗せを合わせた水準で見ます。12月15日分は確認時点で未掲載のため、12月14日の値として示しています。"}),
+USDJPY:indO("2026-12-16","12月16日","2026年12月16日（米国、ロイター本文の値）","前営業日比（騰落率）",
+[indR("ドル円","円",null,indV(162.24,"162.24円","12月16日"),IND_FC_NONE,
+{pct:0.28,level:true,j:["上昇","下落","横ばい"],diffText:"+0.28％"})],
+{note:"騰落率は+0.28％と報じられていますが、円での幅は出典に明記がないため、前営業日の水準は出しません。上昇は対ドルで円安を意味します。NY終値の表示（162.22／162.23円）とは集計の定義が違うため、平均していません。"}),
+ISM_MFG:indO("2026-11","2026年11月分","2026年11月分（12月3日発表）","前月・予想・50",
+[indR("ISM製造業PMI","ポイント",indV(55.5,"55.5","10月"),indV(55.4,"55.4","11月"),indFc(55.0,"55.0"),
+{flatTol:0.1,level:true,j:["上昇","低下","ほぼ横ばい"]})],
+{note:"50を上回れば拡大側です。前月差（−0.1ポイント）、予想差（+0.4ポイント）、50との位置は別の比較です。"}),
+ISM_SVC:indO("2026-11","2026年11月分","2026年11月分（12月3日発表）","前月・予想・50",
+[indR("ISMサービス業PMI","ポイント",indV(54.5,"54.5","10月"),indV(55.8,"55.8","11月"),indFc(54.5,"54.5"),
+{level:true,j:["上昇","低下","横ばい"]})],
+{note:"前月差は+1.3ポイント、予想差は+1.3ポイントです。判断を支える受注などの内訳は確認できていません。"}),
+SP_PMI_MFG:indO("held","保留","対象期間は未確定","前回・予想との比較は保留",
+[indR("S&P Global製造業PMI","ポイント",null,null,IND_FC_UNKNOWN,{level:true,j:["上昇","低下","横ばい"]})],
+{held:"対象国と、速報か確報かが定まらないため、値は載せていません。ISMとは別の調査です。"}),
+SP_PMI_SVC:indO("held","保留","対象期間は未確定","前回・予想との比較は保留",
+[indR("S&P Globalサービス業活動指数","ポイント",null,null,IND_FC_UNKNOWN,{level:true,j:["上昇","低下","横ばい"]})],
+{held:"対象国と調査対象が定まらないため、値は載せていません。ISMサービス業PMIや総合PMIとは別の系列です。"}),
+TANKAN:indO("2026-12","2026年12月調査","2026年12月調査（12月14日公表）","前回調査・予想",
+[indR("大企業・製造業","ポイント",indV(24,"+24","前回"),indV(27,"+27","今回"),indFc(26,"+26"),
+{level:true,j:["改善","悪化","横ばい"]}),
+indR("大企業・非製造業","ポイント",indV(35,"+35","前回"),indV(36,"+36","今回"),indSplit("+34／+35"),
+{level:true,j:["改善","悪化","横ばい"]})],
+{note:"先行き判断は大企業・製造業+23、非製造業+31で、現在の判断より慎重です。これは企業の見通しであり、市場予想ではありません。全規模・全産業は+22（前回+21）です。",
+revision:"改定ではなく四半期調査です。"}),
+WATCH:indO("2026-11","2026年11月分","2026年11月分（調査期間11月25〜30日）","前月・50",
+[indR("現状判断DI","ポイント",indV(46.1,"46.1","10月"),indV(45.7,"45.7","11月"),IND_FC_UNKNOWN,
+{level:true,j:["上昇","低下","横ばい"]})],
+{note:"50を下回り、改善より悪化の判断が優勢です。先行き判断は上がりましたが、現状判断とは分けて読みます。発表前の予想は確認できていません。"}),
+US_CPI:indO("2026-11","2026年11月分","2026年11月分（12月10日発表）","前月比",
+[indR("総合","％",indV(0.4,"+0.4％","10月"),indV(-0.1,"−0.1％","11月"),indFc(-0.1,"−0.1％"),
+{j:["拡大","鈍化","横ばい"]}),
+indR("食品・エネルギー除く（コア）","％",indV(0.3,"+0.3％","10月"),indV(0.2,"+0.2％","11月"),indSplit("+0.2％／+0.3％"),
+{j:["拡大","鈍化","横ばい"]})],
+{note:"前月比は季節調整済みです。前年比は総合+3.7％です。総合の下落と、コアの上昇率の鈍化は別の話です。"}),
+US_CORE_CPI:indO("2026-11","2026年11月分","2026年11月分（12月10日発表）","前月比",
+[indR("食品・エネルギー除く","％",indV(0.3,"+0.3％","10月"),indV(0.2,"+0.2％","11月"),indSplit("+0.2％／+0.3％"),
+{j:["拡大","鈍化","横ばい"]})],
+{note:"食品とエネルギーを除いた系列です。前年比は+2.9％です。伸びが鈍っても価格自体は上がっています。"}),
+US_PCE:indO("2026-10","2026年10月分","2026年10月分（11月25日発表）","前月比と前年比",
+[indR("前月比","％",indV(0.5,"+0.5％","9月"),indV(0.3,"+0.3％","10月"),indFc(0.3,"+0.3％"),
+{j:["拡大","鈍化","横ばい"]}),
+indR("前年比","％",indV(3.7,"+3.7％","9月"),indV(3.8,"+3.8％","10月"),indFc(3.8,"+3.8％"),
+{j:["拡大","鈍化","横ばい"]})],
+{note:"前回は改定後の9月分です。次回は12月23日に11月分が発表予定です。",
+revision:"9月分は改定後の値で比べています。"}),
+US_CORE_PCE:indO("2026-10","2026年10月分","2026年10月分（11月25日発表）","前月比と前年比",
+[indR("前月比","％",indV(0.3,"+0.3％","9月"),indV(0.3,"+0.3％","10月"),indFc(0.3,"+0.3％"),
+{j:["拡大","鈍化","横ばい"]}),
+indR("前年比","％",indV(3.1,"+3.1％","9月"),indV(3.3,"+3.3％","10月"),indFc(3.2,"+3.2％"),
+{j:["拡大","鈍化","横ばい"]})],
+{note:"前月比の伸びが横ばいでも、価格自体は毎月上がっています。前回は改定後の9月分です。次回は12月23日に11月分が発表予定です。",
+revision:"9月分は改定後の値で比べています。"}),
+JP_CPI:indO("2026-10","2026年10月分（全国）","2026年10月分（11月20日発表）","前年比",
+[indR("総合","％",indV(2.1,"+2.1％","9月"),indV(2.3,"+2.3％","10月"),indFc(2.5,"+2.5％"),
+{j:["拡大","鈍化","横ばい"]})],
+{note:"補助金等の政策要因の寄与は確認できていないため、伸びの拡大を基調の強まりとは言いません。東京都区部の先行値とは対象範囲が違います。"}),
+JP_CORE_CPI:indO("2026-10","2026年10月分（全国）","2026年10月分（11月20日発表）","前年比",
+[indR("生鮮食品除く","％",indV(2.1,"+2.1％","9月"),indV(2.2,"+2.2％","10月"),indFc(2.3,"+2.3％"),
+{j:["拡大","鈍化","横ばい"]})],
+{note:"エネルギーを含む系列です。前月より伸びが拡大したことと、予想を下回ったことは別の比較です。米国のコア（食品・エネルギー除く）とは定義が違います。"}),
+JP_EXFRESH_ENERGY:indO("2026-10","2026年10月分（全国）","2026年10月分（11月20日発表）","前年比",
+[indR("生鮮食品・エネルギー除く","％",indV(2.4,"+2.4％","9月"),indV(2.2,"+2.2％","10月"),indFc(2.3,"+2.3％"),
+{j:["拡大","鈍化","横ばい"]})],
+{compare:"同じ10月分で、総合は+2.3％、生鮮食品除くは+2.2％でした。エネルギーを除く系列だけ伸びが鈍っており、拡大はエネルギー側の寄与が主だった可能性を示します。"}),
+JP_CGPI:indO("2026-11","2026年11月分（速報）","2026年11月分（12月10日公表）","前年比と前月比",
+[indR("前年比","％",indV(7.4,"+7.4％","10月"),indV(7.7,"+7.7％","11月"),indFc(7.2,"+7.2％"),
+{j:["拡大","鈍化","横ばい"]}),
+indR("前月比","％",indV(1.0,"+1.0％","10月"),indV(0.6,"+0.6％","11月"),indFc(0.4,"+0.4％"),
+{j:["拡大","鈍化","横ばい"]})],
+{note:"2020年平均=100の総平均で、11月は138.0、10月（訂正値）は137.2です。企業間で取引される財の価格であり、家計の購入価格ではありません。消費者物価へ届くかは、企業が販売価格へ転嫁できるかで決まります。",
+revision:"速報値のため訂正され得ます。10月は訂正値で比べています。"}),
+US_PPI:indO("2026-11","2026年11月分","2026年11月分（12月15日発表）","前月比",
+[indR("全体（最終需要）","％",indV(0.1,"+0.1％","10月"),indV(-0.1,"−0.1％","11月"),indSplit("調査で分かれる"),
+{j:["拡大","鈍化","横ばい"]}),
+indR("サービス","％",null,indV(0.5,"+0.5％","11月"),IND_FC_UNKNOWN,
+{j:["拡大","鈍化","横ばい"]})],
+{note:"前年比は全体+5.7％（10月+6.3％）です。ガソリン価格の低下（−15.6％）が全体を押し下げ、サービス価格の上昇が押し上げました。前回は改定後の10月分です。米国の生産者価格から日本企業の輸入額へは、為替や契約の条件を挟まずにはつながりません。",
+revision:"10月分は改定後の値で比べています。"}),
+US_NFP:indO("2026-11","2026年11月分","2026年11月分（12月4日発表）","前月増減・予想・改定",
+[indR("非農業部門雇用者数","人",null,indV(-6000,"−6,000人","11月"),indFc(90000,"約+90,000人"),
+{j:["増加","減少","横ばい"]})],
+{note:"季節調整済みの前月増減です。点推計の符号だけで雇用が減ったとは断定しません。前回の増減は確認できていないため、前回差は出しません。",
+revision:"9月・10月の合計は78,000人下方改訂されました。"}),
+US_UR:indO("2026-11","2026年11月分","2026年11月分（12月4日発表）","前月・予想",
+[indR("失業率","％",indV(4.1,"4.1％","10月"),indV(4.0,"4.0％","11月"),indFc(4.1,"4.1％"),
+{level:true,j:["上昇","低下","横ばい"]})],
+{note:"家計調査による割合です。率の低下が就業の増加によるのか、労働市場からの退出によるのかは、労働参加率で分けます。"}),
+US_AHE:indO("2026-11","2026年11月分","2026年11月分（12月4日発表）","前月比",
+[indR("平均時給","％",null,indV(0.2,"+0.2％","11月"),IND_FC_UNKNOWN,
+{j:["拡大","鈍化","横ばい"]})],
+{note:"水準は38.10ドルです。前回の伸びと発表前の予想が確認できていないため、勢いの変化と予想差は判定しません。前年比も確認できていません。"}),
+US_GDP:indO("2026-Q3","2026年第3四半期・2次推計","2026年第3四半期（11月25日発表）","前期比年率",
+[indR("実質GDP","％",indV(2.2,"+2.2％","第2四半期"),indV(4.3,"+4.3％","第3四半期"),indFc(3.5,"+3.5％"),
+{j:["加速","減速","横ばい"]})],
+{note:"前期比年率であり、前年比ではありません。前四半期との成長率の差、同じ四半期の速報値からの改定、予想との差は別の比較です。",
+revision:"速報値から上方改定された2次推計で、12月23日の3次推計で変わり得ます。"}),
+US_RETAIL:indO("2026-11","2026年11月分","2026年11月分（12月16日発表）","前月比",
+[indR("全体","％",indV(0.3,"+0.3％","10月"),indV(0.0,"0.0％","11月"),indFc(0.0,"0.0％"),
+{j:["加速","減速","横ばい"]}),
+indR("コア小売（自動車・ガソリン・建材・外食除く）","％",indV(0.4,"+0.4％","10月"),indV(0.7,"+0.7％","11月"),indFc(0.4,"+0.4％"),
+{j:["加速","減速","横ばい"]}),
+indR("自動車を除く","％",indV(0.6,"+0.6％","10月"),indV(0.0,"0.0％","11月"),indFc(0.4,"+0.4％"),
+{j:["加速","減速","横ばい"]}),
+indR("給油所","％",indV(1.9,"+1.9％","10月"),indV(-5.3,"−5.3％","11月"),IND_FC_UNKNOWN,
+{j:["加速","減速","横ばい"]})],
+{compare:"給油所を除く売上は前月比+0.5％、無店舗小売は+0.9％、自動車・部品は横ばいでした。11月の全体の売上額は7,487億ドルで、季節調整済みの名目金額です。業種別の金額は取得できていないため、寄与度の図は出しません。",
+note:"名目金額のため、ガソリン価格が下がれば、買う量が同じでも給油所の売上額は減ります。物価で調整した実質売上は確認できていません。",
+revision:"10月の全体は+0.3％へ上方修正され、コア小売は+0.6％から+0.4％へ下方修正されました。前回は改定後の値です。"}),
+US_IP:indO("2026-11","2026年11月分","2026年11月分（12月16日発表）","前月比",
+[indR("全体","％",indV(-0.4,"−0.4％","10月"),indV(-0.1,"−0.1％","11月"),IND_FC_UNKNOWN,
+{j:["拡大","鈍化","横ばい"],judge:"減少幅縮小"}),
+indR("製造業","％",indV(0.4,"+0.4％","10月"),indV(-0.2,"−0.2％","11月"),indFc(0.2,"+0.2％"),
+{j:["拡大","鈍化","横ばい"],judge:"減少に転じた"}),
+indR("鉱業","％",indV(-1.5,"−1.5％","10月"),indV(2.1,"+2.1％","11月"),IND_FC_UNKNOWN,
+{j:["拡大","鈍化","横ばい"]}),
+indR("公益事業","％",null,indV(-2.2,"−2.2％","11月"),IND_FC_UNKNOWN,
+{j:["拡大","鈍化","横ばい"]})],
+{note:"水準は102.3（2022年平均=100）で、前年比は+1.8％です。生産が減ることと、増加ペースが鈍ることは別の話です。全体の予想は確認できていません。サービス業を含む経済全体の生産ではありません。",
+revision:"11月分は速報で、10月分は改定後の値です。年次改定で基準年は2022年=100に変わっています。"})
+};
+/* 一覧の一文: 名前＋何を読み取れるか。数値は詳細に置く。 */
+var IND_LIST_DESC={
+VIX:"先30日の株価の振れへの警戒の強さが分かります。",
+SOX:"米国上場の半導体関連株の値動きが、市場全体と比べてどうか分かります。",
+SP500:"米国大型株全体の評価が、前営業日からどう変わったか分かります。",
+NDX:"Nasdaq上場の大型非金融企業群の値動きが、市場全体と比べてどうか分かります。",
+TOPIX:"日本株全体の値動きと、下落や上昇の広がりが分かります。",
+N225:"値がさ株の影響を受けた日本の代表225銘柄の値動きが分かります。",
+MOVE:"米国金利の振れへの警戒が分かります。現在は定義の照合中で値を載せていません。",
+UST2:"近い将来の政策金利の見込みを考える材料になる、2年物の米金利が分かります。",
+UST10:"米国の住宅ローン金利や株式の評価に影響する長期金利の目安です。",
+US_10_2:"米国の長期金利と短期金利の差から、どちらの年限が動いたか分かります。",
+HY_OAS:"低格付け企業が新たに借りる際の上乗せ金利の重さが分かります。",
+USDJPY:"1ドルを買うのに必要な円の額から、円安・円高の向きと水準が分かります。",
+ISM_MFG:"米国製造業で活動が増えている企業の広がりが分かります。",
+ISM_SVC:"米国サービス業で活動が増えている企業の広がりが分かります。",
+SP_PMI_MFG:"対象国の製造業の活動の広がりが分かります。現在は対象国が定まらず値を載せていません。",
+SP_PMI_SVC:"対象国のサービス業の活動の広がりが分かります。現在は対象国が定まらず値を載せていません。",
+TANKAN:"日本の大企業が業況を良いと見るか悪いと見るかの偏りが分かります。",
+WATCH:"身近な景気が3か月前より良くなったか悪くなったかの判断が分かります。",
+US_CPI:"米国の家計が買う財・サービスの価格の動きが分かります。",
+US_CORE_CPI:"食品とエネルギーを除いた米国の物価の基調が分かります。",
+US_PCE:"米国の個人消費に関わる財・サービスの価格の動きが分かります。",
+US_CORE_PCE:"食品とエネルギーを除いた、米国の基調的な物価の動きが分かります。",
+JP_CPI:"日本の家計が買う財・サービスの価格の動きが分かります。",
+JP_CORE_CPI:"生鮮食品を除いた日本の物価の動きが分かります。",
+JP_EXFRESH_ENERGY:"生鮮食品とエネルギーを除いた、日本の基調に近い物価の動きが分かります。",
+JP_CGPI:"企業間で取引される財の価格圧力が、消費者物価へ届く手前で分かります。",
+US_PPI:"米国の生産者が受け取る販売価格の動きが分かります。",
+US_NFP:"米国で働く人の数が前月からどれだけ増減したか分かります。",
+US_UR:"働く意欲のある人のうち、仕事に就けていない人の割合が分かります。",
+US_AHE:"米国の平均的な時間当たり賃金の伸びが分かります。",
+US_GDP:"物価変動を除いた米国の生産の伸びが分かります。",
+US_RETAIL:"米国の家計が買い物や外食に使う金額から、消費の勢いが分かります。",
+US_IP:"米国の製造業・鉱業・公益事業の生産量の動きが分かります。"};
+/* 波及先を引かない理由: 何が分からないかと、どう確かめるかを具体的に示す。 */
+var IND_HOLD={
+SOX:{title:"日本株や半導体の生産量へは、まだつながりません",
+unknown:"米国上場の半導体株の値動きが、日本の半導体株や半導体の生産量・売上にどう届くかは、この指数だけでは分かりません。",
+verify:"日本の半導体株の値動きと、生産量・売上の発表を別に確かめます。"},
+SP500:{title:"指数の上昇から、原因へは逆向きにたどりません",
+unknown:"利益予想が上がったためか、評価に使う金利が下がったためかは、指数の値だけでは分かりません。",
+verify:"利益予想の改定方向と評価金利の動きを分けて確かめます。"},
+NDX:{title:"市場全体への波及は、まだ引けません",
+unknown:"この企業群の値動きが市場全体の利益見通しを変えたのか、金利の振れで評価が動いただけかは分かりません。",
+verify:"S&P500との差と、利益予想・評価金利の動きを確かめます。"},
+TOPIX:{title:"下落の原因へは、まだつながりません",
+unknown:"下落が広かったことは銘柄数で分かりますが、海外株安への連動か、日本企業の利益見通しの悪化かは分かりません。",
+verify:"業種別の寄与と、利益予想の改定方向を確かめます。"},
+N225:{title:"市場全体の下落とは、まだ言い切れません",
+unknown:"寄与の大きい2銘柄が押し上げた分を除くと、市場全体の評価がどれだけ下がったかは、TOPIXと銘柄数で見る必要があります。",
+verify:"TOPIXとの差と、値上がり・値下がり銘柄数を確かめます。"},
+MOVE:{title:"金利の振れへの警戒は、まだ判定しません",
+unknown:"どの期間・どの原資産の系列かが資料間で合わず、測っている対象が定まっていません。",
+verify:"ICEの掲載説明と旧資料の定義を照合し、期間と版を確定します。"},
+UST2:{title:"借入金利へは、そのままつながりません",
+unknown:"2年債利回りのうち、政策金利の予想がどれだけで、期間の上乗せがどれだけかは分かりません。",
+verify:"予想短期金利の成分への付け替えを照合してから、借入金利への届き方を見ます。"},
+US_10_2:{title:"期間の上乗せそのものとは、まだ言えません",
+unknown:"差の拡大が、政策金利の予想の変化によるのか、期間の上乗せの変化によるのかは、年限ごとの内訳なしには分かりません。",
+verify:"10年と2年のそれぞれの変化と、予想短期金利の成分を確かめます。"},
+SP_PMI_MFG:{title:"どの国の製造業か定まるまで、判定しません",
+unknown:"対象国と、速報か確報かが定まらず、比べる相手の値も波及先も決まりません。",
+verify:"対象国と系列の指定を確認してから、値と前回差・予想差を出します。"},
+SP_PMI_SVC:{title:"どの国のサービス業か定まるまで、判定しません",
+unknown:"対象国と調査対象が定まらず、ISMや総合PMIと混同する恐れがあります。",
+verify:"対象国と系列の指定を確認してから、値と前回差・予想差を出します。"},
+US_CPI:{title:"政策金利の見通しへは、総合だけではつながりません",
+unknown:"食品とエネルギーの一時的な動きを除いた基調が、どれだけ鈍っているかは総合だけでは分かりません。",
+verify:"食品とエネルギーを除くコアの伸びが複数月どう動くかを確かめます。"},
+US_PCE:{title:"政策金利の見通しへは、総合だけではつながりません",
+unknown:"CPIと重なる物価情報を二重に数えずに、基調がどう動いているかは総合だけでは分かりません。",
+verify:"食品とエネルギーを除くコアPCEの前月比の持続を確かめます。"},
+JP_CPI:{title:"日銀の判断へは、総合だけではつながりません",
+unknown:"補助金等の政策要因が伸びをどれだけ押し上げたか、その寄与が確認できていません。",
+verify:"生鮮食品を除く系列と、エネルギーを除く系列の向きがそろうかを確かめます。"},
+JP_CGPI:{title:"消費者物価へは、転嫁が確認できるまでつながりません",
+unknown:"企業間価格の上昇が、為替・原材料・国内需給のどれによるものかと、販売価格へ転嫁されるかが分かりません。",
+verify:"上昇の理由の内訳と、消費者物価側で同じ向きの動きが出るかを確かめます。"}};
+/* 解説（IND_DEEP）の対象期。観測の対象期と違う解説は出さない。 */
+var IND_DEEP_PERIOD={};
+Object.keys(IND_OBS).forEach(function(id){IND_DEEP_PERIOD[id]=IND_OBS[id].periodKey});
+function indObsFor(x,override){return override||IND_OBS[x[0]]||null}
+function indDeepFor(x,obs){
+var d=(typeof IND_DEEP!=="undefined")?IND_DEEP[x[0]]:null;
+if(!d||!obs)return null;
+if(IND_DEEP_PERIOD[x[0]]!==obs.periodKey)return null;
+return d}
+function indFmtSigned(v,dec,unit){
+if(v===null||v===undefined||isNaN(v))return "未確認";
+var t=Math.abs(v).toFixed(dec);
+if(parseFloat(t)===0)return t+(unit||"");
+return (v>0?"+":"−")+t+(unit||"")}
+function indNumText(v,unit){
+if(unit==="人")return (v>0?"+":v<0?"−":"")+String(Math.abs(Math.round(v))).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"人";
+if(unit==="bp")return indFmtSigned(v,1,"bp");
+if(unit==="％")return indFmtSigned(v,1,"％");
+return indFmtSigned(v,1,"ポイント")}
+/* 整合の照合: 差・騰落率・予想差が数値同士で合わない行は、差と判断の出力を止める。 */
+function indValidateRow(r){
+var o=r.opt||{},bad=[];
+if(r.prev&&r.cur&&typeof o.diff==="number"){
+var tol=(typeof o.tol==="number")?o.tol:Math.max(0.011,Math.abs(o.diff)*0.002);
+if(Math.abs((r.cur.v-r.prev.v)-o.diff)>tol)bad.push("diff")}
+if(r.prev&&r.cur&&typeof o.pct==="number"&&r.prev.v!==0){
+var pct=(r.cur.v-r.prev.v)/Math.abs(r.prev.v)*100;
+if(Math.abs(pct-o.pct)>0.06)bad.push("pct")}
+if(!r.prev&&typeof o.diff==="number"&&typeof o.pct!=="number")bad.push("diff-without-prev");
+if(r.forecast&&r.forecast.state==="value"&&r.cur&&typeof o.fcDiff==="number"){
+if(Math.abs((r.cur.v-r.forecast.v)-o.fcDiff)>0.011)bad.push("forecast-diff")}
+return bad}
+function indRowJudge(r){
+var o=r.opt||{};
+if(o.judge)return o.judge;
+if(!r.cur)return "保留";
+if(!r.prev){
+if(typeof o.pct==="number")return o.pct>0?(o.j?o.j[0]:"上昇"):o.pct<0?(o.j?o.j[1]:"下落"):"横ばい";
+return "未確認"}
+var d=r.cur.v-r.prev.v,tol=(typeof o.flatTol==="number")?o.flatTol:0;
+if(Math.abs(d)<=tol+1e-9)return o.j?o.j[2]:"横ばい";
+return d>0?(o.j?o.j[0]:"上昇"):(o.j?o.j[1]:"下落")}
+function indForecastRight(r){
+var fc=r.forecast;
+if(!fc||fc.state==="none")return null;
+if(fc.state==="split")return{top:"予想は分かれる "+(fc.t||""),bottom:"予想差は未確認",cls:"even"};
+if(fc.state!=="value"||!r.cur)return{top:"予想 未確認",bottom:"予想差は未確認",cls:"even"};
+var diff=r.cur.v-fc.v;
+var dec=(r.unit==="人")?0:1;
+var diffText=(Math.abs(diff)<0.05&&r.unit!=="人")?"予想通り"
+:(r.unit==="人"?indNumText(diff,"人"):indFmtSigned(diff,dec,"pt")).replace(".0pt","pt")+(diff>0?" 上振れ":" 下振れ");
+return{top:"予想 "+fc.t,bottom:diffText,cls:diff>0.0001?"beat":diff<-0.0001?"miss":"even"}}
+function indRows(x,override){
+var obs=indObsFor(x,override);
+if(!obs)return{basis:"値",rows:[],obs:null,invalid:["no-obs"]};
+var monthly=/月次|四半期/.test(x[4]);
+var invalid=[];
+var rows=obs.rows.map(function(r){
+var bad=indValidateRow(r);
+if(bad.length)invalid.push(r.label+":"+bad.join(","));
+var o=r.opt||{},judge=bad.length?"保留":indRowJudge(r);
+var rightTop,rightBottom,rightCls;
+var fr=indForecastRight(r);
+if(fr&&monthly){rightTop=fr.top;rightBottom=fr.bottom;rightCls=fr.cls}
+else{
+rightTop=obs.basis.indexOf("前観測日")===0?"前観測日比":"前営業日比";
+if(bad.length){rightBottom="照合できないため保留";rightCls="even"}
+else if(o.diffText){rightBottom=o.diffText;
+rightCls=(typeof o.pct==="number"?o.pct:(r.prev&&r.cur?r.cur.v-r.prev.v:0))>0?"beat"
+:(typeof o.pct==="number"?o.pct:(r.prev&&r.cur?r.cur.v-r.prev.v:0))<0?"miss":"even"}
+else if(r.prev&&r.cur){
+var d=r.cur.v-r.prev.v;
+rightBottom=indFmtSigned(d,2,"ポイント")+(typeof o.pct==="number"?"（"+indFmtSigned(o.pct,2,"％")+"）":"");
+rightCls=d>0?"beat":d<0?"miss":"even"}
+else{rightBottom="未確認";rightCls="even"}}
+var scale=Math.max(Math.abs(r.cur?r.cur.v:0),Math.abs(r.prev?r.prev.v:0),
+Math.abs(r.forecast&&r.forecast.state==="value"?r.forecast.v:0),0.1);
+scale*=o.level?1.02:1.15;
+return{label:r.label,judge:judge,
+prevLab:r.prev?r.prev.lab:"前回",prevText:r.prev?r.prev.t:(obs.held?"保留":"未確認"),
+prevVal:r.prev?r.prev.v:null,
+curLab:r.cur?r.cur.lab:"今回",curText:r.cur?r.cur.t:(obs.held?"保留":"未確認"),
+curVal:r.cur?r.cur.v:null,scale:scale,level:!!o.level,
+rightTop:rightTop,rightBottom:rightBottom,rightCls:rightCls,invalid:bad}});
+return{basis:obs.basis,rows:rows,obs:obs,invalid:invalid}}
+/* 米小売の汎用照合: 対象月を固定せず、行の数値と業種金額の合計で確かめる。
+   業種金額が無い月は、確認できた比較だけを残し、古い内訳を混ぜない。 */
+function retailDataValid(data,periodKey){
+if(!data||!data.periodKey||!data.rows||!data.rows.length)return false;
+if(periodKey&&data.periodKey!==periodKey)return false;
+for(var i=0;i<data.rows.length;i++){
+var r=data.rows[i];
+if(indValidateRow(r).length)return false;
+if(!r.cur)return false}
+if(data.industries){
+if(!data.totalPrevAmt||!data.totalCurAmt)return false;
+var sp=0,sc=0;
+for(var j=0;j<data.industries.length;j++){
+var ind=data.industries[j];
+if(typeof ind.prevAmt!=="number"||typeof ind.curAmt!=="number")return false;
+sp+=ind.prevAmt;sc+=ind.curAmt}
+if(sp!==data.totalPrevAmt||sc!==data.totalCurAmt)return false}
 return true}
-function retailInd(id){return RETAIL_OCT.industries.filter(function(v){return v.id===id})[0]}
-function rNum(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
-function rOku(million,dec){var v=million/100,parts=v.toFixed(dec).split(".");
-return rNum(+parts[0])+(dec?"."+parts[1]:"")+"億ドル"}
-function rSigned(v,dec,unit){var t=Math.abs(v).toFixed(dec);if(parseFloat(t)===0)return t+(unit||"");return (v>0?"+":"−")+t+(unit||"")}
-function retailContrib(ind,which){
-var total=RETAIL_OCT.rows[0];
-if(which==="sep")return (ind.sep-ind.aug)/total.amountAug*100;
-return (ind.oct-ind.sep)/total.amountSep*100}
+function retailValid(){
+var x=(typeof indById==="function")?indById("US_RETAIL"):null;
+var obs=x?indObsFor(x):null;
+return retailDataValid(obs,obs?obs.periodKey:null)}
 function retailSearchText(){
 if(!retailValid())return "";
-var non=retailInd("nonstore"),gas=retailInd("gas"),auto=retailInd("auto");
-return " 通販などの無店舗小売 寄与度 無店舗小売"+rSigned(retailContrib(non,"oct"),2)+"ポイント"
-+" 給油所"+rSigned(retailContrib(gas,"oct"),2)+"ポイント 自動車・部品"+rSigned(retailContrib(auto,"oct"),2)+"ポイント"
-+" 自動車と給油所を除く前月比+0.5％ 予想+0.3％ 0.2ポイント上振れ 全体は予想通り鈍化"
-+" 物価で調整した実質売上は8月並みでほぼ横ばい 実質消費は横ばいと見る ガソリン価格 新車販売台数"}
-function retailInfoIcon(){return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'}
-function retailInfoBtn(kind,label){
-return '<button type="button" class="r-info" data-retail-info="'+kind+'" aria-haspopup="dialog" aria-label="'
-+esc(label)+'">'+retailInfoIcon()+"</button>"}
-function retailRowHTML(row){
-var scale=1.1,arrow=row.change==="減速"?"↘":row.change==="加速"?"↗":"→";
-var up=row.diff!=="予想通り";
-var diff=up?"+"+row.diff.replace("ポイント上振れ","pt 上振れ"):row.diff;
-function line(monthLabel,v,active){
-return '<span class="r-line s-'+signCls(parseFloat(v.toFixed(1)))+(active?" active":"")+'"><span>'+monthLabel+'</span>'
-+'<i aria-hidden="true" style="--size:'+Math.max(0,Math.min(100,v/scale*100)).toFixed(1)+'%"></i>'
-+(active?'<strong class="s-'+signCls(parseFloat(v.toFixed(1)))+'">'+rSigned(v,1,"%")+"</strong>":'<span class="s-'+signCls(parseFloat(v.toFixed(1)))+'">'+rSigned(v,1,"%")+"</span>")+"</span>"}
-return '<button type="button" class="r-series" data-retail-row="'+row.id+'" aria-haspopup="dialog" aria-label="'
-+esc(row.label+" 9月"+rSigned(row.sep,1,"％")+"、10月"+rSigned(row.oct,1,"％")+"、"+row.change
-+"、予想"+rSigned(row.forecast,1,"％")+"、"+row.diff+"（押すと説明が開きます）")+'">'
-+'<span class="r-lab">'+esc(row.label)+retailInfoIcon()+"</span>"
-+'<span class="r-speed'+(row.change==="減速"?"":row.change==="加速"?" fast":" even")+'"><span aria-hidden="true">'+arrow+"</span>"+esc(row.change)+"</span>"
-+line("9月",row.sep,false)+line("10月",row.oct,true)
-+'<span class="r-vs'+(row.diff.indexOf("上振れ")>=0?" beat":row.diff.indexOf("下振れ")>=0?" miss":" even")+'"><small>予想 '+signedHTML(rSigned(row.forecast,1,"%"))+"</small><b>"+signedHTML(diff)+"</b></span></button>"}
-function retailCrowInner(name,v,scale,chev){
-var w=Math.abs(v)/scale*50;
-var fill="left:"+(v>=0?50:50-w)+"%;width:"+w+"%";
-var sign=Math.abs(v).toFixed(2)==="0.00"?"zero":v>0?"pos":"neg";
-var cls="s-"+sign;
-return '<span>'+esc(name)+"</span>"
-+'<span class="r-track r-'+sign+'" aria-hidden="true" style="color:var(--'+sign+')"><i style="'+fill+'"></i></span>'
-+'<span class="'+cls+'">'+rSigned(v,2)+"</span>"
-+(chev?'<span aria-hidden="true">›</span>':"")}
-function retailCrowHTML(ind,scale){
-var v=retailContrib(ind,"oct");
-return '<button type="button" class="r-ind" data-retail-ind="'+ind.id+'" aria-haspopup="dialog" aria-label="'
-+esc(ind.name+" 寄与度"+rSigned(v,2,"ポイント")+"（押すと金額と説明が開きます）")+'">'
-+retailCrowInner(ind.name,v,scale,true)+"</button>"}
-function retailDetailHTML(x){
-var total=RETAIL_OCT.rows[0],exBoth=RETAIL_OCT.rows[2];
-var non=retailInd("nonstore"),gas=retailInd("gas"),auto=retailInd("auto");
-var totalInc=total.amountOct-total.amountSep,nonInc=non.oct-non.sep;
-var exInc=exBoth.amountOct-exBoth.amountSep;
-var share=nonInc/exInc*100;
-var trialAuto=((total.amountOct-auto.oct+auto.sep)/total.amountSep-1)*100;
-var trialNon=((total.amountOct-nonInc)/total.amountSep-1)*100;
-var nomSep=(total.amountSep/total.amountAug-1)*100,nomOct=(total.amountOct/total.amountAug-1)*100;
-var real=RETAIL_OCT.real;
-var realSep=(real.sep/real.aug-1)*100,realOct=(real.oct/real.aug-1)*100;
-var realMoM=(real.oct/real.sep-1)*100;
-var autoMoM=(auto.oct/auto.sep-1)*100;
-var unitsMoM=(RETAIL_OCT.evidence.newCarUnitsOct/RETAIL_OCT.evidence.newCarUnitsSep-1)*100;
-var mainIds=["nonstore","gas","auto"];
-var rest=RETAIL_OCT.industries.filter(function(v){return mainIds.indexOf(v.id)<0});
-var restVal=rest.reduce(function(a,v){return a+retailContrib(v,"oct")},0);
-var scale=0;
-RETAIL_OCT.industries.forEach(function(v){scale=Math.max(scale,Math.abs(retailContrib(v,"oct")))});
-scale=Math.max(scale,Math.abs(restVal))*1.13;
-rest.sort(function(a,b){return retailContrib(b,"oct")-retailContrib(a,"oct")});
-function pct(v){return rSigned(v,2,"%")}
-function yOf(v){return (91-66*v).toFixed(1)}
-function pts(a,b){return "16.7,"+yOf(a)+" 50,"+yOf(b)}
-var h='<a class="back" href="#/indicators" data-backprev-check="1">‹ 指標</a>'
-+'<article class="panel"><section class="r-part">'
-+'<div class="r-between"><h1>米小売売上高'+retailInfoBtn("def","対象範囲と定義を開く")+'</h1><small>2026年10月速報<br>11月17日発表時点</small></div>'
- +'<div class="r-call"><h2>10月の米小売は予想通り減速。消費が全般に弱まったとはまだ言えません</h2>'
-+'<p>自動車と給油所を除く売上は、9月も10月も前月比0.5％増えました。</p></div>'
-+'<div class="r-cap"><h2>売上高の前月比</h2><span>10月の予想との差'+retailInfoBtn("forecast","予想との差の読み方を開く")+"</span></div>"
-+RETAIL_OCT.rows.map(retailRowHTML).join("")
-+'<p class="r-view">9月の伸びは上方修正されました。</p>'
-+"</section>";
-h+='<section class="r-part"><h2>10月の増収を支えた業種</h2>'
-+'<p>全体の増収'+rOku(totalInc,2)+'のうち、通販などの無店舗小売が'+rOku(nonInc,2)+'を占めます。残る12業種を合計すると、ほぼ横ばいでした。</p>'
-+'<p>無店舗小売の増加は、消費全体の増加ではなく、実店舗からの購入先の移動でも起きます。</p>'
-+'<div class="r-barhead"><span>10月の寄与度'+retailInfoBtn("contrib","寄与度の読み方を開く")+'</span><span>単位はポイント</span></div>'
-+retailCrowHTML(non,scale)+retailCrowHTML(gas,scale)+retailCrowHTML(auto,scale)
-+'<details class="r-minor"><summary aria-label="ほかの10業種の内訳を開く">ほかの10業種<span>合計 <span class="s-'+signCls(parseFloat(restVal.toFixed(2)))+'">'+rSigned(restVal,2)+'pt</span></span></summary>'
-+rest.map(function(v){return retailCrowHTML(v,scale)}).join("")+"</details>"
-+'<div class="r-reasons"><h3>9月より伸びが鈍った理由</h3>'
-+'<p>ガソリン価格の上昇率は9月の'+RETAIL_OCT.evidence.gasPriceSep.toFixed(1)+'%から10月は'+RETAIL_OCT.evidence.gasPriceOct.toFixed(1)+'%に縮小。値上がりによる給油所の増収効果が弱まったと考えられます。</p>'
-+'<p>自動車・部品店の売上は前月比'+Math.abs(autoMoM).toFixed(1)+'%減り、全体の伸びを'+Math.abs(retailContrib(auto,"oct")).toFixed(2)+'ポイント押し下げました。</p></div>'
-+"</section>";
-h+='<section class="r-part"><h2>物価調整後の売上は8月とほぼ同じ</h2>'
-+'<p>物価の上昇分を除くと、売上は前月より減りました。</p>'
-+'<figure class="r-trend"><figcaption>8月の売上高からの変化（実質は総合CPIで調整した参考値）</figcaption>'
-+'<div class="r-data months"><span></span><span>8月</span><span>9月</span><span>10月</span></div>'
-+'<div class="r-paths"><div class="r-grid" aria-hidden="true"></div>'
-+'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
-+'<polyline points="'+pts(0,nomSep)+" 83.3,"+yOf(nomOct)+'" fill="none" stroke="var(--r-bar)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>'
-+'<polyline points="'+pts(0,realSep)+" 83.3,"+yOf(realOct)+'" fill="none" stroke="var(--r-cold)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'
-+'<i class="r-raw" style="left:16.7%;top:'+yOf(0)+'%"></i><i class="r-raw" style="left:50%;top:'+yOf(nomSep)+'%"></i><i class="r-raw" style="left:83.3%;top:'+yOf(nomOct)+'%"></i>'
-+'<i class="r-real" style="left:16.7%;top:'+yOf(0)+'%"></i><i class="r-real" style="left:50%;top:'+yOf(realSep)+'%"></i><i class="r-real" style="left:83.3%;top:'+yOf(realOct)+'%"></i>'
-+"</div>"
-+'<div class="r-data r-raw"><span>名目</span><span class="s-zero">基準</span><span class="s-'+signCls(parseFloat(nomSep.toFixed(2)))+'">'+pct(nomSep)+'</span><span class="s-'+signCls(parseFloat(nomOct.toFixed(2)))+'">'+pct(nomOct)+"</span></div>"
-+'<div class="r-data r-real"><span>実質</span><span class="s-zero">基準</span><span class="s-'+signCls(parseFloat(realSep.toFixed(2)))+'">'+pct(realSep)+'</span><span class="s-'+signCls(parseFloat(realOct.toFixed(2)))+'">'+pct(realOct)+"</span></div>"
-+"</figure>"
-+'<button type="button" class="r-why" data-retail-info="real" aria-haspopup="dialog">'+retailInfoIcon()+'名目と実質の違い</button>'
- +'<div class="r-take"><h2>次に見るもの</h2>'
-+'<p>11月に無店舗小売を除く売上も増えるかどうかを確認します。</p></div>'
-+'<details class="r-foot"><summary>出典・計算方法・留保</summary>'
-+"<ul>"
-+'<li><a class="ext" href="https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117#page=4" target="_blank" rel="noopener">米国勢調査局 速報CB26-181 ↗</a>（表1・2）</li>'
-+'<li><a class="ext" href="https://www.census.gov/retail/marts_general_faqs.html" target="_blank" rel="noopener">米国勢調査局 FAQ ↗</a>（無店舗小売の範囲）</li>'
-+'<li><a class="ext" href="https://www.cmegroup.com/education/events/econoday/667195" target="_blank" rel="noopener">Econoday ↗</a>（予想と改定）</li>'
-+'<li><a class="ext" href="https://www.bls.gov/news.release/archives/cpi_11102026.htm" target="_blank" rel="noopener">米労働統計局 CPI ↗</a>（価格）</li>'
-+'<li><a class="ext" href="https://fred.stlouisfed.org/series/TOTALSA" target="_blank" rel="noopener">FRED TOTALSA ↗</a>（新車販売台数）</li>'
-+'<li><a class="ext" href="https://fred.stlouisfed.org/series/RRSFS" target="_blank" rel="noopener">FRED RRSFS ↗</a>（実質売上）</li>'
-+"</ul>"
-+"<p>9月は10月発表時点の値です。自動車・給油所を除く9月は、+0.2％から+0.5％へ上方修正されました。速報の誤差は±"+RETAIL_OCT.error.toFixed(1)+"％（90％信頼区間）で、ゼロを含みます。</p>"
-+"<p>実質は名目を総合CPIで調整した参考系列で、買われた個数を直接測ったものではありません。自動車・給油所を除いた増加"+rOku(exInc,2)+"の約"+Math.round(share)+"％が無店舗小売で、その分母は自動車・給油所を除いた増加額です。</p>"
-+"<p>"+RETAIL_OCT.release+"発表。季節調整済みの名目金額で、全体は9月"+rNum(total.amountSep)
-+"百万ドルから10月"+rNum(total.amountOct)+"百万ドルへ増えました。</p>"
-+"<p>予想差は、公表桁（小数1桁）の実績から予想を引いた値です。無店舗だけ9月と同額なら全体は約"+rSigned(trialNon,3,"％")
-+"、自動車・部品だけ同額なら約"+rSigned(trialAuto,2,"％")+"という試算は、対象業種だけ9月と同額とし、他は実績に固定した仮定で、予測ではありません。</p>"
-+"<p>実質売上は総合CPIで調整した参考系列（RRSFS、1982〜84年ドル）で、8月"+rNum(real.aug)+"、9月"
-+rNum(real.sep)+"、10月"+rNum(real.oct)+"です。原典の値は確認できておらず、照合値として使っています。</p>"
-+"<p>後日確認：新車販売台数（TOTALSA）は9月"+RETAIL_OCT.evidence.newCarUnitsSep.toFixed(3)+"百万台、10月"
-+RETAIL_OCT.evidence.newCarUnitsOct.toFixed(3)
-+"百万台です。2026年12月4日更新の掲載値で、11月17日発表時点の値かどうかは未確認のため、本文の判断根拠には使っていません。</p>"
-+"<p>見方は発表時点の解釈で、後日に出た11月の実績は含めていません。</p>"
-+"</details></section></article>";
-return h}
-function retailSheetHTML(topic,title,dl,paras){
-return '<div class="sheet termsheet"><div class="sheethead"><span class="topic">'+esc(topic)+"</span>"
-+'<button type="button" class="ico" data-branch-close aria-label="閉じる">'+atlasIcon("close",20)+"</button></div>"
-+'<h2 id="branchtitle" tabindex="-1">'+esc(title)+"</h2>"
-+(dl?'<dl class="retail-sheetdl">'+dl+"</dl>":"")
-+paras.map(function(t){return '<p class="termdef">'+(t.indexOf("<a ")>=0?t:signedHTML(t))+"</p>"}).join("")+"</div>"}
-function openRetailInfo(kind){
-if(!retailValid())return false;
-var dlg=document.getElementById("branchdlg");if(!dlg)return false;
-var total=RETAIL_OCT.rows[0],gas=retailInd("gas");
-var title,paras;
-if(kind==="def"){title="対象範囲と定義";paras=[
-"対象は小売業と外食の13業種です。医療や住居など、サービス全般は含みません。",
-"季節調整済みの名目金額で、物価の変動を含みます。"
-+'<a class="ext" href="https://www.census.gov/retail/marts/www/timeseries.html" target="_blank" rel="noopener">米国勢調査局の説明 ↗</a>'];}
-else if(kind==="contrib"){title="寄与度の読み方";paras=[
-"寄与度は、各業種の増減額を9月の全体売上（"+rNum(total.amountSep)+"百万ドル）で割って100を掛けた値です。13業種の合計は全体の前月比（丸める前で"
-+rSigned((total.amountOct-total.amountSep)/total.amountSep*100,2,"％")+"）に一致します。",
-"寄与が先月より縮むことと、今月マイナスなのは別の話です。給油所は"
-+rSigned(retailContrib(gas,"sep"),2)+"から"+rSigned(retailContrib(gas,"oct"),2)
-+"へ縮みましたが、今月も押し上げています。"];}
-else if(kind==="forecast"){title="予想との差";paras=[
-"予想差は、公表桁（小数1桁）の実績から予想を引いた値です。"];}
-else if(kind==="real"){title="名目と実質の違い";paras=[
-"実質は名目を総合CPIで調整した参考系列で、買われた個数を直接測ったものではありません。"];}
-else return false;
-dlg.innerHTML=retailSheetHTML("米小売売上高",title,null,paras);
-showSheetDlg(dlg)
-dlg.scrollTop=0;
-var t=dlg.querySelector("#branchtitle");if(t)t.focus();
-return true}
-function openRetailSheet(kind,id){
-if(!retailValid())return false;
-var dlg=document.getElementById("branchdlg");if(!dlg)return false;
-var total=RETAIL_OCT.rows[0],auto=retailInd("auto"),gas=retailInd("gas"),non=retailInd("nonstore");
-var title,dl,paras;
-if(kind==="row"){
-var row=RETAIL_OCT.rows.filter(function(v){return v.id===id})[0];if(!row)return false;
-title=row.label;
-dl="<dt>9月の売上額</dt><dd>"+rOku(row.amountSep,1)+"</dd>"
-+"<dt>10月の売上額</dt><dd>"+rOku(row.amountOct,1)+"</dd>"
-+"<dt>9月の前月比</dt><dd>"+signedHTML(rSigned(row.sep,1,"％"))+"</dd>"
-+"<dt>10月の前月比</dt><dd>"+signedHTML(rSigned(row.oct,1,"％"))+"</dd>"
-+"<dt>10月の市場予想</dt><dd>"+signedHTML(rSigned(row.forecast,1,"％"))+"</dd>"
-+"<dt>実績と予想の差</dt><dd><span class=\"s-"+(row.diff.indexOf("上振れ")>=0?"pos":row.diff.indexOf("下振れ")>=0?"neg":"zero")+"\">"+esc(row.diff)+"</span></dd>";
-if(row.id==="total")paras=[
-"小売業と外食13業種の合計です。物価の変動を含みます。"];
-else if(row.id==="exauto")paras=[
-"自動車・部品は全体の約"+Math.round(auto.sep/total.amountSep*100)
-+"％を占め、台数が動くと全体が振れます。給油所は含みます。"];
-else paras=[
-"価格要因の大きい自動車と給油所を除いた範囲です。残りの商品の物価変動は含みます。"];
-}else{
-var ind=retailInd(id);if(!ind)return false;
-title=ind.id==="nonstore"?"通販などの無店舗小売":ind.name;
-var mom=(ind.oct/ind.sep-1)*100;
-dl="<dt>10月の売上額</dt><dd>"+rOku(ind.oct,1)+"</dd>"
-+"<dt>9月からの増減</dt><dd>"+signedHTML((ind.oct-ind.sep>=0?"+":"−")+rOku(Math.abs(ind.oct-ind.sep),2))+"</dd>"
-+"<dt>10月の前月比</dt><dd>"+signedHTML(rSigned(mom,2,"％"))+"</dd>"
-+"<dt>10月の寄与度</dt><dd>"+signedHTML(rSigned(retailContrib(ind,"oct"),2,"ポイント"))+"</dd>"
-+"<dt>9月の寄与度</dt><dd>"+signedHTML(rSigned(retailContrib(ind,"sep"),2,"ポイント"))+"</dd>";
-paras=[];
-if(ind.id==="nonstore")paras.push(
-"店頭以外で販売する事業者の区分です。ネット通販全体とは範囲が違い、実店舗からの購入先の移動でも増えます。");
-else if(ind.id==="gas"){
-var gasMomSep=(gas.sep/gas.aug-1)*100,gasMomOct=(gas.oct/gas.sep-1)*100;
-paras.push(
-"ガソリン価格は9月"+rSigned(RETAIL_OCT.evidence.gasPriceSep,1,"％")+"から10月"
-+rSigned(RETAIL_OCT.evidence.gasPriceOct,1,"％")+"へ鈍化し、給油所の売上も"+rSigned(gasMomSep,2,"％")
-+"から"+rSigned(gasMomOct,2,"％")+"へ鈍化しました。給油量そのものは分かりません。");}
-else if(ind.id==="auto"){
-var units=(RETAIL_OCT.evidence.newCarUnitsOct/RETAIL_OCT.evidence.newCarUnitsSep-1)*100;
-paras.push(
-"新車価格は"+rSigned(RETAIL_OCT.evidence.newCarPriceOct,1,"％")+"、中古車・トラック価格は"
-+rSigned(RETAIL_OCT.evidence.usedCarPriceOct,1,"％")+"でした。");}
-}
-dlg.innerHTML=retailSheetHTML("米小売売上高",title,dl,paras);
-showSheetDlg(dlg)
-dlg.scrollTop=0;
-var t=dlg.querySelector("#branchtitle");if(t)t.focus();
-return true}
-document.addEventListener("click",function(e){
-if(!e.target.closest)return;
-var info=e.target.closest("[data-retail-info]");
-if(info){openRetailInfo(info.dataset.retailInfo);return}
-var row=e.target.closest("[data-retail-row]");
-if(row){openRetailSheet("row",row.dataset.retailRow);return}
-var ind=e.target.closest("[data-retail-ind]");
-if(ind)openRetailSheet("ind",ind.dataset.retailInd);
-},true);
-function indPct(t){
-if(!t)return null;
-t=String(t).replace(/\d{4}年/g,"").replace(/\d+月/g,"").replace(/\d+日/g,"").replace(/−/g,"-").replace(/,/g,"");
-var m=t.match(/([+-]?\d+(?:\.\d+)?)\s*％/);
-return m?parseFloat(m[1]):null}
-function indShortPeriod(t,fallback){
-var m=String(t||"").match(/第(\d)四半期/);if(m)return "第"+m[1]+"四半期";
-m=String(t||"").match(/(\d+)月/);if(m)return m[1]+"月";
-return fallback}
-function indSigned(v){return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(1)+"％"}
-function indStripDates(t){return String(t||"").replace(/\d{4}年/g,"").replace(/\d+月/g,"").replace(/\d+日/g,"")}
-function indFirstNum(t){var m=indStripDates(t).replace(/−/g,"-").replace(/,/g,"").match(/([+-]?\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):null}
-function indPctAfter(t,kw){var s=String(t||"");if(kw){var i=s.indexOf(kw);if(i<0)return null;s=s.slice(i+kw.length)}return indPct(s)}
-function indSignedUnit(v,dec,unit){if(v===null||v===undefined||isNaN(v))return "未確認";var t=Math.abs(v).toFixed(dec);if(parseFloat(t)===0)return t+(unit||"");return (v>0?"+":"−")+t+(unit||"")}
-function indJudgeCls(w){if(/加速|拡大|改善|上昇/.test(w))return " fast";if(/横ばい|維持|未確認|保留/.test(w))return " even";return ""}
-function indJudgeArrow(w){if(/加速|拡大|改善|上昇/.test(w))return "↗";if(/横ばい|維持/.test(w))return "→";if(/未確認|保留/.test(w))return "—";return "↘"}
+return " 米小売売上高 11月 全体横ばい コア小売+0.7％ 予想+0.4％ 給油所−5.3％ ガソリン価格低下 無店舗小売+0.9％ 10月改定 全体+0.3％ コア+0.4％"}
+/*IND-CORE-END*/
+
+function indJudgeCls(w){
+if(w==="減少幅縮小")return " even";
+if(/加速|拡大|改善|上昇/.test(w))return " fast";
+if(/横ばい|維持|未確認|保留/.test(w))return " even";
+return ""}
+function indJudgeArrow(w){
+if(w==="減少幅縮小")return "↗";
+if(/加速|拡大|改善|上昇/.test(w))return "↗";
+if(/横ばい|維持/.test(w))return "→";
+if(/未確認|保留/.test(w))return "—";
+return "↘"}
 function indRowHTML(r){
 var wide=Math.max(String(r.prevText).length,String(r.curText).length);
 function line(lab,text,val,active){
@@ -13219,115 +13393,37 @@ return '<div class="r-series ind-series'+(r.level?" ind-level":"")+(wide>8?" ind
 +'<span class="r-speed'+indJudgeCls(r.judge)+'"><span aria-hidden="true">'+indJudgeArrow(r.judge)+"</span>"+esc(r.judge)+"</span>"
 +line(r.prevLab,r.prevText,r.prevVal,false)+line(r.curLab,r.curText,r.curVal,true)
 +'<span class="r-vs '+(r.rightCls||"even")+'"><small>'+signedHTML(r.rightTop)+"</small><b>"+signedHTML(r.rightBottom)+"</b></span></div>"}
-function indForecastRight(cur,fc,fcText,ambiguous){
-if(ambiguous)return{top:"予想は分かれる",bottom:"予想差は未確認",cls:"even"};
-if(fc===null||fc===undefined||isNaN(fc))return{top:"予想 未確認",bottom:"予想差は未確認",cls:"even"};
-var diff=Math.round((cur-fc)*10)/10;
-return{top:"予想 "+fcText,
-bottom:diff===0?"予想通り":indSignedUnit(diff,1,"pt ").replace(".0pt","pt")+(diff>0?"上振れ":"下振れ"),
-cls:diff>0?"beat":diff<0?"miss":"even"}}
-function indRows(x){
-var o=x[11];
-if(!o){var heldMonthly=/月次|四半期/.test(x[4]);
-return{basis:"値",derived:false,rows:[{label:x[1],judge:"保留",prevLab:"前回",prevText:"保留",prevVal:null,
-curLab:"今回",curText:"保留",curVal:null,scale:1,level:true,
-rightTop:heldMonthly?"予想 未確認":"前営業日比",
-rightBottom:heldMonthly?"予想差は未確認":"未確認",rightCls:"even"}]}}
-var monthly=/月次|四半期/.test(x[4]);
-var prevLab=indShortPeriod(o[3],"前回"),curLab=indShortPeriod(o[0],"今回");
-if(x[0]==="TANKAN"){
-var fr=indForecastRight(27,26,"+26",false);
-return{basis:"業況判断DI",derived:false,rows:[
-{label:"大企業・製造業",judge:"改善",prevLab:"前回",prevText:"+24",prevVal:24,curLab:"今回",curText:"+27",curVal:27,scale:31,level:false,
-rightTop:fr.top,rightBottom:fr.bottom,rightCls:fr.cls},
-{label:"大企業・非製造業",judge:"改善",prevLab:"前回",prevText:"+35",prevVal:35,curLab:"今回",curText:"+36",curVal:36,scale:41,level:false,
-rightTop:"予想は分かれる",rightBottom:"予想差は未確認",rightCls:"even"}]}}
-if(x[0]==="US_NFP"){
-return{basis:"雇用者数の増減",derived:false,rows:[{label:x[1],judge:"未確認",prevLab:"前回",prevText:"未確認",prevVal:null,
-curLab:curLab,curText:"−6,000人",curVal:-6000,scale:90000,level:false,
-rightTop:"予想 約+90,000人",rightBottom:"予想を下回る",rightCls:"miss"}]}}
-if(monthly&&/前月比/.test(o[1])&&/前年比/.test(o[1])){
-var rows=["前月比","前年比"].map(function(kw){
-var cur=indPctAfter(o[1],kw),prev=indPctAfter(o[3]+" "+o[2],kw),fc=indPctAfter(o[4],kw);
-var fr=indForecastRight(cur,fc,indSignedUnit(fc,1,"%"),/分かれる/.test(o[4]||""));
-var judge=prev===null?"未確認":cur>prev?"拡大":cur<prev?"鈍化":"横ばい";
-return{label:kw,judge:judge,prevLab:prevLab,prevText:indSignedUnit(prev,1,"%"),prevVal:prev,
-curLab:curLab,curText:indSignedUnit(cur,1,"%"),curVal:cur,
-scale:Math.max(Math.abs(cur||0),Math.abs(prev||0),Math.abs(fc||0),0.1)*1.15,level:false,
-rightTop:fr.top,rightBottom:fr.bottom,rightCls:fr.cls}});
-return{basis:"価格の伸び",derived:false,rows:rows}}
-if(monthly){
-var basis=/前年比/.test(o[1])&&!/前月比/.test(o[1])?"前年比":/前期比年率/.test(o[1])?"前期比年率":/前月比/.test(o[1])?"前月比":"値";
-if(basis!=="値"){
-var cur=indPct(o[1]),prev=indPct(o[3]);
-var ambiguous=/分かれる/.test(o[4]||"");
-var fc=ambiguous?null:indPct(o[4]);
-var fr=indForecastRight(cur,fc,indSignedUnit(fc,1,"%"),ambiguous);
-var judge=/鈍化/.test(o[2])?"鈍化":/拡大/.test(o[2])?"拡大":/加速/.test(o[2])?"加速":/横ばい/.test(o[2])?"横ばい"
-:prev===null?"未確認":cur>prev?"拡大":cur<prev?"鈍化":"横ばい";
-return{basis:basis,derived:false,rows:[{label:x[1],judge:judge,prevLab:prevLab,
-prevText:prev===null?"未確認":indSignedUnit(prev,1,"%"),prevVal:prev,
-curLab:curLab,curText:indSignedUnit(cur,1,"%"),curVal:cur,
-scale:Math.max(Math.abs(cur||0),Math.abs(prev||0),Math.abs(fc||0),0.1)*1.15,level:false,
-rightTop:fr.top,rightBottom:fr.bottom,rightCls:fr.cls}]}}
-var curN=indFirstNum(o[1]),prevN=indFirstNum(o[3]),fcN=/未確認|分かれる/.test(o[4]||"")?null:indFirstNum(o[4]);
-var unit=/％/.test(o[1])?"％":"";
-var fr2=indForecastRight(curN,fcN,fcN===null?"":fcN.toFixed(1)+unit,false);
-var judge2=prevN===null?"未確認":Math.abs(curN-prevN)<=0.1?"ほぼ横ばい":curN>prevN?"上昇":"低下";
-return{basis:"値",derived:false,rows:[{label:x[1],judge:judge2,prevLab:prevLab,
-prevText:prevN===null?"未確認":prevN.toFixed(1)+unit,prevVal:prevN,
-curLab:curLab,curText:curN===null?"未確認":curN.toFixed(1)+unit,curVal:curN,
-scale:Math.max(Math.abs(curN||0),Math.abs(prevN||0),Math.abs(fcN||0),0.1)*1.02,level:true,
-rightTop:fr2.top,rightBottom:fr2.bottom,rightCls:fr2.cls}]}}
-var knownPrev={VIX:["24.60",24.60,1],SOX:["8,886.08",8886.08,0],SP500:["6,984.58",6984.58,1],
-NDX:["25,951.63",25951.63,0],TOPIX:["3,815.36",3815.36,1],N225:["58,683円56銭",58683.56,1],
-UST2:["4.72％",4.72,0],UST10:["4.8588％",4.8588,1],US_10_2:["+14bp",14,0],HY_OAS:["3.80％",3.80,0]};
-var kp=knownPrev[x[0]];
-var curText=x[0]==="US_10_2"?"+17bp":o[1];
-var curVal=indFirstNum(curText);
-var diffText="未確認",dm=String(o[2]||"").match(/（([+−\-±][^）]+)）/);
-if(x[0]==="VIX")diffText="+0.79ポイント";
-else if(dm)diffText=dm[1];
-else if(/bp/.test(o[2]||"")){var bm=String(o[2]).match(/([+−\-±]\d+(?:\.\d+)?bp)/);if(bm)diffText=bm[1]}
-else if(x[0]==="HY_OAS")diffText="+0.05ポイント";
-else if(x[0]==="US_10_2")diffText="+3bp";
-var sign=signClsText(o[2]);
-var judge3=x[0]==="US_10_2"?"拡大":sign==="pos"?"上昇":sign==="neg"?"下落":"未確認";
-return{basis:"値",derived:!!(kp&&kp[2]),rows:[{label:x[1],judge:judge3,prevLab:"前回",
-prevText:kp?kp[0]:"未確認",prevVal:kp?kp[1]:null,
-curLab:"今回",curText:curText,curVal:curVal,
-scale:Math.max(Math.abs(curVal||0),Math.abs(kp?kp[1]:0),0.1)*1.02,
-level:x[0]!=="US_10_2",
-rightTop:"前営業日比",rightBottom:diffText,
-rightCls:sign==="pos"?"beat":sign==="neg"?"miss":"even"}]}}
 function indicatorPage(id){
 var x=indById(id);
 if(!x)return '<div class="single">'+notFoundHTML("#/indicators","指標一覧")+"</div>";
-if(x[0]==="US_RETAIL"&&retailValid())return '<div class="retail-ed">'+retailDetailHTML(x)+"</div>";
-var o=x[11],m=IND_MAP[x[0]]||{};
-var deep=(typeof IND_DEEP!=="undefined")?IND_DEEP[x[0]]:null;
-var concl=indAns(x),head=deep?deep[0]:firstSentence(concl),rest=deep?(deep[1]+deep[2]):concl.slice(head.length);
-if(!deep&&head.length>30){var ci=head.indexOf("、",12);if(ci>0){rest=head.slice(ci+1)+rest;head=head.slice(0,ci)}}
-var fig=indRows(x);
-var view=fig.rows.map(function(r){
-if(r.curText==="未確認"||r.curText==="保留")return r.label+"の値は"+r.curText+"です";
-if(r.prevText==="未確認")return "今回は"+r.curText+"で、前回との差は未確認です";
-return r.prevLab+"の"+r.prevText+"から"+r.curLab+"は"+r.curText+"へ"+(r.judge==="上昇"?"上がり":r.judge==="低下"||r.judge==="下落"?"下がり":r.judge+"し")+"、"+r.rightBottom+"です";
-}).join("。")+"。";
-if(!o)view=firstSentence(x[12]||m.key||"");
+var o=x[11],m=IND_MAP[x[0]]||{},obs=indObsFor(x);
+var fig=indRows(x),deep=fig.invalid.length?null:indDeepFor(x,obs);
+var hold=(typeof IND_HOLD!=="undefined")?IND_HOLD[x[0]]:null;
+var head,basis;
+if(deep){head=deep[0];basis=deep[1]}
+else if(fig.invalid.length){head="数値の照合ができないため、判断は保留します";
+basis="確認できた値だけを図に示し、差と解説は出しません。"}
+else if(obs&&obs.held){head=hold?hold.title:"値は保留しています";basis=obs.held}
+else{head=o?firstSentence(o[5]):"値は保留しています";
+basis="対象期に合う解説が確認できていないため、確認できた事実だけを示します。"}
 var branches=(CONTENT_BRANCHES["indicator:"+x[0]]||{}).branches||[];
 var h='<div class="retail-ed">'
 +'<a class="back" href="#/indicators" data-backprev-check="1">‹ 指標</a>'
 +'<article class="panel"><section class="r-part">'
-+'<div class="r-between"><h1>'+esc(x[1])+'</h1><small>'+esc(o?o[0]:"保留")+"</small></div>"
++'<div class="r-between"><h1>'+esc(x[1])+'</h1><small>'+esc(obs?obs.period:"保留")
++(obs&&obs.at?'<br>'+esc(obs.at):"")+"</small></div>"
 +'<div class="r-call"><h2>'+esc(head.replace(/。$/,""))+"</h2>"
-+(rest?"<p>"+esc(rest)+"</p>":"")+"</div>"
-+'<div class="r-cap"><h2>'+esc(fig.basis)+'</h2><span>'+esc(/月次|四半期/.test(x[4])?"予想との差":"前営業日比")+"</span></div>"
-+fig.rows.map(indRowHTML).join("")
++(basis?"<p>"+esc(basis)+"</p>":"")+"</div>"
++(obs&&obs.held?"":'<div class="r-cap"><h2>'+esc(fig.basis)+'</h2><span>'
++esc(/月次|四半期/.test(x[4])?"予想との差":"前営業日比")+"</span></div>"
++fig.rows.map(indRowHTML).join(""))
++(obs&&obs.compare?'<p class="r-view">'+esc(obs.compare)+"</p>":"")
 +"</section>";
-var s2head=m.state==="A"&&m.dest?m.dest+"へのつながり":m.state==="C"?"保留の理由":"波及先は未確定";
-h+='<section class="r-part"><h2>'+esc(s2head)+"</h2>"
-+branches.map(function(b,i){
+var s2head=hold?hold.title:(m.dest?m.dest+"へのつながり":"つながり");
+h+='<section class="r-part"><h2>'+esc(s2head)+"</h2>";
+if(hold)h+="<p>"+esc(hold.unknown)+esc(hold.verify)+"</p>";
+else if(m.key)h+="<p>"+esc(m.key)+(m.cond?" "+esc(m.cond):"")+"</p>";
+h+=branches.map(function(b,i){
 return '<button type="button" class="r-ind ind-branchrow" data-content-branch="indicator:'+esc(x[0])
 +'" data-branch-idx="'+i+'" aria-haspopup="dialog" aria-label="'
 +esc(b.label+" "+b.value+"（押すと説明が開きます）")+'">'
@@ -13337,7 +13433,7 @@ return '<button type="button" class="r-ind ind-branchrow" data-content-branch="i
 if(x[0]==="US_PPI")h+='<details class="r-minor"><summary id="ppi-calc">企業の材料費の試算</summary>'
 +ppiCalcHTML().replace(' id="ppi-calc"',"")+"</details>";
 h+="</section>";
-var nextText=deep?deep[7]:(branches[1]&&branches[1].next?branches[1].next.replace(/^次に見るのは[、は]?/,""):"");
+var nextText=deep?deep[2]:(hold?hold.verify:"");
 h+='<section class="r-part"><div class="r-take" style="margin-top:0"><h2>次に見るもの</h2>'
 +(nextText?"<p>"+esc(nextText)+"</p>":"")+"</div>";
 if(m.state!=="C"&&branches[1]){
@@ -13348,14 +13444,15 @@ h+='<p><button type="button" class="ind-maplink" '
 var relNews=indRelatedNewsHTML(x);
 if(relNews)h+='<div class="ind-newslink">'+relNews+"</div>";
 h+='<details class="r-foot"><summary>出典・計算方法・留保</summary>';
-if(o){
-h+="<p>"+esc(o[0]+"　"+o[1]+(o[2]?"　"+o[2]:"")+(o[3]?"　前回："+o[3]:"")+(o[4]?"　予想："+o[4]:""))+"</p>";
-}else if(x[12])h+="<p>"+esc(x[12])+"</p>";
+if(obs)h+="<p>対象期間："+esc(obs.period)+"　観測："+esc(obs.at)+"　比較基準："+esc(obs.basis)+"</p>";
+if(o)h+="<p>"+esc(o[0]+"　"+o[1]+(o[2]?"　"+o[2]:"")+(o[3]?"　前回："+o[3]:"")+(o[4]?"　予想："+o[4]:""))+"</p>";
+else if(x[12])h+="<p>"+esc(x[12])+"</p>";
 h+="<ul>"
 +(o?'<li><a class="ext" href="'+esc(o[7])+'" target="_blank" rel="noopener">'+esc(o[6])+" ↗</a></li>":"")
 +'<li><a class="ext" href="'+esc(x[10])+'" target="_blank" rel="noopener">定義を確認する ↗</a></li>'
 +"</ul>";
-if(o&&fig.derived)h+="<p>前回の値は、今回の値と前営業日比から計算しています。</p>";
+if(obs&&obs.revision)h+="<p>改定："+esc(obs.revision)+"</p>";
+if(obs&&obs.note)h+="<p>"+esc(obs.note)+"</p>";
 if(o&&o[8])h+="<p>"+esc(o[8])+"</p>";
 h+="<p>定義："+esc(x[5])+"</p><p>読み方："+esc(x[6])+"</p>";
 if(m.band&&o)h+="<p>"+esc(m.band)+"</p>";
@@ -13364,64 +13461,64 @@ return h}
 /* 接続判定（監査A）: A=条件明示で既存関係から枝を引ける18件、B=枝を引かず理由を示す13件、C=保留2件。
    relsは原図の既存関係IDのみ。新しい関係・影響の大きさ・確率は作らない。 */
 var IND_MAP={
-VIX:{state:"A",dest:"株価指数",value:"向きは条件次第",rels:["core_r23","core_r24"],
+VIX:{state:"A",dest:"株価指数",value:"上乗せ上昇なら評価は下押し",rels:["core_r23","core_r24"],
 key:"VIXの上昇だけでは、株価の下落は決まりません。",
 reason:"投資家が株式に求めるリスクの上乗せが上がると、同じ利益期待に対する評価は下がる側に寄ります。VIXは予想変動率で上乗せそのものではないため、利益期待と無リスク金利の寄与を分けて初めて、評価への向きが言えます。",
 cond:"利益予想が同時に上がれば、株価への向きはその大小で決まります。",
 chips:["株式投資に求めるリスクの上乗せ","対象企業群の株式評価","株価指数"]},
-SOX:{state:"B",dest:"波及先は未確定",value:"未確定",
+SOX:{state:"B",dest:"日本株・生産量への接続",value:"根拠不足で保留",
 key:"入口から出る関係は日経平均・TOPIXの騰落率への換算だけで、市場への影響の枝は材料にありません。",
 band:"半導体株指数から市場への枝は、材料にありません。",
 reason:"SOXが示すのは米国上場の半導体関連株の価格動向で、日本の半導体株全体の動きや、生産量・売上とは対象が違います。対象が違うものをそのままつなぐと、価格の動きを実体の変化と取り違えます。",
 cond:"生産量や売上、日本の半導体株との連動が別に確認できれば、接続の検討が進みます。",
-chips:["SOX（PHLX半導体指数）","構成・加重方法を指定した株価指数","波及先は未確定"]},
-SP500:{state:"B",dest:"波及先は未確定",value:"未確定",
-key:"株価指数は評価の着地点で、指数の変化から原因へ逆向きにたどる関係は材料にありません。",
+chips:["SOX（PHLX半導体指数）","構成・加重方法を指定した株価指数","接続は保留"]},
+SP500:{state:"B",dest:"上昇の原因への逆向きの接続",value:"根拠不足で保留",
+key:"株価指数は評価の着地点で、指数が上がったこと自体は原因を示しません。半導体株主導の反発でしたが、全面高とは言えません。",
 band:"株価指数は評価の着地点です。指数の変化から原因へ逆向きにたどる関係は、材料にありません。",
-reason:"利益期待と評価金利を受けて付いた価格の集計が指数であり、指数が下がったこと自体は原因を示しません。原因の特定は、利益予想と評価金利の確認へ進みます。",
+reason:"利益期待と評価金利を受けて付いた価格の集計が指数であり、指数が上がったこと自体は原因を示しません。原因の特定は、利益予想と評価金利の確認へ進みます。",
 cond:"利益予想の下げと評価金利の上昇のどちらが主かで、次に見るものが変わります。",
-chips:["S&P500","構成・加重方法を指定した株価指数","波及先は未確定"]},
-NDX:{state:"B",dest:"波及先は未確定",value:"未確定",
+chips:["S&P500","構成・加重方法を指定した株価指数","接続は保留"]},
+NDX:{state:"B",dest:"市場全体への波及",value:"根拠不足で保留",
 key:"市場への波及の枝は、材料にありません。",
 band:"指数自体が着地点で、市場への波及の枝は材料にありません。",
 reason:"指数は利益期待と評価金利が集まった先の値です。変化の理由は、利益予想と評価金利に分けて確認します。",
 cond:"利益予想の変化が主か、金利の変化が主かで、次に見るものが変わります。",
-chips:["Nasdaq100","構成・加重方法を指定した株価指数","波及先は未確定"]},
-TOPIX:{state:"B",dest:"波及先は未確定",value:"未確定",
+chips:["Nasdaq100","構成・加重方法を指定した株価指数","接続は保留"]},
+TOPIX:{state:"B",dest:"下落の原因への接続",value:"根拠不足で保留",
 key:"出ていく関係は騰落率への換算だけで、市場への影響の枝ではありません。",
 band:"出ていく関係は騰落率への換算だけで、市場への影響の枝ではありません。",
 reason:"TOPIXは市場全体の価格動向を測る着地点の値で、読み方は日経平均との比較にあります。差が大きいときは、値がさ株の寄与と市場全体の動きを分けます。",
-cond:"構成銘柄の寄与が確認できれば、下落の広がりの読みが変わります。",
-chips:["TOPIX","構成・加重方法を指定した株価指数","波及先は未確定"]},
-N225:{state:"B",dest:"波及先は未確定",value:"未確定",
+cond:"値下がり銘柄は東証プライムの75％を占めました。次に値上がり銘柄も増えれば、下落は一時的な連動だったと読み替えます。",
+chips:["TOPIX","構成・加重方法を指定した株価指数","接続は保留"]},
+N225:{state:"B",dest:"市場全体への接続",value:"寄与の偏りを確認",
 key:"出ていく関係は騰落率換算とTOPIXとの差の比較だけで、影響の枝ではありません。",
 band:"出ていく関係は騰落率換算とTOPIXとの差の比較だけで、影響の枝ではありません。",
 reason:"値がさ株の影響を受ける指数のため、TOPIXとの差で市場全体の動きと分けます。指数の動き自体を市場への影響としてつなぐ関係は、材料にありません。",
-cond:"寄与の大きい銘柄が確認できれば、指数の動きの読みが変わります。",
-chips:["日経平均株価","構成・加重方法を指定した株価指数","波及先は未確定"]},
-MOVE:{state:"C",dest:"波及先は保留中",value:"保留中",
+cond:"ソフトバンクグループと東京エレクトロンの2銘柄で約355円押し上げました。次に値上がり銘柄も増えれば、全体の戻りと読み替えます。",
+chips:["日経平均株価","構成・加重方法を指定した株価指数","接続は保留"]},
+MOVE:{state:"C",dest:"金利の振れへの警戒",value:"定義の照合中",
 key:"定義の照合が終わるまで、この指標から金利の向きは判定しません。金利変動への警戒を示す材料であり、金利が上がるか下がるかは示しません。",
 band:"定義の照合が終わるまで、経路は起動しません。",
 reason:"ICE掲載説明と旧DBの原資産表現の整合が済むまで、期間の上乗せへの接続は検討できません。",
 cond:"照合が終わるまでは、全体図への接続も出しません。",
 chips:["MOVE","長期間の金利リスク等への上乗せ","保留中"]},
-UST2:{state:"B",dest:"波及先は未確定",value:"未確定",
+UST2:{state:"B",dest:"借入金利への接続",value:"成分の照合待ち",
 key:"短期金融市場の金利から借入金利への関係をそのまま使うと、対象がずれます。",
 band:"2年利回りは政策経路の予想と上乗せを含む値で、短期金融市場の金利そのものではありません。入口の付け替えは研究側の照合待ちです。",
 reason:"2年利回りは政策経路の予想と期間の上乗せを含む値で、短期金融市場の金利そのものではありません。借入金利への伝わり方は契約の形で分けて見る必要があり、入口の付け替えは研究側の照合待ちです。",
 cond:"予想短期金利成分への付け替えが照合できれば、枝の引き方が変わります。",
-chips:["米国2年国債利回り","短期金融市場の金利","波及先は未確定"]},
-UST10:{state:"A",dest:"株式評価",value:"向きは条件次第",rels:["core_r20","core_r21","core_r24","core_r11","core_r13"],
+chips:["米国2年国債利回り","短期金融市場の金利","接続は保留"]},
+UST10:{state:"A",dest:"株式評価",value:"評価金利上昇なら下押し",rels:["core_r20","core_r21","core_r24","core_r11","core_r13"],
 key:"10年金利の上昇だけでは、株価の向きは決まりません。",
 reason:"投資家が将来の利益を評価に使う金利が上がると、同じ利益期待に対する評価は下がる側に寄ります。10年金利だけで全期間の割引率は決まらず、長い借入の条件へも、満期と信用差、担保条件で伝わり方は変わります。",
 cond:"利益期待の増加が評価金利の上昇を上回れば、株価への向きは逆になります。",
 chips:["対象国の10年国債利回り","株式評価に使う金利","対象企業群の株式評価","株価指数"]},
-US_10_2:{state:"B",dest:"波及先は未確定",value:"未確定",
+US_10_2:{state:"B",dest:"期間の上乗せへの接続",value:"内訳の確認待ち",
 key:"10年と2年の差は傾きであり、期間プレミアムそのものではありません。",
 band:"10年と2年の差は傾きであり、期間プレミアムそのものではありません。どちらの年限が動いたかを分けるまで、期間の上乗せの図は出しません。",
 reason:"年限を分けずに期間の上乗せへ入れると、2年側の動きである政策経路の見直しを、上乗せの話に取り違えます。2年側が動いた場合は政策経路の見直し、10年側が動いた場合は期間の上乗せを疑います。",
 cond:"10年と2年のそれぞれの変化が確認できれば、読み分けが進みます。",
-chips:["米10年－2年金利差","長期間の金利リスク等への上乗せ","波及先は未確定"]},
+chips:["米10年－2年金利差","長期間の金利リスク等への上乗せ","接続は保留"]},
 HY_OAS:{state:"A",dest:"借入金利",value:"広がれば上昇",rels:["core_r12","core_r13"],
 key:"低格付け社債の上乗せが広がれば、同じ借手群が新たに借りる際の金利は上がりやすくなります。",
 reason:"貸し手が対象債券群に求める信用等の上乗せが、借り手の調達金利に加わる関係です。個別企業の借入金利と同一ではありません。",
@@ -13433,72 +13530,72 @@ key:"どちらが大きいかは企業ごとに逆であり、ヘッジの有無
 reason:"ドルで受け取る企業の円換算額は増え、ドルで支払う企業の円での支払いは増えます。輸入費用の枝は、価格が未固定でヘッジされていない分に限ります。",
 cond:"ヘッジ済みや円建ての契約では、円換算額はこの理由では動きません。",
 chips:["為替レート","外貨取引の利益寄与","営業利益","利益予想"]},
-ISM_MFG:{state:"A",dest:"利益期待",value:"向きは条件次第",path:"core_loop_research::equity_macro_expected_profit_index",
+ISM_MFG:{state:"A",dest:"利益期待",value:"拡大が続けば売上環境を支える",path:"core_loop_research::equity_macro_expected_profit_index",
 rels:["core_r36","core_r85","core_r76","core_r77"],
 key:"製造業の活動が拡大側を続ける間は、対象企業の売上環境を支える材料になります。",
 reason:"新規受注や生産が増える企業が多い状態では、対象企業が売る数量が増えやすくなります。指数の水準（50の上下）は拡大か縮小か、前回差は加速か減速かを示します。",
 cond:"賃金や資源費の上昇が売上の伸びを相殺すれば、利益への向きは逆になります。対象企業の販売数量・単価・費用が照合できない場合は、その企業にそのまま当てはめません。",
 chips:["需要・生産と供給余力の関係","将来利益・配当への期待","指数の予想水準"]},
-ISM_SVC:{state:"A",dest:"利益期待",value:"向きは条件次第",path:"core_loop_research::equity_macro_expected_profit_index",
+ISM_SVC:{state:"A",dest:"利益期待",value:"拡大が続けば売上環境を支える",path:"core_loop_research::equity_macro_expected_profit_index",
 rels:["core_r36","core_r85","core_r76","core_r77"],
 key:"サービス業の拡大が続く間は、対象企業の売上を支える材料になります。",
 reason:"活動や受注が増える企業が多い状態では、対象企業が提供するサービスの量が増えやすくなります。50の上下は拡大か縮小か、前回差は加速か減速かを示します。",
 cond:"賃金や資源費の上昇が売上の伸びを上回れば、利益期待は支えられません。対象企業の売上と採算が改善するかどうかが条件です。",
 chips:["需要・生産と供給余力の関係","将来利益・配当への期待","指数の予想水準"]},
-SP_PMI_MFG:{state:"B",dest:"波及先は未確定",value:"未確定",
+SP_PMI_MFG:{state:"B",dest:"対象国の製造業への接続",value:"対象国が未指定",
 key:"対象国が定まるまで、値も市場の見通しも載せません。ISMとは別の調査です。",
 band:"国を指定しないと値も読みも確定しません。対象国なしに枝を使うと、主体が定まりません。",
 reason:"国が定まらなければ、活動が増減している主体がどの国の製造業企業なのか分からず、波及先の企業や市場を特定できないからです。",
 cond:"対象国と系列が定まれば、波及先の読み方が決まります。",
-chips:["S&P Global製造業PMI","需要・生産と供給余力の関係","波及先は未確定"]},
-SP_PMI_SVC:{state:"B",dest:"波及先は未確定",value:"未確定",
+chips:["S&P Global製造業PMI","需要・生産と供給余力の関係","接続は保留"]},
+SP_PMI_SVC:{state:"B",dest:"対象国のサービス業への接続",value:"対象国が未指定",
 key:"対象国が定まるまで、値も市場の見通しも載せません。サービス業活動指数と総合PMIも別の系列です。",
 band:"国を指定しないと値も読みも確定しません。サービス業活動指数と総合PMIは別の系列です。",
 reason:"国が定まらなければ、活動が増減している主体がどの国のサービス業企業なのか分からず、波及先の企業や市場を特定できないからです。",
 cond:"対象国と系列が定まれば、波及先の読み方が決まります。",
-chips:["S&P Globalサービス業活動指数","需要・生産と供給余力の関係","波及先は未確定"]},
-TANKAN:{state:"A",dest:"利益期待",value:"向きは条件次第",
+chips:["S&P Globalサービス業活動指数","需要・生産と供給余力の関係","接続は保留"]},
+TANKAN:{state:"A",dest:"利益期待",value:"業況の良さが続けば支える",
 rels:["core_r36","core_r85","core_r76","core_r77","core_r02"],
 key:"業況が良いと答える企業が多い状態は、対象企業の売上環境を支える材料になります。",
 reason:"取引先や自社の業況を良いと見る企業が多い間は、受注や販売の環境が悪化していないと読みやすくなります。ただしDIは水準の判断であり、利益の伸び率そのものではありません。",
 cond:"費用の上昇が相殺すれば、利益への向きは逆になります。規模・業種が対象企業と合わない場合は、そのまま当てはめません。",
 chips:["需要・生産と供給余力の関係","将来利益・配当への期待","指数の予想水準"]},
-WATCH:{state:"A",dest:"利益期待",value:"向きは条件次第",
+WATCH:{state:"A",dest:"利益期待",value:"50未満では支えにならない",
 rels:["core_r36","core_r85","core_r76","core_r77"],
 key:"現状判断が50を下回って低下している間は、家計に近い業種の売上環境を支える材料にはなりません。",
 reason:"身近な景気が3か月前からどう変わったかを聞く調査で、悪化と答える側が優勢だからです。企業全体の活動とは対象が違うため、波及は家計に近い業種に限って読みます。",
 cond:"50を下回る間の上昇は、悪化の勢いが弱まった読みにとどまります。50を上回って初めて、改善が優勢になったと読みます。",
 chips:["需要・生産と供給余力の関係","将来利益・配当への期待","指数の予想水準"]},
-US_CPI:{state:"B",dest:"波及先は未確定",value:"未確定",
+US_CPI:{state:"B",dest:"政策金利見通しへの接続",value:"コアの持続を確認",
 key:"政策への読みは、総合ではなく食品とエネルギーを除くコアの持続性で決まります。",
 band:"総合単独から政策判断への直接の関係は、材料にありません。基調の判断はコア側の枝であり、総合単独で政策の枝を引くと入口を取り違えます。",
 reason:"総合は食品とエネルギーの一時的な値動きで大きく振れるため、その低下だけでは中銀が基調の物価圧力が弱まったと判断する材料になりにくいからです。総合単独から政策判断への直接の関係は材料にありません。",
 cond:"コアの持続性が確認できれば、政策への読みはコア側の枝で進みます。",
-chips:["米CPI総合","比較時点を固定した総合物価上昇率","波及先は未確定"]},
-US_CORE_CPI:{state:"A",dest:"政策金利見通し",value:"条件は未確認",path:"core_loop_research::forecast_inflation_policy_level",
+chips:["米CPI総合","比較時点を固定した総合物価上昇率","接続は保留"]},
+US_CORE_CPI:{state:"A",dest:"政策金利見通し",value:"鈍化が続けば緩和寄り",path:"core_loop_research::forecast_inflation_policy_level",
 rels:["core_r01","core_r03","core_r37","core_r07","core_r08"],
 key:"コアの伸びの鈍化が複数月続く場合に限り、政策金利見通しを緩和寄りに見直す材料になります。",
 reason:"基調の物価圧力が弱まっていると市場が受け止めれば、市場が見込む政策経路が緩和寄りに寄るからです。単月の値では、その受け止めはまだ起きていません。",
 cond:"持続性、市場がまだ織り込んでいないこと、中銀の反応条件の3つが確認できるまでは、見直しは条件付きのままです。",
 chips:["基調的な物価圧力と持続性","市場が見込む政策経路","10年国債利回り"]},
-US_PCE:{state:"B",dest:"波及先は未確定",value:"未確定",
+US_PCE:{state:"B",dest:"政策金利見通しへの接続",value:"コアの持続を確認",
 key:"総合単独では政策への波及先を引かず、基調の読みはコア側で進めます。",
 band:"総合単独の政策枝は材料になく、CPIと同じ物価情報を重ねて数えません。",
 reason:"CPIとは対象と重みが違うため、CPIとPCEの一致を独立した二つの証拠として数えると、同じ物価情報を重ねて数えることになるからです。総合単独の政策枝は材料にありません。",
 cond:"コアの持続性が確認できれば、読み分けが進みます。",
-chips:["米PCE価格指数","比較時点を固定した総合物価上昇率","波及先は未確定"]},
+chips:["米PCE価格指数","比較時点を固定した総合物価上昇率","接続は保留"]},
 US_CORE_PCE:{state:"A",dest:"政策金利見通し",value:"持続性を見る",path:"core_loop_research::forecast_inflation_policy_level",
 rels:["core_r01","core_r03","core_r37"],
 key:"食品とエネルギーを除く価格の伸びが続く間は、政策金利見通しを緩和寄りに見直す材料にはなりません。",
 reason:"基調の物価圧力が弱まっていない間は、中銀が政策を緩める判断材料がそろわないからです。前月比の伸びが横ばいで続いていることが、その根拠です。",
 cond:"伸びの鈍化が複数月続けば、見通しの読みが変わります。CPI側と重なる物価情報を独立した証拠として重ねて数えないことが条件です。",
 chips:["基調的な物価圧力と持続性","中銀の判断","政策金利の決定"]},
-JP_CPI:{state:"B",dest:"波及先は未確定",value:"未確定",
+JP_CPI:{state:"B",dest:"日銀の判断への接続",value:"政策要因の寄与が未確認",
 key:"総合単独では基調の読みにせず、政策要因の分を分けてから読みます。",
 band:"補助金等で一時的に下がった総合と基調の鈍化を分けることが条件です。分離なしに政策の枝は引けません。",
 reason:"補助金等の政策で一時的に下がった分が総合に混ざるため、その低下を基調の鈍化と取り違えると、中銀の判断材料を誤って読むからです。全国値と東京都区部値は対象も違います。",
 cond:"政策要因の寄与が基調・賃金・期待と区別できれば、中銀の判断への接続が進みます。",
-chips:["日本CPI総合","比較時点を固定した総合物価上昇率","波及先は未確定"]},
+chips:["日本CPI総合","比較時点を固定した総合物価上昇率","接続は保留"]},
 JP_CORE_CPI:{state:"A",dest:"政策金利見通し",value:"材料は残る",path:"core_loop_research::scbri_boj_policy_component",
 rels:["core_r01","core_r03"],
 key:"生鮮食品を除く価格の伸びが続く間は、日銀が次の利上げを検討する材料が残ります。",
@@ -13511,12 +13608,12 @@ key:"生鮮食品とエネルギーを除く価格の伸びが鈍る間は、基
 reason:"政策要因や一時要因の影響を受けにくい品目だけを見ても伸びが鈍っているため、基調の強まりを裏付ける動きになっていないからです。",
 cond:"除いた品目の寄与が主で総合との差が大きい場合は、基調の読みが変わります。総合や生鮮食品除く系列との差で構成を確認することが条件です。",
 chips:["基調的な物価圧力と持続性","中銀の判断","政策金利の決定"]},
-JP_CGPI:{state:"B",dest:"波及先は未確定",value:"未確定",
+JP_CGPI:{state:"B",dest:"消費者物価への接続",value:"転嫁の確認待ち",
 key:"企業間の価格上昇は、企業が販売価格へ転嫁するまでは消費者物価へ届きません。",
 band:"国内企業物価指数は輸入投入費用そのものではなく、上昇の理由を分解するまで入口の枝は使いません。",
 reason:"国内企業物価指数は企業間で取引される財の価格であり、家計が買う価格ではないからです。為替・原材料・国内需給のどれが上昇の理由かを分けずに使うと、国内要因の上昇を輸入費の話に取り違えます。",
 cond:"上昇の理由が輸入要因と分けられ、企業が転嫁を進めれば、消費者物価への接続の検討が進みます。",
-chips:["日本・国内企業物価指数","自国通貨建ての輸入投入費用","波及先は未確定"]},
+chips:["日本・国内企業物価指数","自国通貨建ての輸入投入費用","接続は保留"]},
 US_PPI:{state:"A",dest:"政策金利見通し",value:"観測は残る",path:"core_loop_research::forecast_inflation_policy_level",
 rels:["core_r33","core_r01","core_r03","core_r37"],
 key:"サービス価格の上昇が続く間は、FRBの追加利上げ観測は残ります。",
@@ -13528,29 +13625,29 @@ key:"雇用の勢いが弱まる読みが続けば、FRBが利上げを急ぐ理
 reason:"雇用者数が横ばいで予想を大きく下回り、過去分も下方改訂されたため、労働市場が過熱しているという判断材料が弱まったからです。",
 cond:"次回の増減と過去分の改訂、業種の広がりで勢いが戻れば、読みは変わります。",
 chips:["雇用・賃金・労働供給","中銀の判断","政策金利の決定"]},
-US_UR:{state:"A",dest:"政策金利見通し",value:"向きは理由次第",rels:["core_r40","core_r03"],
+US_UR:{state:"A",dest:"政策金利見通し",value:"参加率で理由を分ける",rels:["core_r40","core_r03"],
 key:"失業率の低下だけでは、政策金利見通しへの向きは決まりません。",
 reason:"失業率の低下は、働く人が増えた場合にも、職探しをやめて労働市場から退出する人が増えた場合にも起きるからです。前者は雇用の強さ、後者はその逆を示します。",
 cond:"参加率の低下が主なら雇用の強さとは読みません。就業の増加が主なら、雇用の強さとして読みます。",
 chips:["雇用・賃金・労働供給","中銀の判断","政策金利の決定"]},
-US_AHE:{state:"A",dest:"政策金利見通し",value:"向きは条件次第",rels:["core_r40","core_r03"],
+US_AHE:{state:"A",dest:"政策金利見通し",value:"業種構成と分けて見る",rels:["core_r40","core_r03"],
 key:"平均時給の上昇だけでは、物価の持続性が強まったとは読めません。",
 reason:"平均時給は業種構成と労働時間で動くため、賃金の低い業種の雇用が減るだけでも平均は上がります。全員の賃上げや単位労働コストの上昇と同一視はできません。",
 cond:"業種構成の変化ではなく賃金そのものの上昇が確認できれば、物価の持続性を疑う材料になります。",
 chips:["雇用・賃金・労働供給","中銀の判断","政策金利の決定"]},
-US_GDP:{state:"A",dest:"利益期待",value:"内訳次第",path:"core_loop_research::equity_macro_expected_profit_index",
+US_GDP:{state:"A",dest:"利益期待",value:"国内最終需要の寄与を確認",path:"core_loop_research::equity_macro_expected_profit_index",
 rels:["core_r36","core_r85","core_r76","core_r77"],
 key:"実質GDPの伸びだけでは、対象企業の売上環境が強まったとは読めません。",
 reason:"在庫や純輸出の寄与が大きい伸びは、国内の最終需要が増えた場合と違い、対象企業が売る量の増加をそのまま示さないからです。国内の最終需要による伸びなら、売上環境を支える材料になります。",
 cond:"内訳で国内の最終需要の寄与が確認できれば、売上環境を支える材料として読みます。在庫や純輸出の寄与が大きければ読みが変わります。",
 chips:["需要・生産と供給余力の関係","将来利益・配当への期待","指数の予想水準"]},
-US_RETAIL:{state:"B",dest:"家計の実質消費",value:"実質は横ばい",
-key:"物価で調整した実質売上は8月並みで、小売・外食で見る限り実質消費は横ばいと見ます。",
-band:"自動車と給油所を除いた売上は予想を上回りましたが、増加は通販などの無店舗小売に集中し、物価で調整した実質売上は8月並みです。サービスを含む家計消費全体の方向は、小売統計だけでは確定しません。",
+US_RETAIL:{state:"B",dest:"家計の実質消費",value:"実質は未確認",
+key:"全体は横ばいでも、給油所を除く売上とコア小売は伸びました。物価で調整した実質売上は確認できていないため、実質消費の向きは判定しません。",
+band:"名目金額のため、ガソリン価格の低下だけでも全体は横ばいになります。サービスを含む家計消費全体の方向は、小売統計だけでは確定しません。",
 reason:"名目の売上は値上がりだけでも増えるため、全体と自動車・給油所を除く範囲、業種別の寄与、物価調整後の実質売上を分けて読みます。",
-cond:"車の販売が戻ったときにほかの業種にも増収が広がり、実質売上が9月の水準を超えれば、回復の兆しと見ます。",
-chips:["米小売売上高","家計の実質消費","実質は横ばい"]},
-US_IP:{state:"A",dest:"利益期待",value:"内訳次第",path:"core_loop_research::equity_macro_expected_profit_index",
+cond:"12月分でコア小売の伸びが保たれ、物価調整後の実質売上が確認できれば、消費の勢いの読みが進みます。",
+chips:["米小売売上高","家計の実質消費","実質は未確認"]},
+US_IP:{state:"A",dest:"利益期待",value:"製造業の受注を確認",path:"core_loop_research::equity_macro_expected_profit_index",
 rels:["core_r36","core_r85","core_r76","core_r77"],
 key:"鉱工業生産が減っている間は、対象企業の売上環境を支える材料にはなりません。",
 reason:"製造業・鉱業・公益事業の生産量が前月より減っているため、生産に連動する企業の販売量を押し上げる動きになっていないからです。サービス業を含む経済全体の生産ではない点は分けて読みます。",
@@ -13559,12 +13656,12 @@ chips:["需要・生産と供給余力の関係","将来利益・配当への期
 };
 /* 左枝「前回・予想との差」: 値のある30件は差の読み、保留3件は判定しない理由 */
 var IND_LEFT={
-VIX:["+0.79ポイント","予想変動は前日より広がりました。水準と1日の変化は分けて読みます。"],
-SP500:["前営業日比−1.30％","米国大型株は前営業日より下落しました。"],
-TOPIX:["前営業日比−0.77％","日本株は広く下落しました。日経平均との差で、値がさ株の影響と分けられます。"],
-N225:["前営業日比−0.83％","日経平均は前営業日より下落しました。TOPIXとの差で読みます。"],
-UST10:["前営業日比−2.18bp","米国10年債利回りは前営業日より小幅に低下しました。"],
-USDJPY:["前営業日比は未確認","前営業日比は出典に明記がなく、未確認として空けています。"],
+VIX:["前日差−1.63ポイント","予想変動は前日より縮みました。水準と1日の変化は分けて読みます。"],
+SP500:["前営業日比+1.17％","米国大型株は前営業日より上昇しました。"],
+TOPIX:["前営業日比−0.99％","日本株は広く下落しました。値下がり銘柄は東証プライムの75％を占めました。"],
+N225:["前営業日比−0.28％","日経平均は前営業日より下落しました。TOPIXとの差は寄与の偏りで読みます。"],
+UST10:["前営業日比+5.2bp","米国10年債利回りは前営業日より上昇しました。"],
+USDJPY:["前営業日比+0.28％","円安が進みました。円での幅は出典に明記がありません。"],
 ISM_MFG:["前回より−0.1","製造業の活動は拡大側のまま続き、勢いは前月とほぼ変わりませんでした。"],
 ISM_SVC:["前回より+1.3","サービス業の活動は拡大を続け、勢いは前月より強まりました。"],
 US_CPI:["前回+0.4％から鈍化","総合の価格は前月より下がりましたが、物価全体が一律に下がったわけではありません。"],
@@ -13576,10 +13673,10 @@ US_PPI:["前回+0.1％から鈍化","全体の伸びは鈍りましたが、食�
 US_NFP:["予想を大きく下回る","雇用者数は概ね横ばいで、発表前の予想を大きく下回りました。"],
 US_UR:["前月4.1％から低下","失業率は下がりましたが、雇用の強さを示すかどうかはまだ決まりません。"],
 US_AHE:["予想差は未確認","平均時給は前月より上がりましたが、予想との差では判定しません。"],
-SOX:["前営業日比−0.52％","半導体関連株は前営業日より下落しました。"],
-NDX:["前営業日比−0.86％","大型非金融企業群は前営業日より下落しました。"],
-UST2:["前営業日比−5bp","2年金利は前営業日より低下しました。"],
-US_10_2:["前営業日+14bpから拡大","金利差は拡大しました。2年側の低下が主因です。"],
+SOX:["前営業日比+5.99％","半導体関連株は前営業日より大きく上昇しました。"],
+NDX:["前営業日比+2.04％","大型非金融企業群は前営業日より上昇しました。"],
+UST2:["前営業日比+1.96bp","2年金利は前営業日より上昇しました。"],
+US_10_2:["前営業日+14.8bpから+3.2bp拡大","金利差は拡大しました。長期側の上昇が主因です。"],
 HY_OAS:["前観測日比+0.05ポイント","低格付け社債の上乗せは前観測日より広がりました。"],
 TANKAN:["前回より製造業+3・非製造業+1","大企業の業況判断は製造業・非製造業とも前回より改善しました。"],
 WATCH:["前月より−0.4","身近な景気の現状判断は2か月連続で低下し、改善より悪化の判断が優勢です。"],
@@ -13587,12 +13684,12 @@ JP_CGPI:["前年比は前月より拡大","企業間で取引される財の価�
 US_PCE:["前月比は鈍化・前年比は拡大","個人消費に関わる価格の伸びは、前月比では鈍り、前年比では拡大しました。"],
 US_CORE_PCE:["前月比は横ばい・前年比は拡大","食品とエネルギーを除く価格は、前月比で横ばいの伸びが続き、前年比では拡大しました。"],
 US_GDP:["速報値から上方改定","実質GDPは前四半期より加速し、速報値から上方改定されました。"],
-US_IP:["前月+0.6％から低下","鉱工業生産は前月より減り、予想も下回りました。"],
-US_RETAIL:["前回+0.8％から鈍化、予想通り","全体の伸びは予想通り鈍化しました。自動車と給油所を除く売上は、9月も10月も前月比0.5％増えました。"]
+US_IP:["前月−0.4％から減少幅縮小","鉱工業生産は2か月連続で減り、製造業は予想に反して減少しました。"],
+US_RETAIL:["前回+0.3％から減速、予想通り","全体は横ばいで予想と一致しました。コア小売は予想を上回りました。"]
 };
 /* 指標の枝文案（枝別）: mid=図の下段の理由の一歩、q=シート題、左枝の理由・条件、左右別の次に見るもの。
    右枝の結論・理由・条件はIND_MAP、左枝の結論はIND_LEFT（保留2件はここ）に置く。 */
-var IND_BRANCH_TEXT={"VIX":{"left":{"mid":"先30日の予想変動が広がった","q":"予想変動は拡大したが、株価下落が決まったわけではない","reason":"オプション価格に表れた変動の見込みが前日より広がったという読みにとどまります。株価下落率や暴落確率ではありません。","cond":"翌営業日に逆向きへ動けば、1日の拡大だけで警戒が強まったとは読みません。"},"right":{"mid":"求める上乗せが上がる場合だけ","q":"上乗せの上昇を伴えば、同じ利益期待でも株式評価は押される","next":"次に見るのは、利益予想です。"}},"SOX":{"left":{"mid":"半導体株の価格が下がった","q":"半導体関連株は下落したが、生産量や売上の変化ではない","reason":"構成銘柄の株価が下がった分が指数に表れています。半導体の生産量や売上の変化ではありません。","cond":"S&P500との差や構成銘柄の騰落の広がりで、半導体株だけの動きか市場全体の動きか、読みが変わります。"},"right":{"mid":"換算の関係しかない","q":"半導体株指数から市場への波及先は引かない","next":"次に見るのは、日本の半導体株との連動を別に点検した結果です。"}},"SP500":{"left":{"mid":"利益予想か評価金利かは未分離","q":"米国大型株は下落したが、理由はこの差だけでは分けられない","reason":"利益予想が下がっても、評価に使う金利が上がっても、同じ下落になります。どちらが動いたかは、この差だけでは分けられません。","cond":"利益予想の下げが主か、評価金利の上昇が主かで、次に見るものが変わります。","next":"次に見るのは、利益予想です。"},"right":{"mid":"指数は評価の着地点","q":"株価指数から原因へ逆向きの波及先は引かない","next":"次に見るのは、利益予想です。"}},"NDX":{"left":{"mid":"Nasdaq総合とは別の指数","q":"大型非金融企業群は下落したが、利益か金利かは分けていない","reason":"構成銘柄の株価下落が表れています。Nasdaq総合とは別の指数で、利益の伸びと金利の影響は分けて見ます。","cond":"S&P500との差と、利益予想・評価金利の確認で、読みが変わります。","next":"次に見るのは、S&P500との差です。"},"right":{"mid":"指数自体が着地点","q":"指数自体が着地点のため、市場への波及先は引かない","next":"次に見るのは、利益予想です。"}},"TOPIX":{"left":{"mid":"日経平均との差で広がりを見る","q":"日本株は広く下落した","reason":"下落が一部の値がさ株だけではないことは、日経平均との差で分けます。","cond":"構成銘柄や業種別の寄与が確認できれば、下落の広がりの読みが変わります。","next":"次に見るのは、日経平均との差です。"},"right":{"mid":"騰落率への換算だけ","q":"TOPIXから市場への影響の波及先は引かない","next":"次に見るのは、構成銘柄の寄与です。"}},"N225":{"left":{"mid":"TOPIXより下げ幅が大きい","q":"日経平均は下落し、TOPIXより下げ幅が大きい","reason":"値がさ株の影響を受けるため、TOPIXとの差で市場全体の動きと分けます。","cond":"寄与の大きい銘柄が確認できれば、市場全体の下落か一部の銘柄の動きか、読みが変わります。","next":"次に見るのは、TOPIXとの差です。"},"right":{"mid":"換算と比較の関係だけ","q":"日経平均から市場への影響の波及先は引かない","next":"次に見るのは、寄与の大きい銘柄です。"}},"MOVE":{"left":{"mid":"定義の照合中","q":"値は保留し、前回・予想との差は判定しない","key":"定義の照合が終わるまで、前回差も予想差も出しません。金利の向きも示しません。","reason":"ICE掲載説明と旧DBの原資産表現の整合が済むまで、期間・版を照合します。値を載せない間は、前回差も予想差も作りません。","cond":"照合が終われば、値と差の判定を始めます。","next":"次に見るのは、定義の照合結果です。"},"right":{"mid":"定義の照合中"}},"UST2":{"left":{"mid":"政策予想そのものではない","q":"2年金利は低下したが、政策予想そのものの低下とは読まない","reason":"2年利回りは先の政策金利の見込みを考える材料ですが、政策経路の予想と期間の上乗せを含む値です。低下のうち政策経路の見直しがどれだけかは、この差だけでは分けられません。","cond":"予想短期金利成分への付け替えが照合できれば、政策経路の読みが進みます。","next":"次に見るのは、米10年－2年金利差で2年側がどう動いたかです。"},"right":{"mid":"短期金利そのものではない","q":"2年利回りから借入金利への波及先は引かない","next":"次に見るのは、入口の付け替えの照合結果です。"}},"UST10":{"left":{"mid":"内訳は未分離","q":"10年金利は小幅に低下したが、内訳はこの差では分けられない","reason":"10年利回りには予想短期金利と期間の上乗せが入っています。どちらが下がったかで、株式の評価金利への届き方が変わります。","cond":"内訳が確認できれば、評価金利への読みが変わります。","next":"次に見るのは、予想短期金利と期間の上乗せの内訳です。"},"right":{"mid":"評価金利が上がる場合だけ","q":"評価金利の上昇を伴えば、利益期待が同じでも株式評価は押される","next":"次に見るのは、利益予想の変化です。"}},"US_10_2":{"left":{"mid":"2年側の低下が主因","q":"金利差は拡大し、主因は2年側の低下である","reason":"差は10年利回りから2年利回りを引いた値です。両方下がっても2年の下げ幅が大きければ差は広がるため、今回の拡大は10年金利の上昇によるものではありません。","cond":"10年側の上昇で広がる形に変われば、期間の上乗せを疑う読みに変わります。","next":"次に見るのは、10年と2年のそれぞれの変化です。"},"right":{"mid":"傾きであって上乗せそのものではない","q":"金利差から期間の上乗せへの波及先は引かない","next":"次に見るのは、どちらの年限が動いたかの確認です。"}},"HY_OAS":{"left":{"mid":"新たに借りる金利は上がりやすい","q":"低格付け社債の上乗せは広がった","reason":"対象債券群の信用・流動性等の上乗せが増えたことを示します。同じ借手群が新たに借りる際の金利は上がりやすくなりますが、既存の固定金利には借換えの時期まで届きません。","cond":"12月15日分が掲載され、逆向きに動けば、1観測日の拡大だけで向きは決めません。","next":"次に見るのは、次に掲載される上乗せの水準です。"},"right":{"mid":"調達金利に上乗せが加わる","q":"上乗せが広がれば、新たに借りる際の金利は上がりやすくなる","next":"次に見るのは、借換えの時期です。"}},"USDJPY":{"left":{"mid":"前営業日比+0.28％","q":"値は162.24円で、幅は出典に明記がない","reason":"集計元で終値の定義が違うため、他の値と平均していません。差を作ると、出典にない変化を示すことになります。","cond":"前営業日比が確認できれば、差の読みを始めます。"},"right":{"mid":"受け取る側と支払う側で逆","q":"円安は受け取る企業の円換算額を増やし、支払う企業の支払いも増やす","next":"次に見るのは、対象企業のヘッジです。"}},"ISM_MFG":{"left":{"mid":"拡大側のまま、勢いは横ばい","reason":"拡大側を続け、前回とほぼ同じ勢いでした。予想を上回ったことは、発表前の見込みより活動の広がりが強かったことを示します。","cond":"次回50を下回れば縮小側へ転じた読みになり、前回を大きく下回れば拡大の勢いが弱まった読みになります。"},"right":{"mid":"受注や生産が増える企業が多い","next":"次に見るのは、対象企業の販売数量です。"}},"ISM_SVC":{"left":{"mid":"拡大が続き、勢いは強まった","reason":"前回と予想のどちらも上回りました。拡大側にあることと、前回から勢いが強まったことは別の情報です。","cond":"次回50を下回れば縮小側へ転じた読みになり、前回を下回れば拡大の勢いが弱まった読みになります。"},"right":{"mid":"活動や受注が増える企業が多い","next":"次に見るのは、対象企業の売上です。"}},"SP_PMI_MFG":{"left":{"mid":"対象国が定まらない","q":"なぜ差を判定しないのか","key":"対象国が定まらないため、前回差も予想差も出しません。ISMとは別の調査です。","reason":"S&P GlobalのPMIは国ごとに別の系列で、どの国の製造業企業の活動か定まらなければ、比べる相手の値も読みも確定しないからです。","cond":"対象国と速報・確報の別が定まれば、値と前回差・予想差を出せるようになります。","next":"次に見るのは、対象国と系列の指定です。"},"right":{"mid":"主体がどの国か定まらない","next":"次に見るのは、対象国と系列の指定です。"}},"SP_PMI_SVC":{"left":{"mid":"対象国が定まらない","q":"なぜ差を判定しないのか","key":"対象国が定まらないため、前回差も予想差も出しません。サービス業活動指数と総合PMIも別の系列です。","reason":"S&P GlobalのPMIは国ごとに別の系列で、どの国のサービス業企業の活動か定まらなければ、比べる相手の値も読みも確定しないからです。","cond":"対象国と速報・確報の別が定まれば、値と前回差・予想差を出せるようになります。","next":"次に見るのは、対象国と系列の指定です。"},"right":{"mid":"主体がどの国か定まらない","next":"次に見るのは、対象国と系列の指定です。"}},"TANKAN":{"left":{"mid":"製造業・非製造業とも改善","reason":"製造業・非製造業とも前回より改善しました。非製造業の予想は調査で分かれていたため、単一の予想差とは言いません。","cond":"DIは0が基準の水準判断で成長率ではないため、次回DIが下がれば改善の勢いが弱まった読みになります。","next":"次に見るのは、先行き判断です。"},"right":{"mid":"良いと答える企業が多い","next":"次に見るのは、先行き判断です。"}},"WATCH":{"left":{"mid":"2か月連続で低下、50未満","reason":"現状判断は下がり、50を下回りました。発表前の予想は確認できなかったため、予想差では判定しません。","cond":"次回50を上回れば改善が優勢へ転じた読みになり、50未満のまま上がる場合は悪化の勢いが弱まった読みにとどまります。","next":"次に見るのは、次回の現状判断DIです。"},"right":{"mid":"悪化と答える側が優勢","next":"次に見るのは、次回の現状判断DIです。"}},"US_CPI":{"left":{"mid":"総合は低下、コアは上昇","reason":"総合は予想と一致し、前回から鈍化しました。一方、食品とエネルギーを除くコアは上がっており、食品とエネルギーの一時的な動きと基調の動きが分かれているからです。","cond":"コアの伸びが複数月鈍り続ければ基調も鈍った読みになり、コアが再び強まれば総合の低下は一時的だった読みになります。"},"right":{"mid":"総合は一時要因で振れる","next":"次に見るのは、コアの複数月の伸びです。"}},"US_CORE_CPI":{"left":{"mid":"上昇は続くが伸びは鈍化","reason":"食品とエネルギーを除く価格の伸びは前回から鈍りました。予想は調査で分かれていたため、単一の予想差とは言わず、平均も多数決もしていません。","cond":"単月では基調は確定しません。複数月鈍化が続けば基調の鈍化、再び強まれば一時的な鈍化だった読みになります。"},"right":{"mid":"鈍化が複数月続く場合だけ","next":"次に見るのは、複数月のコアの伸びです。"}},"US_PCE":{"left":{"mid":"前月比は鈍化、前年比は拡大","reason":"前月比の伸びは鈍り、前年比の伸びは拡大しました。直近の勢いと1年を通した伸びで向きが分かれています。","cond":"次回も前月比の鈍化が続けば直近の勢いは弱まった読みになり、前月比が再び強まれば鈍化は一時的だった読みになります。","next":"次に見るのは、次回発表の前月比です。"},"right":{"mid":"CPIと重ねて数えない","next":"次に見るのは、米コアPCE価格指数の持続性です。"}},"US_CORE_PCE":{"left":{"mid":"前月比は横ばい、前年比は拡大","reason":"前月比の伸びは横ばいで、前年比の伸びは拡大しました。直近の勢いは変わらず、1年を通した伸びは強まっています。","cond":"前月比の伸びが複数月鈍れば基調の鈍化、横ばいが続けば持続の読みになります。","next":"次に見るのは、次回発表の前月比です。"},"right":{"mid":"基調の圧力は弱まっていない","next":"次に見るのは、12月23日に発表予定の11月分の前月比です。"}},"JP_CPI":{"left":{"mid":"伸びは拡大、予想は下回る","reason":"前年比の伸びは前月より拡大し、予想を下回りました。前回との差と予想との差で向きが分かれています。","cond":"補助金等の政策要因の寄与が分けられなければ、拡大が基調の強まりかどうかは判定できません。","next":"次に見るのは、次回の全国値です。"},"right":{"mid":"政策要因が総合に混ざる","next":"次に見るのは、生鮮食品を除く系列です。"}},"JP_CORE_CPI":{"left":{"mid":"伸びは拡大、予想は下回る","reason":"前年比の伸びは前月より拡大し、予想を下回りました。エネルギーを含む系列であるため、拡大の理由はエネルギーの寄与と分けて見ます。","cond":"エネルギーの寄与が主で基調の伸びが鈍れば、拡大の読みは弱まります。","next":"次に見るのは、サービスの内訳です。"},"right":{"mid":"基調の圧力が残る材料","next":"次に見るのは、サービスの内訳です。"}},"JP_EXFRESH_ENERGY":{"left":{"mid":"伸びは前月より鈍化","reason":"前年比の伸びは前月より鈍り、予想を下回りました。総合や生鮮食品除く系列が拡大したのと向きが分かれています。","cond":"鈍化が複数月続けば基調の鈍化、再び拡大すれば一時的な鈍化だった読みになります。","next":"次に見るのは、生鮮食品を除く系列との差です。"},"right":{"mid":"基調の強まりを裏付けない","next":"次に見るのは、次回の前年比です。"}},"JP_CGPI":{"left":{"mid":"伸びは拡大、予想を上回る","reason":"前年比の伸びは前月より拡大し、予想を上回りました。前月比も予想を上回りました。","cond":"速報値のため、訂正されれば差の読みが変わります。","next":"次に見るのは、消費者物価の動きです。"},"right":{"mid":"転嫁するまでは届かない","next":"次に見るのは、消費者物価の動きです。"}},"US_PPI":{"left":{"mid":"全体は鈍化、コアとサービスは高止まり","q":"全体は鈍化、コアとサービスは高止まり","reason":"全体の伸びは前回から鈍り、ガソリン価格の低下が押し下げました。一方、コアとサービス価格は上がり続けています。総合の予想は調査で分かれていたため、単一の予想差とは言いません。","cond":"サービス価格の伸びが鈍り、消費者物価にも届かなければ、全体の鈍化が基調の鈍化だった読みになります。"},"right":{"mid":"サービス価格の上昇が続く間、追加利上げ観測は残る","q":"サービス価格の上昇が続く間、追加利上げ観測は残る","next":"次に見るのは、消費者物価です。"}},"US_NFP":{"left":{"mid":"概ね横ばい、予想を大きく下回る","reason":"雇用者数は概ね横ばいで、予想を大きく下回りました。過去分も下方改訂されています。","cond":"次回の増減と過去分の改訂で勢いが戻れば、横ばいの読みは変わります。"},"right":{"mid":"過熱の判断材料が弱まった","next":"次に見るのは、次回の雇用者数の増減です。"}},"US_UR":{"left":{"mid":"低下の理由は未確定","reason":"失業率は前月と予想のどちらも下回りました。低下の理由が就業の増加か労働市場からの退出かは、この値だけでは分けられません。","cond":"労働参加率の低下が主なら、雇用の強さとは読みません。就業の増加が主なら、雇用の強さを示します。","next":"次に見るのは、労働参加率です。"},"right":{"mid":"参加率と合わせて見る","next":"次に見るのは、労働参加率です。"}},"US_AHE":{"left":{"mid":"上昇したが予想差は判定しない","reason":"平均時給は前月より上がりました。発表前の予想は未確認のため、予想を上回ったとは言いません。","cond":"業種構成と労働時間で平均は動くため、次回も構成の変化と分けて読みます。","next":"次に見るのは、業種別の賃金です。"},"right":{"mid":"業種構成でも平均は上がる","next":"次に見るのは、業種別の賃金です。"}},"US_GDP":{"left":{"mid":"加速し、上方改定","reason":"速報値と予想を上回り、前四半期から加速しました。年率であり、前年比ではありません。","cond":"2026年第3四半期・2次推計のため、12月23日の3次推計で変わり得ます。","next":"次に見るのは、国内の最終需要の寄与です。"},"right":{"mid":"在庫・純輸出の寄与を分ける","next":"次に見るのは、国内の最終需要の寄与です。"}},"US_RETAIL":{"left":{"mid":"伸びは予想通り鈍化","reason":"全体の伸びは前月から鈍化し、予想と一致しました。自動車と給油所を除くと、伸びを維持して予想を上回りました。","cond":"名目金額のため値上がり分を含みます。物価で調整した実質売上は8月並みでほぼ横ばいです。","next":"次に見るのは、実質売上が9月の水準を超えるかどうかです。"},"right":{"mid":"実質消費は横ばいと見る","next":"次に見るのは、実質個人消費支出です。"}},"US_IP":{"left":{"mid":"前月より減少、予想も下回る","reason":"生産は前月から減り、予想を下回りました。サービス業を含む経済全体の生産ではありません。","cond":"公益事業の天候要因による変動と改訂を分けるまでは、製造業の勢いの読みは確定しません。","next":"次に見るのは、製造業の受注です。"},"right":{"mid":"生産量が前月より減っている","next":"次に見るのは、製造業の受注です。"}}};
+var IND_BRANCH_TEXT={"VIX":{"left":{"mid":"先30日の予想変動が縮んだ","q":"予想変動は縮小したが、株価上昇が決まったわけではない","reason":"オプション価格に表れた変動の見込みが前日より縮んだという読みにとどまります。株価下落率や暴落確率ではありません。","cond":"翌営業日に逆向きへ動けば、1日の拡大だけで警戒が強まったとは読みません。"},"right":{"mid":"求める上乗せが上がる場合だけ","q":"上乗せの上昇を伴えば、同じ利益期待でも株式評価は押される","next":"次に見るのは、利益予想です。"}},"SOX":{"left":{"mid":"半導体株の価格が大きく上がった","q":"半導体関連株は大きく上昇したが、生産量や売上の変化ではない","reason":"構成銘柄の株価が上がった分が指数に表れています。同じ日のS&P500を4.82ポイント上回りました。半導体の生産量や売上の変化ではありません。","cond":"S&P500との差や構成銘柄の騰落の広がりで、半導体株だけの動きか市場全体の動きか、読みが変わります。"},"right":{"mid":"換算の関係しかない","q":"半導体株指数から日本株や生産量へは、まだつながりません","next":"次に見るのは、日本の半導体株との連動を別に点検した結果です。"}},"SP500":{"left":{"mid":"利益予想か評価金利かは未分離","q":"米国大型株は反発したが、理由はこの差だけでは分けられない","reason":"利益予想が上がっても、評価に使う金利が下がっても、同じ上昇になります。半導体株主導で、全面高とは言えません。どちらが動いたかは、この差だけでは分けられません。","cond":"利益予想の下げが主か、評価金利の上昇が主かで、次に見るものが変わります。","next":"次に見るのは、利益予想です。"},"right":{"mid":"指数は評価の着地点","q":"株価指数から原因へは逆向きにたどりません","next":"次に見るのは、利益予想です。"}},"NDX":{"left":{"mid":"Nasdaq総合とは別の指数","q":"大型非金融企業群は上昇したが、利益か金利かは分けていない","reason":"構成銘柄の株価上昇が表れています。同じ日のS&P500を0.87ポイント上回りました。Nasdaq総合とは別の指数で、利益の伸びと金利の影響は分けて見ます。","cond":"S&P500との差と、利益予想・評価金利の確認で、読みが変わります。","next":"次に見るのは、S&P500との差です。"},"right":{"mid":"指数自体が着地点","q":"指数自体が着地点のため、市場全体への波及はまだ引けません","next":"次に見るのは、利益予想です。"}},"TOPIX":{"left":{"mid":"値下がり銘柄が75％を占めた","q":"日本株は広く下落した","reason":"東証プライムは値下がり1,167銘柄・値上がり343銘柄で、33業種中29業種が下がりました。下落の広がりは言えますが、原因は分けられていません。","cond":"次に値上がり銘柄も増えれば、下落は一時的な連動だったと読み替えます。","next":"次に見るのは、値上がり銘柄数です。"},"right":{"mid":"騰落率への換算だけ","q":"TOPIXから下落の原因へは、まだつながりません","next":"次に見るのは、業種別の寄与です。"}},"N225":{"left":{"mid":"日中安値から1,229円戻した","q":"日経平均は戻したが、市場全体の弱さは残った","reason":"ソフトバンクグループと東京エレクトロンの2銘柄で約355円押し上げ、TOPIXは−0.99％でした。前日終値比と日中安値からの戻りは分けて読みます。","cond":"次に値上がり銘柄も増えれば、全体の戻りと読み替えます。","next":"次に見るのは、値上がり銘柄数です。"},"right":{"mid":"換算と比較の関係だけ","q":"日経平均から市場全体へは、寄与の偏りを除いて読みます","next":"次に見るのは、値上がり銘柄数です。"}},"MOVE":{"left":{"mid":"定義の照合中","q":"値は保留し、前回・予想との差は判定しない","key":"定義の照合が終わるまで、前回差も予想差も出しません。金利の向きも示しません。","reason":"ICE掲載説明と旧DBの原資産表現の整合が済むまで、期間・版を照合します。値を載せない間は、前回差も予想差も作りません。","cond":"照合が終われば、値と差の判定を始めます。","next":"次に見るのは、定義の照合結果です。"},"right":{"mid":"定義の照合中"}},"UST2":{"left":{"mid":"政策予想そのものではない","q":"2年金利は上昇したが、政策予想そのものの上昇とは読まない","reason":"2年利回りは先の政策金利の見込みを考える材料ですが、政策経路の予想と期間の上乗せを含む値です。上昇のうち政策経路の見直しがどれだけかは、この差だけでは分けられません。","cond":"予想短期金利成分への付け替えが照合できれば、政策経路の読みが進みます。","next":"次に見るのは、米10年－2年金利差で2年側がどう動いたかです。"},"right":{"mid":"短期金利そのものではない","q":"2年利回りから借入金利へは、そのままつながりません","next":"次に見るのは、入口の付け替えの照合結果です。"}},"UST10":{"left":{"mid":"内訳は未分離","q":"10年金利は5.2bp上昇したが、内訳はこの差では分けられない","reason":"10年利回りには予想短期金利と期間の上乗せが入っています。どちらが上がったかで、株式の評価金利への届き方が変わります。","cond":"内訳が確認できれば、評価金利への読みが変わります。","next":"次に見るのは、予想短期金利と期間の上乗せの内訳です。"},"right":{"mid":"評価金利が上がる場合だけ","q":"評価金利の上昇を伴えば、利益期待が同じでも株式評価は押される","next":"次に見るのは、利益予想の変化です。"}},"US_10_2":{"left":{"mid":"長期側の上昇が主因","q":"金利差は拡大し、主因は10年側の上昇である","reason":"差は10年利回りから2年利回りを引いた値です。10年が5.2bp、2年が1.96bp上がり、差は前営業日の+14.8bpから+18.0bpへ+3.2bp広がりました。","cond":"2年側の低下で広がる形に変われば、政策見通しの見直し側へ読み替えます。","next":"次に見るのは、10年と2年のそれぞれの変化です。"},"right":{"mid":"傾きであって上乗せそのものではない","q":"金利差から期間の上乗せへは、内訳なしに進みません","next":"次に見るのは、どちらの年限が動いたかの確認です。"}},"HY_OAS":{"left":{"mid":"新たに借りる金利は上がりやすい","q":"低格付け社債の上乗せは広がった","reason":"対象債券群の信用・流動性等の上乗せが増えたことを示します。同じ借手群が新たに借りる際の金利は上がりやすくなりますが、既存の固定金利には借換えの時期まで届きません。","cond":"12月15日分が掲載され、逆向きに動けば、1観測日の拡大だけで向きは決めません。","next":"次に見るのは、次に掲載される上乗せの水準です。"},"right":{"mid":"調達金利に上乗せが加わる","q":"上乗せが広がれば、新たに借りる際の金利は上がりやすくなる","next":"次に見るのは、借換えの時期です。"}},"USDJPY":{"left":{"mid":"前営業日比+0.28％で円安","q":"値は162.24円で、円での幅は出典に明記がない","reason":"騰落率は+0.28％と報じられていますが、円での幅は明記がないため前営業日の水準は出しません。集計元で終値の定義が違うため、他の値と平均していません。","cond":"18日の日銀会見の受け止めで162円台が定着するか、円高へ戻るかで読みが変わります。"},"right":{"mid":"受け取る側と支払う側で逆","q":"円安は受け取る企業の円換算額を増やし、支払う企業の支払いも増やす","next":"次に見るのは、対象企業のヘッジです。"}},"ISM_MFG":{"left":{"mid":"拡大側のまま、勢いは横ばい","reason":"拡大側を続け、前回とほぼ同じ勢いでした。予想を上回ったことは、発表前の見込みより活動の広がりが強かったことを示します。","cond":"次回50を下回れば縮小側へ転じた読みになり、前回を大きく下回れば拡大の勢いが弱まった読みになります。"},"right":{"mid":"受注や生産が増える企業が多い","next":"次に見るのは、対象企業の販売数量です。"}},"ISM_SVC":{"left":{"mid":"拡大が続き、勢いは強まった","reason":"前回と予想のどちらも上回りました。拡大側にあることと、前回から勢いが強まったことは別の情報です。","cond":"次回50を下回れば縮小側へ転じた読みになり、前回を下回れば拡大の勢いが弱まった読みになります。"},"right":{"mid":"活動や受注が増える企業が多い","next":"次に見るのは、対象企業の売上です。"}},"SP_PMI_MFG":{"left":{"mid":"対象国が定まらない","q":"なぜ差を判定しないのか","key":"対象国が定まらないため、前回差も予想差も出しません。ISMとは別の調査です。","reason":"S&P GlobalのPMIは国ごとに別の系列で、どの国の製造業企業の活動か定まらなければ、比べる相手の値も読みも確定しないからです。","cond":"対象国と速報・確報の別が定まれば、値と前回差・予想差を出せるようになります。","next":"次に見るのは、対象国と系列の指定です。"},"right":{"mid":"主体がどの国か定まらない","next":"次に見るのは、対象国と系列の指定です。"}},"SP_PMI_SVC":{"left":{"mid":"対象国が定まらない","q":"なぜ差を判定しないのか","key":"対象国が定まらないため、前回差も予想差も出しません。サービス業活動指数と総合PMIも別の系列です。","reason":"S&P GlobalのPMIは国ごとに別の系列で、どの国のサービス業企業の活動か定まらなければ、比べる相手の値も読みも確定しないからです。","cond":"対象国と速報・確報の別が定まれば、値と前回差・予想差を出せるようになります。","next":"次に見るのは、対象国と系列の指定です。"},"right":{"mid":"主体がどの国か定まらない","next":"次に見るのは、対象国と系列の指定です。"}},"TANKAN":{"left":{"mid":"製造業・非製造業とも改善","reason":"製造業・非製造業とも前回より改善しました。非製造業の予想は調査で分かれていたため、単一の予想差とは言いません。","cond":"DIは0が基準の水準判断で成長率ではないため、次回DIが下がれば改善の勢いが弱まった読みになります。","next":"次に見るのは、先行き判断です。"},"right":{"mid":"良いと答える企業が多い","next":"次に見るのは、先行き判断です。"}},"WATCH":{"left":{"mid":"2か月連続で低下、50未満","reason":"現状判断は下がり、50を下回りました。発表前の予想は確認できなかったため、予想差では判定しません。","cond":"次回50を上回れば改善が優勢へ転じた読みになり、50未満のまま上がる場合は悪化の勢いが弱まった読みにとどまります。","next":"次に見るのは、次回の現状判断DIです。"},"right":{"mid":"悪化と答える側が優勢","next":"次に見るのは、次回の現状判断DIです。"}},"US_CPI":{"left":{"mid":"総合は低下、コアは上昇","reason":"総合は予想と一致し、前回から鈍化しました。一方、食品とエネルギーを除くコアは上がっており、食品とエネルギーの一時的な動きと基調の動きが分かれているからです。","cond":"コアの伸びが複数月鈍り続ければ基調も鈍った読みになり、コアが再び強まれば総合の低下は一時的だった読みになります。"},"right":{"mid":"総合は一時要因で振れる","next":"次に見るのは、コアの複数月の伸びです。"}},"US_CORE_CPI":{"left":{"mid":"上昇は続くが伸びは鈍化","reason":"食品とエネルギーを除く価格の伸びは前回から鈍りました。予想は調査で分かれていたため、単一の予想差とは言わず、平均も多数決もしていません。","cond":"単月では基調は確定しません。複数月鈍化が続けば基調の鈍化、再び強まれば一時的な鈍化だった読みになります。"},"right":{"mid":"鈍化が複数月続く場合だけ","next":"次に見るのは、複数月のコアの伸びです。"}},"US_PCE":{"left":{"mid":"前月比は鈍化、前年比は拡大","reason":"前月比の伸びは鈍り、前年比の伸びは拡大しました。直近の勢いと1年を通した伸びで向きが分かれています。","cond":"次回も前月比の鈍化が続けば直近の勢いは弱まった読みになり、前月比が再び強まれば鈍化は一時的だった読みになります。","next":"次に見るのは、次回発表の前月比です。"},"right":{"mid":"CPIと重ねて数えない","next":"次に見るのは、米コアPCE価格指数の持続性です。"}},"US_CORE_PCE":{"left":{"mid":"前月比は横ばい、前年比は拡大","reason":"前月比の伸びは横ばいで、前年比の伸びは拡大しました。直近の勢いは変わらず、1年を通した伸びは強まっています。","cond":"前月比の伸びが複数月鈍れば基調の鈍化、横ばいが続けば持続の読みになります。","next":"次に見るのは、次回発表の前月比です。"},"right":{"mid":"基調の圧力は弱まっていない","next":"次に見るのは、12月23日に発表予定の11月分の前月比です。"}},"JP_CPI":{"left":{"mid":"伸びは拡大、予想は下回る","reason":"前年比の伸びは前月より拡大し、予想を下回りました。前回との差と予想との差で向きが分かれています。","cond":"補助金等の政策要因の寄与が分けられなければ、拡大が基調の強まりかどうかは判定できません。","next":"次に見るのは、次回の全国値です。"},"right":{"mid":"政策要因が総合に混ざる","next":"次に見るのは、生鮮食品を除く系列です。"}},"JP_CORE_CPI":{"left":{"mid":"伸びは拡大、予想は下回る","reason":"前年比の伸びは前月より拡大し、予想を下回りました。エネルギーを含む系列であるため、拡大の理由はエネルギーの寄与と分けて見ます。","cond":"エネルギーの寄与が主で基調の伸びが鈍れば、拡大の読みは弱まります。","next":"次に見るのは、サービスの内訳です。"},"right":{"mid":"基調の圧力が残る材料","next":"次に見るのは、サービスの内訳です。"}},"JP_EXFRESH_ENERGY":{"left":{"mid":"伸びは前月より鈍化","reason":"前年比の伸びは前月より鈍り、予想を下回りました。総合や生鮮食品除く系列が拡大したのと向きが分かれています。","cond":"鈍化が複数月続けば基調の鈍化、再び拡大すれば一時的な鈍化だった読みになります。","next":"次に見るのは、生鮮食品を除く系列との差です。"},"right":{"mid":"基調の強まりを裏付けない","next":"次に見るのは、次回の前年比です。"}},"JP_CGPI":{"left":{"mid":"伸びは拡大、予想を上回る","reason":"前年比の伸びは前月より拡大し、予想を上回りました。前月比も予想を上回りました。","cond":"速報値のため、訂正されれば差の読みが変わります。","next":"次に見るのは、消費者物価の動きです。"},"right":{"mid":"転嫁するまでは届かない","next":"次に見るのは、消費者物価の動きです。"}},"US_PPI":{"left":{"mid":"全体は鈍化、コアとサービスは高止まり","q":"全体は鈍化、コアとサービスは高止まり","reason":"全体の伸びは前回から鈍り、ガソリン価格の低下が押し下げました。一方、コアとサービス価格は上がり続けています。総合の予想は調査で分かれていたため、単一の予想差とは言いません。","cond":"サービス価格の伸びが鈍り、消費者物価にも届かなければ、全体の鈍化が基調の鈍化だった読みになります。"},"right":{"mid":"サービス価格の上昇が続く間、追加利上げ観測は残る","q":"サービス価格の上昇が続く間、追加利上げ観測は残る","next":"次に見るのは、消費者物価です。"}},"US_NFP":{"left":{"mid":"概ね横ばい、予想を大きく下回る","reason":"雇用者数は概ね横ばいで、予想を大きく下回りました。過去分も下方改訂されています。","cond":"次回の増減と過去分の改訂で勢いが戻れば、横ばいの読みは変わります。"},"right":{"mid":"過熱の判断材料が弱まった","next":"次に見るのは、次回の雇用者数の増減です。"}},"US_UR":{"left":{"mid":"低下の理由は未確定","reason":"失業率は前月と予想のどちらも下回りました。低下の理由が就業の増加か労働市場からの退出かは、この値だけでは分けられません。","cond":"労働参加率の低下が主なら、雇用の強さとは読みません。就業の増加が主なら、雇用の強さを示します。","next":"次に見るのは、労働参加率です。"},"right":{"mid":"参加率と合わせて見る","next":"次に見るのは、労働参加率です。"}},"US_AHE":{"left":{"mid":"上昇したが予想差は判定しない","reason":"平均時給は前月より上がりました。発表前の予想は未確認のため、予想を上回ったとは言いません。","cond":"業種構成と労働時間で平均は動くため、次回も構成の変化と分けて読みます。","next":"次に見るのは、業種別の賃金です。"},"right":{"mid":"業種構成でも平均は上がる","next":"次に見るのは、業種別の賃金です。"}},"US_GDP":{"left":{"mid":"加速し、上方改定","reason":"速報値と予想を上回り、前四半期から加速しました。年率であり、前年比ではありません。","cond":"2026年第3四半期・2次推計のため、12月23日の3次推計で変わり得ます。","next":"次に見るのは、国内の最終需要の寄与です。"},"right":{"mid":"在庫・純輸出の寄与を分ける","next":"次に見るのは、国内の最終需要の寄与です。"}},"US_RETAIL":{"left":{"mid":"全体は横ばい、コアは予想超え","reason":"全体は前月比0.0％で予想と一致しました。給油所は5.3％減り、コア小売は0.7％増と予想を上回りました。10月の全体は+0.3％へ上方修正され、コアは+0.4％へ下方修正されています。","cond":"名目金額のため価格要因を含みます。物価で調整した実質売上は確認できていません。","next":"次に見るのは、12月分のコア小売と11月分の改定です。"},"right":{"mid":"実質消費は未確認","next":"次に見るのは、実質個人消費支出です。"}},"US_IP":{"left":{"mid":"2か月連続で減少、製造業は予想外れ","reason":"全体は前月比−0.1％で減少幅は縮みましたが、製造業は−0.2％と予想（+0.2％）を下回りました。鉱業の+2.1％が一部を補いました。","cond":"公益事業の天候要因と改訂を分けるまでは、製造業の勢いの読みは確定しません。","next":"次に見るのは、製造業の受注です。"},"right":{"mid":"生産量が前月より減っている","next":"次に見るのは、製造業の受注です。"}}};
 (function(){
 var NEXT={"VIX":"次に見るのは、株価指数です。",
 "SOX":"次に見るのは、S&P500との差です。",
@@ -13606,10 +13703,15 @@ var NEXT={"VIX":"次に見るのは、株価指数です。",
 "USDJPY":"次に見るのは、ドル円162円台が定着するかどうかです。"};
 INDICATORS.forEach(function(x){
 var o=x[11],m=IND_MAP[x[0]]||{},left=IND_LEFT[x[0]];
-var bt=IND_BRANCH_TEXT[x[0]]||{},tl=bt.left||{},tr=bt.right||{};
+var obs=indObsFor(x),fig=indRows(x);
+var fresh=!!(obs&&!fig.invalid.length&&IND_DEEP_PERIOD[x[0]]===obs.periodKey);
+var bt=fresh?(IND_BRANCH_TEXT[x[0]]||{}):{},tl=bt.left||{},tr=bt.right||{};
+if(!fresh)left=null;
 var monthly=/月次|四半期/.test(x[4]);
+var firstRow=fig.rows[0]||{};
+var leftValue=!o?"保留":monthly?(firstRow.curText+"（"+firstRow.rightBottom+"）"):firstRow.rightBottom;
 var b1={label:x[0]==="VIX"?"前日差":"前回・予想との差",
-value:left?left[0]:"保留",kind:"fact",
+value:leftValue,kind:"fact",
 mid:tl.mid,q:tl.q||"この差は何を意味するのか",
 key:tl.key||(left?left[1]:((x[12]||"値は保留しています。")+"前回・予想との差は判定しません。")),
 reason:tl.reason||(left?"水準そのものと、差の向きは分けて読みます。差が逆向きに続けば、読みは変わります。"
@@ -13617,17 +13719,17 @@ reason:tl.reason||(left?"水準そのものと、差の向きは分けて読み�
 cond:tl.cond||(monthly?"次回の発表で前回差と予想差が逆向きになれば、差の読みは変わります。予想が確認できない回は、予想との差では判定しません。"
 :"翌営業日の値で逆向きに動けば、1日の差だけで向きは決めません。"),
 next:tl.next||NEXT[x[0]]||"次に見るのは、次回の発表です。",
-chips:o?[x[1]+"（"+o[0]+"）",o[1]]:[x[1],"値は保留"]};
-var deep=(typeof IND_DEEP!=="undefined")?IND_DEEP[x[0]]:null;
+chips:o?[x[1]+"（"+(obs?obs.period:o[0])+"）",o[1]]:[x[1],"値は保留"]};
+var deep=fresh?indDeepFor(x,obs):null;
 if(deep){b1.deep=[["主因",deep[3].replace(/^主因は、?/,"")],["次回も続くか",deep[4]],["違う説明",deep[5]],["判断が分かれる観測",deep[6]]];
 b1.next="次に見るのは、"+deep[7]}
-var b2={label:m.dest||"波及先は未確定",value:m.value||"未確定",kind:"condition",
-mid:tr.mid,q:tr.q||(m.state==="A"?"誰にどう効くのか":"なぜ波及先を引かないのか"),
+var b2={label:m.dest||"つながり",value:m.value||"保留",kind:"condition",
+mid:tr.mid,q:tr.q||(m.state==="A"?"誰にどう効くのか":"なぜつながりを引かないのか"),
 key:m.key||"",
 reason:m.reason||"",
 cond:m.cond||"",
-next:tr.next||NEXT[x[0]]||"次に見るのは、波及先の対象と期間がこの指標と合うかどうかと、成立条件が確認できるかどうかです。",
-chips:m.chips||[x[1],x[9],"波及先は未確定"]};
+next:tr.next||NEXT[x[0]]||"次に見るのは、対象と期間がこの指標と合うかどうかと、成立条件が確認できるかどうかです。",
+chips:m.chips||[x[1],x[9],"接続は保留"]};
 if(m.state==="C")b2.hold=true;
 if(m.path)b2.path=m.path;
 else if(x[0]!=="MOVE"){b2.mapnodeOnly=x[8];if(m.state==="A")b2.mapLabel="この経路を全体図で見る";
@@ -13637,8 +13739,8 @@ var relNews=(typeof IND_NEWS!=="undefined")?IND_NEWS[x[0]]:null;
 if(relNews&&relNews.length)b2.back=["#/news/"+relNews[0].newsId,
 relNews[0].roles.indexOf("同じ答え")>=0?"同じ答えのニュースを見る":"関連するニュースを見る"];
 CONTENT_BRANCHES["indicator:"+x[0]]={
-hub:x[1]+(o?"（"+o[0]+"）":""),
-topic:x[1]+(o?"／"+o[0]+"／"+o[1]:"／値は保留"),
+hub:x[1]+(obs?"（"+obs.period+"）":""),
+topic:x[1]+(o?"／"+(obs?obs.period:o[0])+"／"+o[1]:"／値は保留"),
 branches:(x[0]==="US_PPI"?[b1,b2,{"label":"輸入代金の円換算額","value":"予約なしでは増える側","q":"予約をしていない輸入企業は、ドル高の分だけ円で多く払います。","kind":"related","key":"サービス価格の上昇が続きFRBの追加利上げ観測が残る間はドル高が続きやすく、ドル建て代金の円価を固定していない輸入企業の支払いは増える側です。","reason":"ドル単価と数量が同じで代金が10,000ドルなら、ドル円が1円上がるごとに円での支払いは10,000円増えます。為替予約をしている場合や円建て契約では、この増え方はしません。","cond":"サービス価格の伸びが鈍り、消費者物価にも届かず追加利上げ観測が後退してドルが下がれば、予約をしていない輸入企業の支払いは減る側に変わります。","next":"次に見るのは、ドル円の水準です。","path":"fx_intervention::fx61_cpi","chips":["基調的な物価圧力","日米の予想金利差","ドル円","輸入代金の円換算額"],"back":["#/news/us-ppi","同じ答えのニュースを見る"]}]:[b1,b2])};
 });
 })();
