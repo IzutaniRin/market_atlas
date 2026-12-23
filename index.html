@@ -8845,6 +8845,7 @@ return '<div class="single g41"><h1>市場の全体ネットワーク図</h1>'
 +'<a class="chipbtn guidechip" href="#/forecasts">機関予想を見る</a></p>'
 +'<details class="g41notes"><summary>注記</summary>'
 +'<p>原図は研究データN385で、8領域・7,993項目・8,160関係・4,810経路・62循環です。事例入口はN505の55件です。市場へ直接届かない関係も原図に残しています。</p>'
++'<p>経路は4,810本すべてを保持しています。結論の表示で選べる12の市場に届く経路は1,831本です。残りの2,979本は、他の175の対象に届く615本と、対象が指定されていない2,364本です。残りの経路も項目と関係の順路を保持していますが、結論の市場選択には出していません。</p>'
 +'<p>実線は定義と会計と計算で決まる関係、破線は条件がそろえば働く関係と見方、薄線は文脈を示す関係です。線の太さと本数から影響の大きさや確率や重要度は作っていません。</p>'
 +'<p>方向は、最後の関係に押し上げや押し下げが明示された区間だけに付けています。材料全体の向きは起点の条件で決まります。明示が無い経路は条件次第としています。今その条件が成り立っているかは判定していません。</p>'
 +'<p>機関予想の数値と、事例ごとの経路カードの全文は、この図には入れていません。予想は機関予想の画面で、事例は起点と条件と次に見るものから辿れます。</p>'
@@ -23152,9 +23153,10 @@ if(t&&t.closest&&t.closest('a[href="#/map"]'))run()},{passive:true})})();
    関係の詳細は選択したときに graph-data-2.json を読む。 */
 var G41={mode:"all",core:null,detail:null,detailP:null,coreP:null,err:null,
  sel:-1,selRel:-1,selPath:null,selCase:null,area:"",loop:-1,
- waveStart:[],waveNews:null,waveDepth:4,waveCap:14,
- concl:"target_usdjpy",conclShown:16,views:{},layout:null,layoutKey:"",
- firstMs:null,raf:0,visible:true,caseShown:12,relShown:12};
+ waveStart:[],waveNews:null,waveDepth:2,waveCap:9,waveOpen:null,
+ concl:"target_usdjpy",conclShown:8,conclDetail:false,views:{},layout:null,layoutKey:"",
+ firstMs:null,lastDrawMs:null,cache:null,cacheKey:"",cacheView:null,settleT:0,
+ raf:0,visible:true,caseShown:12,relShown:12};
 var G41_COLORS=["#c2410c","#2456a6","#7c3aed","#0e7490","#15803d","#a16207","#be185d","#4d7c0f"];
 var G41_COLORS_D=["#fb923c","#7aa7e8","#c4a7f5","#4cc3d9","#5ec98a","#e3b341","#f28bb4","#a3c96b"];
 function g41Dark(){return document.documentElement.hasAttribute("data-dark")}
@@ -23175,14 +23177,23 @@ function g41Decode(c){
  for(i=0;i<r;i++){d.ridx[rids[i]]=i;d.src[i]=g41B36(c.relSrc,3,i);
   d.dst[i]=g41B36(c.relDst,3,i);d.kind[i]=+c.relKind[i];
   d.out[d.src[i]].push(i);d.inn[d.dst[i]].push(i)}
- /* 全体表示の線は種類ごとに束ねて一度だけ作る */
- d.edgePaths=[new Path2D(),new Path2D(),new Path2D()];
- for(i=0;i<r;i++){var p=d.edgePaths[d.kind[i]],a=d.src[i],b=d.dst[i];
+ /* 全体表示の線は拡大段階ごとに束ねて一度だけ作る。初期表示は主要な
+    項目どうしの線だけに集約し、拡大に応じて細部を段階表示する */
+ var mainRel={};(c.mainLoopRels||[]).forEach(function(ri){mainRel[ri]=1});
+ d.edgePathsByLevel=[];d.edgeCountsByLevel=[0,0,0];
+ for(var lv=0;lv<3;lv++)d.edgePathsByLevel.push(
+  [new Path2D(),new Path2D(),new Path2D()]);
+ for(i=0;i<r;i++){var a=d.src[i],b=d.dst[i];
   var mx=(d.x[a]+d.x[b])/2,my=(d.y[a]+d.y[b])/2;
   var dx=d.x[b]-d.x[a],dy=d.y[b]-d.y[a],len=Math.hypot(dx,dy)||1;
   var bend=Math.min(46,len*0.14)*((i%2)?1:-1);
-  p.moveTo(d.x[a],d.y[a]);
-  p.quadraticCurveTo(mx-dy/len*bend,my+dx/len*bend,d.x[b],d.y[b])}
+  var qx=mx-dy/len*bend,qy=my+dx/len*bend;
+  var minLv=mainRel[i]||(d.tier[a]===0&&d.tier[b]===0)?0:
+   (d.tier[a]<=1&&d.tier[b]<=1)?1:2;
+  for(var lv2=minLv;lv2<3;lv2++){var pp=d.edgePathsByLevel[lv2][d.kind[i]];
+   pp.moveTo(d.x[a],d.y[a]);pp.quadraticCurveTo(qx,qy,d.x[b],d.y[b]);
+   d.edgeCountsByLevel[lv2]++}}
+ d.pathScope=c.pathScope||null;
  return d}
 function g41Load(){
  if(G41.core)return Promise.resolve(G41.core);
@@ -23227,7 +23238,9 @@ function g41Snapshot(){
  return{mode:G41.mode,sel:G41.sel,selRel:G41.selRel,selPath:G41.selPath,
   selCase:G41.selCase,area:G41.area,loop:G41.loop,
   waveStart:G41.waveStart.slice(),waveNews:G41.waveNews,
-  waveDepth:G41.waveDepth,waveCap:G41.waveCap,concl:G41.concl,
+  waveDepth:G41.waveDepth,waveCap:G41.waveCap,
+  waveOpen:G41.waveOpen?Object.keys(G41.waveOpen).map(Number):null,
+  concl:G41.concl,conclDetail:!!G41.conclDetail,
   conclShown:G41.conclShown,relShown:G41.relShown,caseShown:G41.caseShown,
   pendingWave:G41.pendingWave||null,pendingNode:G41.pendingNode||null,
   pendingPath:G41.pendingPath||null,centerSel:!!G41.centerSel,
@@ -23243,9 +23256,14 @@ function g41ApplySnapshot(s,cv){
  G41.waveStart=Array.isArray(s.waveStart)?s.waveStart.filter(function(n){
   return typeof n==="number"&&isFinite(n)&&n>=0&&Math.floor(n)===n}):[];
  G41.waveNews=s.waveNews||null;
- G41.waveDepth=num(s.waveDepth,4);G41.waveCap=num(s.waveCap,14);
+ G41.waveDepth=Math.max(1,Math.min(4,num(s.waveDepth,2)));
+ G41.waveCap=Math.max(6,Math.min(16,num(s.waveCap,9)));
+ G41.waveOpen=null;
+ if(Array.isArray(s.waveOpen)){G41.waveOpen={};
+  s.waveOpen.forEach(function(n){if(typeof n==="number")G41.waveOpen[n]=1})}
  if(s.concl)G41.concl=s.concl;
- G41.conclShown=num(s.conclShown,16);G41.relShown=num(s.relShown,12);
+ G41.conclDetail=!!s.conclDetail;
+ G41.conclShown=Math.max(8,num(s.conclShown,8));G41.relShown=num(s.relShown,12);
  G41.caseShown=num(s.caseShown,12);
  G41.pendingWave=s.pendingWave||null;G41.pendingNode=s.pendingNode||null;
  G41.pendingPath=s.pendingPath||null;G41.centerSel=!!s.centerSel;
@@ -23266,12 +23284,13 @@ function g41ApplySnapshot(s,cv){
  return true}
 function g41ResetForRoute(){
  G41.mode="all";G41.sel=-1;G41.selRel=-1;G41.selPath=null;G41.selCase=null;
- G41.area="";G41.loop=-1;G41.waveStart=[];G41.waveNews=null;
+ G41.area="";G41.loop=-1;G41.waveStart=[];G41.waveNews=null;G41.waveOpen=null;
  G41.pendingWave=null;G41.pendingNode=null;G41.pendingPath=null;
  G41.centerSel=false;G41.searchQ="";G41.layout=null}
 function g41ResetState(){
- g41ResetForRoute();G41.views={};G41.waveDepth=4;G41.waveCap=14;
- G41.concl="target_usdjpy";G41.conclShown=16;G41.relShown=12;G41.caseShown=12}
+ g41ResetForRoute();G41.views={};G41.waveDepth=2;G41.waveCap=9;
+ G41.concl="target_usdjpy";G41.conclShown=8;G41.conclDetail=false;
+ G41.relShown=12;G41.caseShown=12}
 function g41SyncEntry(){
  if(typeof CURRENT_ENTRY==="undefined"||!CURRENT_ENTRY)return;
  if(!document.getElementById("g41canvas"))return;
@@ -23327,7 +23346,7 @@ function g41ApplyPending(){
   G41.pendingPath=null}
  if(G41.selCase&&!G41.waveStart.length){
   var c=d.cases.filter(function(x){return x.id===G41.selCase})[0];
-  if(c&&c.states.length){G41.waveStart=c.states.slice(0,3);G41.sel=c.states[0]}}
+  if(c&&c.states.length){G41.waveStart=c.states.slice(0,3);G41.sel=c.states[0];G41.waveOpen=null}}
  if(G41.waveNews&&!G41.waveStart.length){var starts=g41NewsStarts(G41.waveNews);
   if(starts.length){G41.waveStart=starts;if(G41.sel<0)G41.sel=starts[0]}}
  if(G41.mode==="wave"&&!G41.waveStart.length){
@@ -23348,105 +23367,179 @@ function g41NewsStarts(newsId){
     if(i!=null&&out.indexOf(i)<0)out.push(i)}}});
  return out.slice(0,4)}
 
-/* --- 配置。波及と結論は選択のたびに層で組み直す --- */
+/* --- 配置。波及は起点を中央に置く放射状、結論は主要材料だけの簡略図 --- */
+function g41WaveKids(d,n,dir,cap){
+ var rels=dir>0?d.out[n]:d.inn[n],seen={},list=[];
+ rels.forEach(function(ri){var o=dir>0?d.dst[ri]:d.src[ri];
+  if(o===n)return;
+  if(seen[o]==null||d.kind[ri]<d.kind[seen[o]])seen[o]=ri});
+ Object.keys(seen).forEach(function(o){list.push({node:+o,rel:seen[o],dir:dir})});
+ list.sort(function(a,b){return d.kind[a.rel]-d.kind[b.rel]||
+  d.deg[b.node]-d.deg[a.node]||a.node-b.node});
+ return{all:list,shown:list.slice(0,cap)}}
 function g41WaveLayout(){
- var d=G41.core,depth={},order=[];
- G41.waveStart.forEach(function(s){depth[s]=0;order.push(s)});
- var frontier=G41.waveStart.slice();
- for(var dep=1;dep<=G41.waveDepth;dep++){
-  var cand={};
-  frontier.forEach(function(n){d.out[n].forEach(function(r){
-   var t=d.dst[r];if(depth[t]==null)cand[t]=1})});
-  var list=Object.keys(cand).map(Number).sort(function(a,b){
-   return d.deg[b]-d.deg[a]||a-b}).slice(0,G41.waveCap);
-  list.forEach(function(n){depth[n]=dep;order.push(n)});
-  frontier=list;if(!frontier.length)break}
- frontier=G41.waveStart.slice();
- for(var dep2=-1;dep2>=-2;dep2--){
-  var cand2={};
-  frontier.forEach(function(n){d.inn[n].forEach(function(r){
-   var s=d.src[r];if(depth[s]==null)cand2[s]=1})});
-  var list2=Object.keys(cand2).map(Number).sort(function(a,b){
-   return d.deg[b]-d.deg[a]||a-b}).slice(0,Math.max(8,G41.waveCap>>1));
-  list2.forEach(function(n){depth[n]=dep2;order.push(n)});
-  frontier=list2;if(!frontier.length)break}
- var layers={};
- order.forEach(function(n){(layers[depth[n]]=layers[depth[n]]||[]).push(n)});
- var deps=Object.keys(layers).map(Number).sort(function(a,b){return a-b});
- var maxCount=1;deps.forEach(function(k){maxCount=Math.max(maxCount,layers[k].length)});
- var H=Math.max(560,maxCount*62+120),W=deps.length*252+220;
- var pos={};
- deps.forEach(function(k,li){
-  var list=layers[k];
-  /* 親の並びに寄せて線の交差を減らす */
-  if(li>0)list.sort(function(a,b){
-   function bary(n){var s=0,c=0;
-    d.inn[n].forEach(function(r){var p=pos[d.src[r]];
-     if(p){s+=p.y;c++}});return c?s/c:H/2}
-   return bary(a)-bary(b)||d.deg[b]-d.deg[a]});
-  list.forEach(function(n,i){
-   pos[n]={x:150+li*252,y:H/2+(i-(list.length-1)/2)*62,depth:k}})});
- var edges=[];
- order.forEach(function(n){d.out[n].forEach(function(r){
-  if(depth[d.dst[r]]!=null)edges.push(r)})});
- return{pos:pos,edges:edges,W:W,H:H,depth:depth,nodes:order}}
+ var d=G41.core,roots=G41.waveStart.slice();
+ if(!roots.length)roots=[d.idx["core_policy_decision"]];
+ var tree={},order=[],edges=[],treeEdge={};
+ function capFor(depth,dir){
+  if(depth===0)return dir>0?Math.max(5,G41.waveCap-2):4;
+  if(depth===1)return 5;
+  return 6}
+ function isOpen(n,depth,rank,dir){
+  if(G41.waveOpen)return!!G41.waveOpen[n];
+  if(depth===0)return true;
+  if(G41.waveDepth<=1)return false;
+  if(depth===1)return dir>0&&rank<4;
+  return depth<G41.waveDepth}
+ function build(n,depth,sign,parent,rank){
+  if(tree[n])return tree[n];
+  var node={node:n,depth:depth,sign:sign,parent:parent,rank:rank,
+   kids:[],hidden:0,open:false,weight:1};
+  tree[n]=node;order.push(n);
+  var dirs=depth===0?[1,-1]:[sign];
+  dirs.forEach(function(dir){
+   var k=g41WaveKids(d,n,dir,capFor(depth,dir));
+   var open=isOpen(n,depth,rank,dir);
+   if(open)node.open=true;
+   if(!open){node.hidden+=k.all.length;return}
+   node.hidden+=Math.max(0,k.all.length-k.shown.length);
+   k.shown.forEach(function(c,ci){
+    if(tree[c.node])return;
+    var child=build(c.node,depth+1,dir,n,ci);
+    node.kids.push({node:c.node,rel:c.rel,dir:dir});
+    edges.push({rel:c.rel,from:dir>0?n:c.node,to:dir>0?c.node:n,tree:1});
+    treeEdge[c.rel]=1})});
+  return node}
+ roots.forEach(function(n,i){build(n,0,1,-1,i)});
+ function weigh(n){var nd=tree[n];
+  if(!nd.kids.length){nd.weight=1;return 1}
+  var s=0;nd.kids.forEach(function(c){s+=weigh(c.node)});
+  nd.weight=Math.max(1,s);return nd.weight}
+ var totalW=0;roots.forEach(function(n){totalW+=weigh(n)});
+ var radii=[0,250,445,625,790,945,1090];
+ var maxR=0,pos={};
+ function place(n,a0,a1,depth){
+  var nd=tree[n],ang=(a0+a1)/2;
+  var rad=roots.length>1&&depth===0?95:radii[Math.min(depth,radii.length-1)];
+  if(roots.length>1&&depth>0)rad+=70;
+  maxR=Math.max(maxR,rad);
+  pos[n]={x:0,y:0,depth:nd.sign*depth,absDepth:depth,angle:ang,
+   parent:nd.parent,hidden:nd.hidden,open:nd.open,sign:nd.sign,rad:rad};
+  var cur=a0;
+  nd.kids.forEach(function(c){
+   var span=(a1-a0)*tree[c.node].weight/Math.max(1,nd.weight);
+   place(c.node,cur,cur+span,depth+1);cur+=span})}
+ var curA=-Math.PI/2;
+ roots.forEach(function(n){
+  var span=Math.PI*2*tree[n].weight/Math.max(1,totalW);
+  place(n,curA,curA+span,0);curA+=span});
+ /* 画面の縦横に合わせて楕円に広げ、中心まわりの文字の重なりを減らす */
+ var cv=document.getElementById("g41canvas");
+ var rect=cv?cv.getBoundingClientRect():null;
+ var wide=!rect||rect.width>=rect.height;
+ var ax=wide?1.5:0.85,ay=wide?0.85:1.22;
+ var W=2*(maxR*ax+220),H=2*(maxR*ay+185),cx=W/2,cy=H/2;
+ order.forEach(function(n){var q=pos[n];
+  q.x=cx+Math.cos(q.angle)*q.rad*ax;
+  q.y=cy+Math.sin(q.angle)*q.rad*ay});
+ /* 分かれた先が同じ状態へ戻る線は、薄く重ねて再合流を示す */
+ var rejoin=[];
+ order.forEach(function(n){d.out[n].forEach(function(ri){
+  if(treeEdge[ri]||!pos[d.dst[ri]])return;
+  rejoin.push({rel:ri,from:n,to:d.dst[ri],tree:0})})});
+ rejoin.sort(function(a,b){return d.kind[a.rel]-d.kind[b.rel]});
+ edges=edges.concat(rejoin.slice(0,90));
+ var depthMap={};order.forEach(function(n){depthMap[n]=pos[n].depth});
+ return{pos:pos,edges:edges,W:W,H:H,depth:depthMap,nodes:order,
+  roots:roots,cx:cx,cy:cy}}
 function g41ConclLayout(){
  var d=G41.core;
- var tgt=d.targets.filter(function(t){return t.id===G41.concl})[0]||d.targets[0];
+ var tgt=d.targets.filter(function(x){return x.id===G41.concl})[0]||d.targets[0];
  var curated=G41.concl==="target_usdjpy"?[
   "core_loop_research::fx_policy_differential","fx_intervention::fx61_official",
-  "core_loop_research::fx_hedge_spot","logistics_shipping::ls50_cost_FX",
-  "weekly_outlooks::wo78_risk","macro_release::us60_inflation_fx",
-  "view_compare::vc73_repat","meeting_windows::mw67_dollar",
-  "insurer_hedging::ih80_orders","carry_review::cr79_cash",
-  "fx_intervention::fx61_unwind","fiscal_support::fs49_electric_FX",
-  "carry_review::cr79_hedge","core_loop_research::fx_future_expectations",
-  "Japan_demand::jd44_confidence_FX"]:[]; 
+  "core_loop_research::fx_hedge_spot","weekly_outlooks::wo78_risk",
+  "macro_release::us60_inflation_fx","view_compare::vc73_repat",
+  "meeting_windows::mw67_dollar","carry_review::cr79_cash",
+  "fx_intervention::fx61_unwind","insurer_hedging::ih80_orders",
+  "carry_review::cr79_hedge","logistics_shipping::ls50_cost_FX",
+  "core_loop_research::fx_future_expectations","fiscal_support::fs49_electric_FX",
+  "Japan_demand::jd44_confidence_FX"]:[];
+ var rest=tgt.paths.filter(function(pid){return curated.indexOf(pid)<0});
  var ordered=curated.filter(function(pid){return tgt.paths.indexOf(pid)>=0})
-  .concat(tgt.paths.filter(function(pid){return curated.indexOf(pid)<0}).filter(function(pid){
-   return d.paths[pid]&&d.paths[pid][1].length<=10})
-  .concat(tgt.paths.filter(function(pid){return curated.indexOf(pid)<0})
-   .filter(function(pid){
-   return !d.paths[pid]||d.paths[pid][1].length>10})));
- var pids=ordered.slice(0,G41.conclShown);
+  .concat(rest.filter(function(pid){
+   return d.paths[pid]&&d.paths[pid][1].length<=9}))
+  .concat(rest.filter(function(pid){
+   return !d.paths[pid]||d.paths[pid][1].length>9}));
+ var cv0=document.getElementById("g41canvas");
+ var narrow=cv0&&cv0.getBoundingClientRect().width<640;
+ var pids=ordered.slice(0,narrow&&G41.conclShown<=8?5:G41.conclShown);
+ var share={};
+ pids.forEach(function(pid){var p=d.paths[pid];if(!p)return;
+  var seen={};p[1].forEach(function(n){if(!seen[n]){seen[n]=1;
+   share[n]=(share[n]||0)+1}})});
  var nodes={},edges={},maxDist=0;
  pids.forEach(function(pid){
   var p=d.paths[pid];if(!p)return;
-  var ns=p[1],rs=p[2],dir=p[3];
+  var ns=p[1],rs=p[2],dir=p[3],keep=[];
   ns.forEach(function(n,i){
-   var dist=ns.length-1-i;maxDist=Math.max(maxDist,dist);
+   if(G41.conclDetail||i===0||i===ns.length-1||share[n]>=2||
+    (d.tier[n]===0&&ns.length-1-i<=2))keep.push(i)});
+  if(keep.length<3&&ns.length>2&&keep.indexOf(1)<0)keep.splice(1,0,1);
+  keep.forEach(function(i){
+   var n=ns[i],dist=ns.length-1-i;maxDist=Math.max(maxDist,dist);
    var key=n+"@"+dist;
-   if(!nodes[key])nodes[key]={node:n,dist:dist,dirs:{},paths:0};
-   nodes[key].dirs[dir]=1;nodes[key].paths++});
-  rs.forEach(function(r,i){
-   var a=ns[i]+"@"+(ns.length-1-i),b=ns[i+1]+"@"+(ns.length-2-i);
-   var key=a+">"+b;
-   if(!edges[key])edges[key]={rel:r,from:a,to:b,dirs:{},count:0};
-   edges[key].dirs[dir]=1;edges[key].count++})});
- var layers={};
+   if(!nodes[key])nodes[key]={node:n,dist:dist,dirs:{},paths:0,start:false};
+   nodes[key].dirs[dir]=1;nodes[key].paths++;
+   if(i===0)nodes[key].start=true});
+  for(var j=1;j<keep.length;j++){
+   var i0=keep[j-1],i1=keep[j];
+   var a=ns[i0]+"@"+(ns.length-1-i0),b=ns[i1]+"@"+(ns.length-1-i1);
+   var key2=a+">"+b;
+   if(!edges[key2])edges[key2]={rel:rs[i1-1],from:a,to:b,dirs:{},count:0,
+    skipped:i1-i0-1,final:ns.length-1-i1===0};
+   edges[key2].dirs[dir]=1;edges[key2].count++;
+   edges[key2].skipped=Math.max(edges[key2].skipped,i1-i0-1)}});
+ var layers={},dists=[];
  Object.keys(nodes).forEach(function(k){
-  (layers[nodes[k].dist]=layers[nodes[k].dist]||[]).push(k)});
+  var dist=nodes[k].dist;
+  if(!layers[dist]){layers[dist]=[];dists.push(dist)}
+  layers[dist].push(k)});
+ dists.sort(function(a,b){return b-a});
  var maxCount=1;
- Object.keys(layers).forEach(function(k){maxCount=Math.max(maxCount,layers[k].length)});
- var W=Math.max(1180,maxCount*196+160),rowH=88;
- var H=(maxDist+1)*rowH+150;
+ dists.forEach(function(dist){
+  maxCount=Math.max(maxCount,layers[dist].length)});
+ var spacing=narrow?168:maxCount<=4?255:maxCount<=6?220:190;
+ var W=narrow?Math.max(790,maxCount*spacing+190):
+  Math.max(1120,maxCount*spacing+200),rowH=narrow?78:86;
+ var H=dists.length*rowH+150;
  var pos={};
- for(var dist=0;dist<=maxDist;dist++){
-  var list=(layers[dist]||[]).slice();
+ dists.forEach(function(dist,row){
+  var list=layers[dist].slice();
   list.sort(function(a,b){
    function bary(k){var s=0,c=0;
     Object.keys(edges).forEach(function(ek){var e=edges[ek];
      if(e.from===k&&pos[e.to]){s+=pos[e.to].x;c++}});
     return c?s/c:W/2}
    return bary(a)-bary(b)||nodes[b].paths-nodes[a].paths});
+  var step=Math.min(spacing,(W-170)/Math.max(1,list.length));
   list.forEach(function(k,i){
-   pos[k]={x:W/2+(i-(list.length-1)/2)*Math.min(196,(W-160)/Math.max(1,list.length)),
-    y:H-96-dist*rowH,dist:dist,node:nodes[k].node}})}
+   pos[k]={x:W/2+(i-(list.length-1)/2)*step,y:92+row*rowH,
+    dist:dist,node:nodes[k].node}})});
+ /* 実際に点のある範囲へ切り詰め、初期表示で原因から結論まで見渡す */
+ var minX=1e9,maxX=-1e9;
+ Object.keys(pos).forEach(function(k){
+  minX=Math.min(minX,pos[k].x);maxX=Math.max(maxX,pos[k].x)});
+ if(maxX>minX){Object.keys(pos).forEach(function(k){
+   pos[k].x=pos[k].x-minX+160});W=(maxX-minX)+320}
  return{pos:pos,nodes:nodes,edges:Object.keys(edges).map(function(k){return edges[k]}),
   W:W,H:H,pids:pids,tgt:tgt,maxDist:maxDist}}
 function g41Layout(){
  var key=G41.mode+"|"+G41.waveStart.join(",")+"|"+G41.waveDepth+"|"+G41.waveCap+
-  "|"+G41.concl+"|"+G41.conclShown;
+  "|"+(G41.waveOpen?Object.keys(G41.waveOpen).join(","):"-")+
+  "|"+G41.concl+"|"+G41.conclShown+"|"+(G41.conclDetail?1:0)+
+  "|"+(function(){var cv=document.getElementById("g41canvas");
+   if(!cv)return"w";var r=cv.getBoundingClientRect();
+   return r.width>=r.height?"w":"n"})();
  if(G41.layout&&G41.layoutKey===key)return G41.layout;
  G41.layoutKey=key;
  if(G41.mode==="wave")G41.layout=g41WaveLayout();
@@ -23455,24 +23548,15 @@ function g41Layout(){
  return G41.layout}
 function g41Fit(cv,whole){
  var lay=g41Layout(),r=cv.getBoundingClientRect();
- var k=Math.min(r.width/lay.W,r.height/lay.H)*0.985;
- if(!whole&&G41.mode==="all"&&r.width<640){
-  k=r.height/lay.H*0.98;
-  G41.views[G41.mode]={k:k,x:r.width/2-820*k,y:(r.height-lay.H*k)/2};
+ /* スマホの全体表示は、主要循環の集まる中心を初期表示にする */
+ if(!whole&&G41.mode==="all"&&r.width<640&&G41.core){
+  var d=G41.core,cx=0,cy=0;
+  d.mainLoop.forEach(function(n){cx+=d.x[n];cy+=d.y[n]});
+  cx/=d.mainLoop.length;cy/=d.mainLoop.length;
+  var kk=0.36;
+  G41.views[G41.mode]={k:kk,x:r.width/2-cx*kk,y:r.height/2-cy*kk};
   return G41.views[G41.mode]}
- if(!whole&&G41.mode==="wave"&&lay.pos){
-  var sp=lay.pos[G41.waveStart[0]];
-  if(sp){k=r.width<640?0.58:0.78;
-   G41.views[G41.mode]={k:k,x:r.width*0.34-sp.x*k,y:r.height/2-sp.y*k};
-   return G41.views[G41.mode]}}
- if(!whole&&G41.mode==="concl"&&lay.pos){
-  var ends=Object.keys(lay.pos).filter(function(key){return lay.pos[key].dist===0});
-  if(ends.length){var ex=0,ey=0;
-   ends.forEach(function(key){ex+=lay.pos[key].x;ey+=lay.pos[key].y});
-   ex/=ends.length;ey/=ends.length;
-   k=r.width<640?0.58:0.78;
-   G41.views[G41.mode]={k:k,x:r.width/2-ex*k,y:r.height*0.72-ey*k};
-   return G41.views[G41.mode]}}
+ var k=Math.min(r.width/lay.W,r.height/lay.H)*0.985;
  G41.views[G41.mode]={k:k,x:(r.width-lay.W*k)/2,y:(r.height-lay.H*k)/2};
  return G41.views[G41.mode]}
 function g41View(cv){
@@ -23485,43 +23569,129 @@ function g41CenterOn(cv,wx,wy,k){
  v.x=r.width/2-wx*v.k;v.y=r.height/2-wy*v.k}
 
 /* --- 描画 --- */
+/* 改行は英数字のまとまり（NASDAQ100、S&P500、10年など）の途中では
+   切らない。句読点と閉じ括弧は行頭に置かず、開き括弧は行末に残さない */
 function g41Wrap(ctx,text,maxW){
- var lines=[],line="";
- for(var i=0;i<text.length;i++){
+ var toks=[],i=0;
+ while(i<text.length){
   var ch=text[i];
-  if(ctx.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;
-   if(lines.length===2){line=text.slice(i);break}}
-  else line+=ch}
+  if(/[A-Za-z0-9]/.test(ch)){
+   var j=i+1;
+   while(j<text.length&&/[A-Za-z0-9&.\-+/%]/.test(text[j]))j++;
+   var end=j;
+   while(end>i+1&&/[.\-+\/]/.test(text[end-1]))end--;
+   if(/[0-9]/.test(text[end-1])&&end<text.length&&
+    "年月日時分秒％倍円割".indexOf(text[end])>=0)end++;
+   toks.push(text.slice(i,end));i=end}
+  else{toks.push(ch);i++}}
+ var lines=[],line="";
+ for(var t=0;t<toks.length;t++){
+  var tok=toks[t];
+  if(line&&ctx.measureText(line+tok).width>maxW){
+   if(/^[、。・）」』】,.)\]]/.test(tok)){line+=tok;continue}
+   if(lines.length===2){line+=toks.slice(t).join("");break}
+   var lastCh=line[line.length-1];
+   lines.push(line);line=tok;
+   if(/[（「『【(\[]/.test(lastCh)&&lines[lines.length-1].length>1){
+    var prev=lines[lines.length-1];
+    lines[lines.length-1]=prev.slice(0,-1);line=lastCh+tok}
+   while(ctx.measureText(line).width>maxW&&line.length>1&&lines.length<2){
+    var cut=line.length-1;
+    while(cut>1&&ctx.measureText(line.slice(0,cut)).width>maxW)cut--;
+    lines.push(line.slice(0,cut));line=line.slice(cut)}}
+  else line+=tok}
  if(line)lines.push(line);
  if(lines.length>3)lines=lines.slice(0,3);
  var last=lines[lines.length-1];
  if(last&&ctx.measureText(last).width>maxW){
-  while(last.length>1&&ctx.measureText(last+"…").width>maxW)last=last.slice(0,-1);
+  var head=lines.slice(0,-1).join("");
+  while(last.length>1&&ctx.measureText(last+"…").width>maxW)
+   last=last.slice(0,-1);
+  /* 省略で英数字の途中を切ったら、そのまとまりごと落とす */
+  var m=last.match(/[A-Za-z0-9]+$/);
+  if(m&&last.length>m[0].length&&
+   /[A-Za-z0-9]/.test(text[head.length+last.length]||""))
+   last=last.slice(0,last.length-m[0].length);
   lines[lines.length-1]=last+"…"}
  return lines}
+/* 点・展開ボタン・循環番号などの場所を、名称の衝突判定に先に予約する。
+   丸いものは円のまま予約し、名称の箱は矩形で予約する */
+function g41Reserve(rects,x,y,rad){
+ rects.push([x,y,rad,-1])}
+function g41Overlap(bx,by,bw,bh,rects,margin,anyOnly){
+ var area=0;
+ for(var i=0;i<rects.length;i++){var q=rects[i];
+  if(q[3]===-1){
+   var nx=Math.max(bx-margin,Math.min(q[0],bx+bw+margin));
+   var ny=Math.max(by-margin,Math.min(q[1],by+bh+margin));
+   var dd=Math.hypot(q[0]-nx,q[1]-ny);
+   if(dd<q[2]){if(anyOnly)return 1;area+=(q[2]-dd)*(q[2]-dd)*3}}
+  else{
+   var ox=Math.min(bx+bw+margin,q[0]+q[2])-Math.max(bx-margin,q[0]);
+   var oy=Math.min(by+bh+margin,q[1]+q[3])-Math.max(by-margin,q[1]);
+   if(ox>0&&oy>0){if(anyOnly)return 1;area+=ox*oy}}}
+ return area}
+/* 名称は点のまわり16方向×距離×幅の候補から、予約済みの点・展開
+   ボタン・循環番号・先に置いた名称と重ならない場所を選ぶ。どこにも
+   収まらなければ描かず（優先度の低い名称の省略）、点を押せば選択
+   されて名称が出る。起点・選択中・結論など force の名称は候補を
+   広げ、それでも収まらなければ重なりの最も小さい場所に置く */
 function g41Label(ctx,text,x,y,opts){
  opts=opts||{};
  ctx.font=(opts.bold?"700 ":"")+"13px \"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",sans-serif";
- var lines=g41Wrap(ctx,text,opts.maxW||150);
- var w=0;lines.forEach(function(l){w=Math.max(w,ctx.measureText(l).width)});
- var h=lines.length*17,pad=5;
- var bx=opts.align==="left"?x:opts.align==="right"?x-w-pad*2:x-w/2-pad;
- var by=y-h/2-pad;
- if(opts.vw){bx=Math.max(2,Math.min(opts.vw-w-pad*2-2,bx))}
- if(opts.vh){by=Math.max(2,Math.min(opts.vh-h-pad*2-2,by))}
- if(opts.rects){
-  for(var i=0;i<opts.rects.length;i++){var q=opts.rects[i];
-   if(bx<q[0]+q[2]&&bx+w+pad*2>q[0]&&by<q[1]+q[3]&&by+h+pad*2>q[1])return false}
-  opts.rects.push([bx,by,w+pad*2,h+pad*2])}
+ var clear=opts.clear==null?10:opts.clear;
+ var pref=opts.dir==null?-Math.PI/2:opts.dir;
+ var dirs=[];
+ for(var di=0;di<16;di++){
+  var ang=di*Math.PI/8;
+  var diff=Math.abs(ang-pref)%(Math.PI*2);
+  if(diff>Math.PI)diff=Math.PI*2-diff;
+  dirs.push({ux:Math.cos(ang),uy:Math.sin(ang),ang:ang,diff:diff,di:di})}
+ dirs.sort(function(a,b){return a.diff-b.diff||a.di-b.di});
+ var gaps=opts.force?[0,12,26,44,68,98,134]:[0,12,26,44,68];
+ var widths=[opts.maxW||150];
+ widths.push(Math.max(84,Math.round(widths[0]*0.8)));
+ widths.push(Math.max(72,Math.round(widths[0]*0.62)));
+ var pad=5,cands=[];
+ widths.forEach(function(mw,wi){
+  var lines=g41Wrap(ctx,text,mw);
+  var w=0;lines.forEach(function(l){w=Math.max(w,ctx.measureText(l).width)});
+  var bw=w+pad*2,bh=lines.length*17+pad*2;
+  var trunc=lines[lines.length-1].slice(-1)==="…"&&text.slice(-1)!=="…";
+  dirs.forEach(function(d,rank){
+   gaps.forEach(function(gap){
+    var cl=clear+gap;
+    if(opts.clearFar!=null&&opts.clearDir!=null){
+     var dd=Math.abs(d.ang-opts.clearDir)%(Math.PI*2);
+     if(dd>Math.PI)dd=Math.PI*2-dd;
+     if(dd<Math.PI/3)cl=Math.max(cl,opts.clearFar+gap)}
+    [0,-0.38,0.38].forEach(function(sh){
+     var dist=cl+(bw*Math.abs(d.ux)+bh*Math.abs(d.uy))/2;
+     var bx=x+d.ux*dist-d.uy*sh*bw*0.6-bw/2;
+     var by=y+d.uy*dist+d.ux*sh*bh*0.6-bh/2;
+     if(opts.vw)bx=Math.max(2,Math.min(opts.vw-bw-2,bx));
+     if(opts.vh)by=Math.max(2,Math.min(opts.vh-bh-2,by));
+     cands.push({bx:bx,by:by,bw:bw,bh:bh,lines:lines,w:w,
+      score:gap+rank*12+wi*20+(sh?9:0)+(trunc?45:0)})})})})});
+ cands.sort(function(a,b){return a.score-b.score});
+ var rects=opts.rects||[],pick=null,best=null,bestArea=Infinity;
+ for(var ci=0;ci<cands.length;ci++){
+  var c=cands[ci],area=g41Overlap(c.bx,c.by,c.bw,c.bh,rects,1,!opts.force);
+  if(area===0){pick=c;break}
+  if(area<bestArea){bestArea=area;best=c}}
+ if(!pick){
+  if(!opts.force)return false;
+  pick=best}
+ var bx=pick.bx,by=pick.by;
+ rects.push([bx,by,pick.bw,pick.bh]);
  ctx.fillStyle=opts.bg;ctx.globalAlpha=opts.bgAlpha==null?0.88:opts.bgAlpha;
  ctx.beginPath();
- if(ctx.roundRect)ctx.roundRect(bx,by,w+pad*2,h+pad*2,7);else ctx.rect(bx,by,w+pad*2,h+pad*2);
+ if(ctx.roundRect)ctx.roundRect(bx,by,pick.bw,pick.bh,7);
+ else ctx.rect(bx,by,pick.bw,pick.bh);
  ctx.fill();ctx.globalAlpha=opts.alpha==null?1:opts.alpha;
- ctx.fillStyle=opts.color;ctx.textBaseline="middle";
- lines.forEach(function(l,i){
-  var lx=opts.align==="left"?bx+pad:opts.align==="right"?bx+w+pad:bx+pad+w/2;
-  ctx.textAlign=opts.align==="left"?"left":opts.align==="right"?"right":"center";
-  ctx.fillText(l,lx,by+pad+8.5+i*17)});
+ ctx.fillStyle=opts.color;ctx.textBaseline="middle";ctx.textAlign="center";
+ pick.lines.forEach(function(l,i){
+  ctx.fillText(l,bx+pad+pick.w/2,by+pad+8.5+i*17)});
  ctx.globalAlpha=1;return true}
 function g41Arrow(ctx,x1,y1,x2,y2,color,alpha,width,dash){
  var mx=(x1+x2)/2,my=(y1+y2)/2;
@@ -23539,7 +23709,8 @@ function g41Arrow(ctx,x1,y1,x2,y2,color,alpha,width,dash){
  ctx.lineTo(x2-s*Math.cos(ang+0.42),y2-s*Math.sin(ang+0.42));
  ctx.closePath();ctx.fill();ctx.globalAlpha=1;
  return[cx,cy]}
-function g41Draw(){
+function g41Level(k){return k<0.42?0:k<0.85?1:2}
+function g41Draw(animOnly){
  var cv=document.getElementById("g41canvas");
  if(!cv||!G41.core)return;
  var d=G41.core,lay=g41Layout(),v=g41View(cv);
@@ -23551,19 +23722,44 @@ function g41Draw(){
  var bg=g41Var("--card","#fff"),ink=g41Var("--ink","#1a1a18"),
   mut=g41Var("--mut","#6b675f"),edge=g41Var("--edge","#8a8171"),
   acc=g41Var("--acc","#8a3324"),cols=g41Colors();
+ /* 静止背景は一度だけ描いて保持し、動く点だけを毎フレーム重ねる。
+    移動と拡大の途中は保持した絵を変形して見せ、止まってから描き直す */
+ var key=[G41.mode,G41.sel,G41.selRel,G41.selPath||"",G41.loop,G41.area,
+  G41.layoutKey,Math.round(r.width),Math.round(r.height),dpr,
+  g41Dark()?1:0,g41Level(v.k)].join("|");
+ if(!G41.cache||G41.cacheKey!==key){
+  var t0=performance.now();
+  var off=G41.cacheCanvas||document.createElement("canvas");
+  off.width=Math.max(1,Math.round(r.width*dpr));
+  off.height=Math.max(1,Math.round(r.height*dpr));
+  var octx=off.getContext("2d");
+  octx.setTransform(dpr,0,0,dpr,0,0);
+  octx.fillStyle=bg;octx.fillRect(0,0,r.width,r.height);
+  function SX(x){return x*v.k+v.x}function SY(y){return y*v.k+v.y}
+  var drawn={nodes:0,edges:0,labels:0};
+  if(G41.mode==="all")g41DrawAll(octx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn);
+  else if(G41.mode==="wave")g41DrawWave(octx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn);
+  else g41DrawConcl(octx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn);
+  G41.cacheCanvas=off;G41.cache=off;G41.cacheKey=key;
+  G41.cacheView={k:v.k,x:v.x,y:v.y};G41.drawn=drawn;
+  G41.lastDrawMs=Math.max(1,Math.round(performance.now()-t0))}
+ var cvv=G41.cacheView,scale=v.k/cvv.k;
  ctx.fillStyle=bg;ctx.fillRect(0,0,r.width,r.height);
- function SX(x){return x*v.k+v.x}function SY(y){return y*v.k+v.y}
- var drawn={nodes:0,edges:0,labels:0};
- if(G41.mode==="all")g41DrawAll(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn);
- else if(G41.mode==="wave")g41DrawWave(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn);
- else g41DrawConcl(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn);
- G41.drawn=drawn;
+ ctx.drawImage(G41.cache,0,0,G41.cache.width,G41.cache.height,
+  v.x-cvv.x*scale,v.y-cvv.y*scale,r.width*scale,r.height*scale);
+ if(scale!==1||v.x!==cvv.x||v.y!==cvv.y){
+  if(G41.settleT)clearTimeout(G41.settleT);
+  G41.settleT=setTimeout(function(){G41.settleT=0;G41.cache=null;g41Draw()},150)}
+ function SX2(x){return x*v.k+v.x}function SY2(y){return y*v.k+v.y}
+ g41Particles(ctx,SX2,SY2,acc);
  var st=document.getElementById("g41status");
- if(st){
+ if(st&&G41.drawn){
   var zoom=Math.round(v.k/Math.min(r.width/lay.W,r.height/lay.H)*100);
-  st.textContent="表示中 項目"+drawn.nodes.toLocaleString()+"件・関係"+
-   drawn.edges.toLocaleString()+"件・名称"+drawn.labels+"件　倍率"+zoom+"%"+
-   (G41.firstMs!=null?"　原図の読み込み "+G41.firstMs+"ms":"")}}
+  var txt="表示中 項目"+G41.drawn.nodes.toLocaleString()+"件・関係"+
+   G41.drawn.edges.toLocaleString()+"件・名称"+G41.drawn.labels+"件　倍率"+zoom+"%"+
+   (G41.firstMs!=null?"　原図の読み込み "+G41.firstMs+"ms":"")+
+   (G41.lastDrawMs!=null?"　描画 "+G41.lastDrawMs+"ms":"");
+  if(st.textContent!==txt)st.textContent=txt}}
 function g41DrawAll(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
  var d=G41.core,i;
  /* 領域の領地 */
@@ -23573,14 +23769,15 @@ function g41DrawAll(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
   ctx.fillStyle=cols[ai];ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill()});
  ctx.globalAlpha=1;
  var dim=G41.sel>=0||G41.loop>=0||G41.selPath;
+ var level=g41Level(v.k);
  ctx.save();ctx.translate(v.x,v.y);ctx.scale(v.k,v.k);
  var alphas=[0.34,0.24,0.09];
  for(i=2;i>=0;i--){
   ctx.strokeStyle=edge;ctx.globalAlpha=alphas[i]*(dim?0.4:1);
   ctx.lineWidth=1.05/v.k;ctx.setLineDash(i===1?[5/v.k,4/v.k]:[]);
-  ctx.stroke(d.edgePaths[i])}
+  ctx.stroke(d.edgePathsByLevel[level][i])}
  ctx.setLineDash([]);ctx.restore();ctx.globalAlpha=1;
- drawn.edges=d.rids.length;
+ drawn.edges=d.edgeCountsByLevel[level];
  /* 循環と選択の線を強く */
  var hot=[];
  if(G41.loop>=0&&d.loops[G41.loop])hot=d.loops[G41.loop][2];
@@ -23589,13 +23786,16 @@ function g41DrawAll(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
  else hot=d.mainLoopRels;
  var hotNodes={};
  hot.forEach(function(ri){hotNodes[d.src[ri]]=1;hotNodes[d.dst[ri]]=1});
- /* 点 */
+ /* 点。名称が点や循環番号に重ならないよう、場所を先に予約する */
+ var rects=[];
  for(i=0;i<d.ids.length;i++){
+  if(d.tier[i]>level&&i!==G41.sel&&!hotNodes[i])continue;
   var x=SX(d.x[i]),y=SY(d.y[i]);
   if(x<-8||y<-8||x>r.width+8||y>r.height+8)continue;
   drawn.nodes++;
   var rad=d.tier[i]===0?4.4:d.tier[i]===1?3:1.7;
   if(v.k<0.3&&d.tier[i]===2)rad=1.25;
+  g41Reserve(rects,x,y,rad+(i===G41.sel?6.5:1.5));
   ctx.globalAlpha=dim&&!hotNodes[i]&&i!==G41.sel?0.28:
    (G41.area&&d.areas[d.area[i]].id!==G41.area?0.25:0.92);
   ctx.fillStyle=cols[d.area[i]];
@@ -23613,21 +23813,32 @@ function g41DrawAll(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
   g41Arrow(ctx,SX(d.x[d.src[ri2]]),SY(d.y[d.src[ri2]]),
    SX(d.x[d.dst[ri2]]),SY(d.y[d.dst[ri2]]),acc,1,2.6,
    d.kind[ri2]===1?[6,4]:null)}
- /* 名称。倍率で出す層を変え、重なるものは省く */
- var rects=[];
+ /* 主要循環の番号も名称の衝突判定に入れる */
+ if(G41.loop<0&&!G41.selPath){
+  d.mainLoop.forEach(function(n){
+   var x4=SX(d.x[n]),y4=SY(d.y[n]);
+   if(x4<-16||y4<-16||x4>r.width+16||y4>r.height+16)return;
+   g41Reserve(rects,x4+12,y4+12,10)})}
+ /* 名称。倍率で出す層を変え、点・番号・他の名称と重なるものは省く */
  d.areas.forEach(function(a,ai){
   if(v.k>1.15)return;
   var x=SX(a.cx),y=SY(a.cy)-238*v.k;
   if(x<-90||x>r.width+90||y<16||y>r.height-10)return;
-  x=Math.max(74,Math.min(r.width-74,x));y=Math.max(16,y);
+  y=Math.max(16,y);
   ctx.font="700 17px \"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",sans-serif";
   ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.globalAlpha=G41.area&&G41.area!==a.id?0.35:0.95;
-  ctx.fillStyle=cols[ai];
   var w=ctx.measureText(a.label).width;
-  for(var q=0;q<rects.length;q++){var rc=rects[q];
-   if(x-w/2-7<rc[0]+rc[2]&&x+w/2+7>rc[0]&&y-13<rc[1]+rc[3]&&y+13>rc[1])return}
-  ctx.fillStyle=bg;ctx.globalAlpha*=0.85;
+  x=Math.max(w/2+8,Math.min(r.width-w/2-8,x));
+  var spot=null;
+  [[0,0],[0,-22],[0,22],[-34,0],[34,0],[0,-44],[0,44]].forEach(function(o){
+   if(spot)return;
+   var sx=Math.max(w/2+8,Math.min(r.width-w/2-8,x+o[0]));
+   var sy=Math.max(16,Math.min(r.height-16,y+o[1]));
+   if(!g41Overlap(sx-w/2-7,sy-13,w+14,26,rects,1))spot=[sx,sy]});
+  if(!spot)return;
+  x=spot[0];y=spot[1];
+  ctx.globalAlpha=(G41.area&&G41.area!==a.id?0.35:0.95)*0.85;
+  ctx.fillStyle=bg;
   ctx.fillRect(x-w/2-7,y-13,w+14,26);
   ctx.globalAlpha=G41.area&&G41.area!==a.id?0.35:0.95;
   ctx.fillStyle=cols[ai];ctx.fillText(a.label,x,y);
@@ -23646,84 +23857,123 @@ function g41DrawAll(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
   else if(d.tier[i]===2&&v.k>=1.5)pri=5;
   if(pri!=null)cand.push([pri,-d.deg[i],i,x2,y2])}
  cand.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
- var cap=v.k<0.4?30:v.k<0.8?52:v.k<1.5?80:130;
+ var cap=level===0?(r.width<640?14:22):level===1?44:96;
  cand.slice(0,cap*6).forEach(function(c){
   if(drawn.labels>=cap)return;
   var i=c[2];
-  if(g41Label(ctx,d.labels[i],c[3],c[4]-14,
+  if(g41Label(ctx,d.labels[i],c[3],c[4],
    {color:ink,bg:bg,rects:rects,bold:c[0]<=2,maxW:r.width<640?118:150,vw:r.width,vh:r.height,
+    dir:-Math.PI/2,clear:i===G41.sel?13:8,force:c[0]===0,
     alpha:dim&&!hotNodes[i]&&i!==G41.sel?0.55:1}))drawn.labels++});
- g41Particles(ctx,SX,SY,acc)}
+ /* 主要循環は番号順に追えるようにする */
+ if(G41.loop<0&&!G41.selPath){
+  d.mainLoop.forEach(function(n,i){
+   var x3=SX(d.x[n]),y3=SY(d.y[n]);
+   if(x3<-16||y3<-16||x3>r.width+16||y3>r.height+16)return;
+   ctx.globalAlpha=1;ctx.fillStyle=acc;
+   ctx.beginPath();ctx.arc(x3+12,y3+12,9,0,7);ctx.fill();
+   ctx.fillStyle=bg;ctx.font="700 13px sans-serif";
+   ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText(String(i+1),x3+12,y3+12.5)})}
+ ctx.globalAlpha=1}
 function g41Particles(ctx,SX,SY,acc){
  if(!G41.core||document.hidden||!G41.visible)return;
  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  var d=G41.core,now=performance.now()/1000,items=[];
  if(G41.mode==="all"){
   var rels=G41.loop>=0&&d.loops[G41.loop]?d.loops[G41.loop][2]:d.mainLoopRels;
-  rels.forEach(function(ri,i){items.push([ri,(now*0.22+i/rels.length)%1])})}
+  rels.forEach(function(ri,i){items.push({ri:ri,t:(now*0.22+i/rels.length)%1,
+   x1:SX(d.x[d.src[ri]]),y1:SY(d.y[d.src[ri]]),
+   x2:SX(d.x[d.dst[ri]]),y2:SY(d.y[d.dst[ri]]),bendSign:(ri%2)?1:-1})})}
  else if(G41.mode==="wave"&&G41.layout){
-  G41.layout.edges.forEach(function(ri){
-   var dep=G41.layout.depth[d.src[ri]];
-   if(dep!=null&&dep>=0)items.push([ri,(now*0.3+dep*0.16)%1])})}
+  var tree=G41.layout.edges.filter(function(e){return e.tree});
+  tree.slice(0,36).forEach(function(e,i){
+   var a=G41.layout.pos[e.from],b=G41.layout.pos[e.to];
+   if(!a||!b)return;
+   items.push({ri:e.rel,t:(now*0.3+i/Math.max(1,tree.length))%1,
+    x1:SX(a.x),y1:SY(a.y),x2:SX(b.x),y2:SY(b.y),bendSign:1})})}
  else return;
  items.forEach(function(it){
-  var ri=it[0],t=it[1];
-  var x1=SX(d.x[d.src[ri]]),y1=SY(d.y[d.src[ri]]),
-   x2=SX(d.x[d.dst[ri]]),y2=SY(d.y[d.dst[ri]]);
-  if(G41.mode==="wave"){
-   var a=G41.layout.pos[d.src[ri]],b=G41.layout.pos[d.dst[ri]];
-   if(!a||!b)return;
-   var v=g41View(document.getElementById("g41canvas"));
-   x1=a.x*v.k+v.x;y1=a.y*v.k+v.y;x2=b.x*v.k+v.x;y2=b.y*v.k+v.y}
-  var mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;
-  var bend=G41.mode==="all"?Math.min(46*v0(),len*0.14)*((ri%2)?1:-1):Math.min(38,len*0.12);
-  function v0(){return g41View(document.getElementById("g41canvas")).k}
-  var cx=mx-dy/len*bend*(G41.mode==="all"?1:1),cy=my+dx/len*bend;
-  var u=1-t,x=u*u*x1+2*u*t*cx+t*t*x2,y=u*u*y1+2*u*t*cy+t*t*y2;
+  var mx=(it.x1+it.x2)/2,my=(it.y1+it.y2)/2;
+  var dx=it.x2-it.x1,dy=it.y2-it.y1,len=Math.hypot(dx,dy)||1;
+  var bend=Math.min(38,len*0.12)*it.bendSign;
+  var cx=mx-dy/len*bend,cy=my+dx/len*bend;
+  var u=1-it.t,x=u*u*it.x1+2*u*it.t*cx+it.t*it.t*it.x2,
+   y=u*u*it.y1+2*u*it.t*cy+it.t*it.t*it.y2;
   ctx.globalAlpha=0.9;ctx.fillStyle=acc;
   ctx.beginPath();ctx.arc(x,y,3.4,0,7);ctx.fill();
   ctx.globalAlpha=0.25;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill()});
  ctx.globalAlpha=1}
-
 function g41DrawWave(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
  var d=G41.core,lay=G41.layout;
  var neighbors={};
  if(G41.sel>=0){neighbors[G41.sel]=1;
   d.out[G41.sel].concat(d.inn[G41.sel]).forEach(function(ri){
    neighbors[d.src[ri]]=1;neighbors[d.dst[ri]]=1})}
- lay.edges.forEach(function(ri){
-  var a=lay.pos[d.src[ri]],b=lay.pos[d.dst[ri]];if(!a||!b)return;
+ lay.edges.forEach(function(e){
+  var a=lay.pos[e.from],b=lay.pos[e.to];if(!a||!b)return;
   drawn.edges++;
-  var hot=ri===G41.selRel||(G41.sel>=0&&(d.src[ri]===G41.sel||d.dst[ri]===G41.sel));
-  var startEdge=G41.waveStart.indexOf(d.src[ri])>=0;
+  var hot=e.rel===G41.selRel||
+   (G41.sel>=0&&(e.from===G41.sel||e.to===G41.sel));
+  if(!e.tree&&!hot){
+   g41Arrow(ctx,SX(a.x),SY(a.y),SX(b.x),SY(b.y),edge,0.16,1,
+    d.kind[e.rel]===1?[6,4]:d.kind[e.rel]===2?[2,4]:null);return}
+  var rootEdge=lay.roots.indexOf(e.from)>=0||lay.roots.indexOf(e.to)>=0;
   g41Arrow(ctx,SX(a.x),SY(a.y),SX(b.x),SY(b.y),
-   hot?acc:edge,hot?0.98:G41.sel>=0&&G41.waveStart.indexOf(G41.sel)<0?0.16:startEdge?0.75:0.42,
-   hot?2.4:1.4,d.kind[ri]===1?[6,4]:d.kind[ri]===2?[2,4]:null)});
- var rects=[];
+   hot?acc:edge,hot?0.98:G41.sel>=0&&lay.roots.indexOf(G41.sel)<0&&
+    !neighbors[e.from]&&!neighbors[e.to]?0.22:rootEdge?0.8:0.5,
+   hot?2.4:1.4,d.kind[e.rel]===1?[6,4]:d.kind[e.rel]===2?[2,4]:null)});
+ /* 点と展開ボタンの場所を先に予約し、名称は優先順に重ならない
+    場所へ置く。収まらない名称は省き、点を押せば確認できる */
+ var rects=[],vis=[];
  var nodes=lay.nodes.slice().sort(function(a,b){
-  function pri(n){return n===G41.sel?0:G41.waveStart.indexOf(n)>=0?1:
-   lay.depth[n]>=0?2+lay.depth[n]:8-lay.depth[n]}
+  function pri(n){return n===G41.sel?0:lay.roots.indexOf(n)>=0?1:
+   2+lay.pos[n].absDepth}
   return pri(a)-pri(b)||d.deg[b]-d.deg[a]});
  nodes.forEach(function(n){
-  var p=lay.pos[n],x=SX(p.x),y=SY(p.y);
-  if(x<-160||y<-30||x>r.width+160||y>r.height+30)return;
+  var q=lay.pos[n],x=SX(q.x),y=SY(q.y);
+  if(x<-170||y<-34||x>r.width+170||y>r.height+34)return;
   drawn.nodes++;
-  var isStart=G41.waveStart.indexOf(n)>=0;
-  ctx.globalAlpha=G41.sel>=0&&!neighbors[n]&&G41.waveStart.indexOf(G41.sel)<0?0.4:1;
+  var isRoot=lay.roots.indexOf(n)>=0;
+  var rad=isRoot?8:n===G41.sel?6.5:4.4;
+  var btn=q.hidden>0&&!isRoot?
+   [x+Math.cos(q.angle)*13,y+Math.sin(q.angle)*13]:null;
+  vis.push({n:n,q:q,x:x,y:y,isRoot:isRoot,rad:rad,btn:btn});
+  g41Reserve(rects,x,y,rad+(isRoot||n===G41.sel?6.5:1.5));
+  if(btn)g41Reserve(rects,btn[0],btn[1],8)});
+ vis.forEach(function(o){
+  var n=o.n,q=o.q,x=o.x,y=o.y;
+  ctx.globalAlpha=G41.sel>=0&&!neighbors[n]&&
+   lay.roots.indexOf(G41.sel)<0?0.4:1;
   ctx.fillStyle=cols[d.area[n]];
-  ctx.beginPath();ctx.arc(x,y,isStart?7:n===G41.sel?6:4.2,0,7);ctx.fill();
-  if(isStart||n===G41.sel){ctx.strokeStyle=acc;ctx.lineWidth=2;
-   ctx.beginPath();ctx.arc(x,y,(isStart?7:6)+5,0,7);ctx.stroke()}
-  ctx.globalAlpha=1;
-  var align=p.depth<0?"right":"left";
-  var lx=p.depth<0?x-12:x+12;
-  if(g41Label(ctx,d.labels[n],lx,y,
-   {color:ink,bg:bg,rects:rects,bold:isStart||n===G41.sel,maxW:r.width<640?150:190,align:align,vw:r.width,vh:r.height,
-    alpha:G41.sel>=0&&!neighbors[n]&&G41.waveStart.indexOf(G41.sel)<0?0.55:1}))
-   drawn.labels++});
- g41Particles(ctx,SX,SY,acc)}
+  ctx.beginPath();ctx.arc(x,y,o.rad,0,7);ctx.fill();
+  if(o.isRoot||n===G41.sel){ctx.strokeStyle=acc;ctx.lineWidth=2;
+   ctx.beginPath();ctx.arc(x,y,o.rad+5,0,7);ctx.stroke()}
+  /* 先が開ける点には、外側へ小さな丸を付ける */
+  if(o.btn){
+   var bx=o.btn[0],by=o.btn[1];
+   ctx.globalAlpha=1;ctx.fillStyle=bg;ctx.strokeStyle=acc;ctx.lineWidth=1.4;
+   ctx.beginPath();ctx.arc(bx,by,7,0,7);ctx.fill();ctx.stroke();
+   ctx.strokeStyle=acc;ctx.beginPath();
+   ctx.moveTo(bx-3.5,by);ctx.lineTo(bx+3.5,by);
+   if(!q.open){ctx.moveTo(bx,by-3.5);ctx.lineTo(bx,by+3.5)}
+   ctx.stroke()}
+  ctx.globalAlpha=1});
+ vis.forEach(function(o){
+  var n=o.n;
+  if(g41Label(ctx,d.labels[n],o.x,o.y,
+   {color:ink,bg:bg,rects:rects,bold:o.isRoot||n===G41.sel,
+    maxW:r.width<640?132:168,vw:r.width,vh:r.height,
+    dir:o.isRoot?Math.PI/2:o.q.angle,
+    clear:o.isRoot?16:n===G41.sel?12:8,
+    clearFar:o.btn?22:null,clearDir:o.q.angle,
+    force:o.isRoot||n===G41.sel,
+    alpha:G41.sel>=0&&!neighbors[n]&&lay.roots.indexOf(G41.sel)<0?0.55:1}))
+   drawn.labels++})}
 function g41DrawConcl(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
  var d=G41.core,lay=G41.layout;
+ /* 点と本数の丸の場所を先に予約し、名称は重ならない場所へ置く */
+ var rects=[];
  var selKeys={};
  if(G41.selPath&&d.paths[G41.selPath]){
   var sp=d.paths[G41.selPath];
@@ -23731,42 +23981,55 @@ function g41DrawConcl(ctx,r,v,SX,SY,bg,ink,mut,edge,acc,cols,drawn){
  lay.edges.forEach(function(e){
   var a=lay.pos[e.from],b=lay.pos[e.to];if(!a||!b)return;
   drawn.edges++;
+  /* 色は最後の区間だけの向き。それより手前は向きを付けない */
   var dirs=Object.keys(e.dirs);
-  var col=dirs.length===1&&dirs[0]==="1"?"#1a7f4b":
-   dirs.length===1&&dirs[0]==="-1"?"#c0392b":edge;
+  var col=edge;
+  if(e.final&&dirs.length===1&&dirs[0]==="1")col="#1a7f4b";
+  else if(e.final&&dirs.length===1&&dirs[0]==="-1")col="#c0392b";
   var hot=G41.selPath&&selKeys[e.from]&&selKeys[e.to];
-  var alpha=G41.selPath?(hot?0.98:0.14):0.62;
+  var alpha=G41.selPath?(hot?0.98:0.14):e.final?0.9:0.55;
   if(e.rel===G41.selRel){col=acc;alpha=1}
   g41Arrow(ctx,SX(a.x),SY(a.y),SX(b.x),SY(b.y),col,alpha,
-   hot||e.rel===G41.selRel?2.6:1.6,
+   hot||e.rel===G41.selRel?2.6:e.final?2:1.5,
    d.kind[e.rel]===1?[6,4]:d.kind[e.rel]===2?[2,4]:null);
-  if(e.count>1&&v.k>0.45){
+  if((e.count>1||e.skipped>0)&&v.k>0.32){
    var mx=(SX(a.x)+SX(b.x))/2,my=(SY(a.y)+SY(b.y))/2;
+   g41Reserve(rects,mx,my,11);
    ctx.globalAlpha=G41.selPath&&!hot?0.3:0.95;
    ctx.fillStyle=bg;ctx.strokeStyle=col;ctx.lineWidth=1.2;
    ctx.beginPath();ctx.arc(mx,my,10,0,7);ctx.fill();ctx.stroke();
    ctx.fillStyle=ink;ctx.font="13px sans-serif";ctx.textAlign="center";
-   ctx.textBaseline="middle";ctx.fillText(String(e.count),mx,my);
+   ctx.textBaseline="middle";
+   ctx.fillText(e.count>1?String(e.count):"…",mx,my);
    ctx.globalAlpha=1}});
- var rects=[];
  var keys=Object.keys(lay.pos).sort(function(a,b){
   var na=lay.nodes[a],nb=lay.nodes[b];
-  function pri(k){return selKeys[k]?0:lay.nodes[k].dist}
+  function pri(k){return selKeys[k]?0:lay.nodes[k].dist===0?1:
+   lay.nodes[k].start?2:3}
   return pri(a)-pri(b)||nb.paths-na.paths});
+ var vis=[];
  keys.forEach(function(k){
-  var p=lay.pos[k],n=p.node,x=SX(p.x),y=SY(p.y);
-  if(x<-170||y<-30||x>r.width+170||y>r.height+30)return;
+  var q=lay.pos[k],n=q.node,x=SX(q.x),y=SY(q.y);
+  if(x<-170||y<-34||x>r.width+170||y>r.height+34)return;
   drawn.nodes++;
-  var isEnd=p.dist===0;
-  ctx.globalAlpha=G41.selPath&&!selKeys[k]?0.35:1;
-  ctx.fillStyle=cols[d.area[n]];
-  ctx.beginPath();ctx.arc(x,y,isEnd?8:n===G41.sel?6:4.2,0,7);ctx.fill();
-  if(isEnd||n===G41.sel){ctx.strokeStyle=acc;ctx.lineWidth=2;
-   ctx.beginPath();ctx.arc(x,y,(isEnd?8:6)+5,0,7);ctx.stroke()}
-  ctx.globalAlpha=1;
-  if(g41Label(ctx,isEnd?lay.tgt.label:d.labels[n],x,y-20,
-   {color:ink,bg:bg,rects:rects,bold:isEnd||n===G41.sel,maxW:r.width<640?140:180,vw:r.width,vh:r.height,
-    alpha:G41.selPath&&!selKeys[k]?0.5:1}))drawn.labels++})}
+  var isEnd=q.dist===0;
+  var rad=isEnd?8:n===G41.sel?6:4.2;
+  vis.push({k:k,n:n,x:x,y:y,isEnd:isEnd,rad:rad});
+  g41Reserve(rects,x,y,rad+(isEnd||n===G41.sel?6.5:1.5))});
+ vis.forEach(function(o){
+  ctx.globalAlpha=G41.selPath&&!selKeys[o.k]?0.35:1;
+  ctx.fillStyle=cols[d.area[o.n]];
+  ctx.beginPath();ctx.arc(o.x,o.y,o.rad,0,7);ctx.fill();
+  if(o.isEnd||o.n===G41.sel){ctx.strokeStyle=acc;ctx.lineWidth=2;
+   ctx.beginPath();ctx.arc(o.x,o.y,o.rad+5,0,7);ctx.stroke()}
+  ctx.globalAlpha=1});
+ vis.forEach(function(o){
+  if(g41Label(ctx,o.isEnd?lay.tgt.label:d.labels[o.n],o.x,o.y,
+   {color:ink,bg:bg,rects:rects,bold:o.isEnd||o.n===G41.sel,
+    maxW:r.width<640?124:152,vw:r.width,vh:r.height,
+    dir:-Math.PI/2,clear:o.isEnd?16:o.n===G41.sel?12:8,
+    force:o.isEnd||o.n===G41.sel||!!selKeys[o.k],
+    alpha:G41.selPath&&!selKeys[o.k]?0.5:1}))drawn.labels++})}
 function g41StartAnim(){
  if(G41.raf)return;
  function frame(){
@@ -23775,7 +24038,7 @@ function g41StartAnim(){
   if(!cv||!G41.core||document.hidden||!G41.visible)return;
   if(G41.mode==="concl")return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  g41Draw();
+  g41Draw(true);
   G41.raf=requestAnimationFrame(frame)}
  G41.raf=requestAnimationFrame(frame)}
 
@@ -23790,15 +24053,13 @@ function g41LeadText(){
    var n=ED.news.filter(function(x){return x.id===G41.waveNews})[0];
    if(n)return newsHeadline(n)+"。起点から先の分岐と、同じ状態への再合流を追えます。"}
   var s=G41.waveStart[0];
-  return(s!=null?d.labels[s]:"材料")+"から先へ、関係をたどって広がります。分かれた先が同じ状態へ戻る場所も、1つの点にまとめています。"}
+  return(s!=null?d.labels[s]:"材料")+"を中央に置き、先と手前へ放射状に広がります。外側に丸の付いた点を押すと、その先が開きます。"}
  if(G41.mode==="concl"){
   var t=d.targets.filter(function(x){return x.id===G41.concl})[0];
-  if(t)return t.label+"へ届く材料が、上から集まります。最後の区間が押し上げる側の経路"+t.dirs.up+
-   "本、押し下げる側"+t.dirs.down+"本、条件次第"+t.dirs.cond+
-   "本が登録されています。本数は影響の大きさではありません。"}
+  if(t)return t.label+"へ届く主要な材料を、上から集めています。色は最後の区間だけの向きです。経路をさらに表示すると、材料が増えます。"}
  if(G41.loop>=0&&d.loops[G41.loop])
   return"循環を1つ開いています。矢印をたどると出発点へ戻ります。条件がそろわない場所では循環は止まります。";
- return"物価→政策金利→借入→消費と投資→景気→物価の循環を中心に、8つの領域のつながりを見ます。拡大すると省略していた項目が現れます。"}
+ return"主要な項目だけに集約して見せています。番号は主要循環の順路です。拡大すると、省略していた項目と関係が段階的に現れます。"}
 function g41BarHTML(){
  var d=G41.core,h="";
  if(!d)return"";
@@ -23820,9 +24081,9 @@ function g41BarHTML(){
     esc(typeof flowNewsShort==="function"?flowNewsShort(n.id):newsHeadline(n))+"</option>"});
   h+="</select>";
   h+='<button type="button" class="g41btn" data-g41depth="-1"'+
-   (G41.waveDepth<=2?" disabled":"")+'>手前まで</button>';
+   (G41.waveDepth<=1?" disabled":"")+'>枝を絞る</button>';
   h+='<button type="button" class="g41btn" data-g41depth="1"'+
-   (G41.waveDepth>=6?" disabled":"")+'>先まで広げる</button>';
+   (G41.waveDepth>=4?" disabled":"")+'>先まで広げる</button>';
   h+='<button type="button" class="g41btn" data-g41cap="1">枝を増やす</button>'}
  else{
   h+='<select id="g41mktsel" aria-label="市場を選ぶ">'+
@@ -23831,7 +24092,9 @@ function g41BarHTML(){
      esc(t.label)+"へ届く材料</option>"}).join("")+"</select>";
   var t2=d.targets.filter(function(x){return x.id===G41.concl})[0];
   if(t2&&G41.conclShown<t2.paths.length)
-   h+='<button type="button" class="g41btn" data-g41morepaths="1">経路をさらに表示</button>'}
+   h+='<button type="button" class="g41btn" data-g41morepaths="1">経路をさらに表示</button>';
+  h+='<button type="button" class="g41btn" data-g41concldetail="1" aria-pressed="'+
+   (!!G41.conclDetail)+'">'+(G41.conclDetail?"簡略に戻す":"途中の細部を表示")+"</button>"}
  h+='<span class="g41zoom"><button type="button" class="g41btn" data-g41zoom="out" aria-label="縮小">−</button>'+
   '<button type="button" class="g41btn" data-g41zoom="in" aria-label="拡大">＋</button>'+
   '<button type="button" class="g41btn" data-g41zoom="fit">全体表示</button>'+
@@ -23839,8 +24102,10 @@ function g41BarHTML(){
  return h}
 function g41LegendHTML(){
  if(G41.mode==="concl")
-  return'<i class="up"></i>最後の区間が押し上げる側　<i class="down"></i>押し下げる側　<i></i>条件次第<br>丸数字は同じ区間を通る経路の本数';
- return'<i></i>実線は定義と会計と計算　<i class="dash"></i>破線は条件付きの関係<br><i class="faint"></i>薄線は文脈を示す関係'}
+  return'<i class="up"></i>最後の区間が押し上げる側　<i class="down"></i>押し下げる側　<i></i>条件次第<br>丸数字は同じ区間を通る経路の本数です。…は途中の項目を省略した区間です。名称が出ていない点は押すと確認できます';
+ if(G41.mode==="wave")
+  return'起点は中央です。矢印の向きが関係の向きです。外側に丸の付いた点を押すと、その先が開きます。名称が出ていない点は押すと確認できます<br><i></i>実線は定義と会計と計算　<i class="dash"></i>破線は条件付きの関係';
+ return'番号は主要循環の順路です。拡大すると項目と関係が段階的に増えます。名称が出ていない点は押すと確認できます<br><i></i>実線は定義と会計と計算　<i class="dash"></i>破線は条件付きの関係　<i class="faint"></i>薄線は文脈を示す関係'}
 function g41SyncUI(){
  document.querySelectorAll("[data-g41mode]").forEach(function(b){
   b.setAttribute("aria-pressed",b.dataset.g41mode===G41.mode?"true":"false")});
@@ -23869,6 +24134,10 @@ function g41SelectNode(i,opts){
   if(cv&&d){
    if(G41.mode==="all")g41CenterOn(cv,d.x[i],d.y[i],Math.max(g41View(cv).k,0.85));
    else{var lay=g41Layout(),p=lay.pos[i];
+    if(!p&&G41.mode==="concl"){
+     var ks=Object.keys(lay.pos);
+     for(var ki=0;ki<ks.length;ki++)
+      if(lay.pos[ks[ki]].node===i){p=lay.pos[ks[ki]];break}}
     if(p)g41CenterOn(cv,p.x,p.y,Math.max(g41View(cv).k,0.8))}}}
  if(opts.push)g41PushHash();else g41ReplaceHash();
  g41SyncUI();g41Draw();
@@ -23919,9 +24188,9 @@ function g41Panel(){
    "<p>最後の項目から最初の項目へ戻ります。各区間を押すと、成り立つ条件と逆に働く力が見られます。</p>"}
  else if(G41.mode==="all"){
   h+="<h2>まず循環を追う</h2>"+g41ChainHTML(d.mainLoop.concat([d.mainLoop[0]]))+
-   "<p>点を押すと、その項目から先と手前が見られます。拡大すると、省略していた項目の名称が現れます。</p>"}
+   "<p>図の番号は、この順路の番号です。点を押すと、その項目から先と手前が見られます。拡大すると、省略していた項目と関係が段階的に現れます。</p>"}
  else if(G41.mode==="wave"){
-  h+="<h2>分岐の読み方</h2><p>中心の材料から右へ先の状態、左へ手前の材料が広がります。分かれた先が同じ状態へ戻る場合は、同じ点に線が集まります。途中の点を押すと、そこを中心に読み続けられます。</p>"}
+  h+="<h2>分岐の読み方</h2><p>起点を中央に置き、先の状態と手前の材料が上下左右へ広がります。初期表示は主要な分岐だけです。外側に丸の付いた点を押すと、その先が開きます。薄い線は、分かれた先が同じ状態へ戻る再合流です。</p>"}
  el.innerHTML=h;g41BindPanel(el)}
 function g41NodeHTML(i){
  var d=G41.core,a=d.areas[d.area[i]];
@@ -23983,7 +24252,13 @@ function g41ConclListHTML(){
    h+='<button type="button" class="g41rel" data-g41path="'+esc(pid)+'">'+
     '<span class="t">'+esc(p[0]||d.labels[p[1][0]]+"から"+lay.tgt.label)+
     '</span><span class="kind">'+p[1].length+"項目</span></button>"})});
- h+="<p>共通する区間は図の中で1本にまとめています。方向は最後の区間だけの向きで、材料全体の向きは起点の条件で決まります。線の太さと本数から影響の大きさは作っていません。</p>";
+ h+="<p>共通する区間は図の中で1本にまとめています。色と方向は最後の区間だけの向きで、材料全体の向きは起点の条件で決まります。線の太さと本数から影響の大きさは作っていません。</p>";
+ var tg=lay.tgt;
+ if(tg&&tg.dirs)h+="<h3>経路数の内訳</h3><p>"+esc(tg.label)+
+  "へ届く登録経路は"+tg.paths.length+"本です。最後の区間が押し上げる側"+
+  tg.dirs.up+"本、押し下げる側"+tg.dirs.down+"本、条件次第"+tg.dirs.cond+
+  "本です。図に表示中は"+lay.pids.length+
+  "本です。本数は影響の大きさではありません。</p>";
  return h}
 function g41AreaHTML(areaId){
  var d=G41.core,a=d.areas.filter(function(x){return x.id===areaId})[0];
@@ -24013,7 +24288,7 @@ function g41BindPanel(el){
    G41.selRel=-1;g41SyncUI();g41Draw()}});
  el.querySelectorAll("[data-g41wavefrom]").forEach(function(b){
   b.onclick=function(){var i=+b.dataset.g41wavefrom;
-   G41.waveStart=[i];G41.waveNews=null;G41.selCase=null;G41.sel=i;
+   G41.waveStart=[i];G41.waveNews=null;G41.selCase=null;G41.sel=i;G41.waveOpen=null;
    G41.layout=null;g41SetMode("wave")}});
  el.querySelectorAll("[data-g41allfrom]").forEach(function(b){
   b.onclick=function(){var i=+b.dataset.g41allfrom;
@@ -24043,10 +24318,10 @@ function g41BindBar(){
  if(ms)ms.onchange=function(){
   if(ms.value==="case")return;
   G41.selCase=null;G41.layout=null;
-  if(ms.value==="boj"){G41.waveNews=null;
+  if(ms.value==="boj"){G41.waveNews=null;G41.waveOpen=null;
    G41.waveStart=[G41.core.idx["core_policy_decision"]];
    G41.sel=G41.waveStart[0]}
-  else{G41.waveNews=ms.value.slice(5);
+  else{G41.waveNews=ms.value.slice(5);G41.waveOpen=null;
    G41.waveStart=g41NewsStarts(G41.waveNews);
    G41.sel=G41.waveStart[0]!=null?G41.waveStart[0]:-1}
   g41PushHash();g41SyncUI();
@@ -24054,22 +24329,27 @@ function g41BindBar(){
   if(cv){delete G41.views.wave;g41Draw();g41SyncEntry()}
   g41StartAnim()};
  var ks=document.getElementById("g41mktsel");
- if(ks)ks.onchange=function(){G41.concl=ks.value;G41.conclShown=16;
+ if(ks)ks.onchange=function(){G41.concl=ks.value;G41.conclShown=8;G41.conclDetail=false;
   G41.selPath=null;G41.layout=null;g41PushHash();g41SyncUI();
   var cv=document.getElementById("g41canvas");
   if(cv){delete G41.views.concl;g41Draw();g41SyncEntry()}};
  bar.querySelectorAll("[data-g41depth]").forEach(function(b){
-  b.onclick=function(){G41.waveDepth=Math.max(2,Math.min(6,
-   G41.waveDepth+ +b.dataset.g41depth));G41.layout=null;
+  b.onclick=function(){G41.waveDepth=Math.max(1,Math.min(4,
+   G41.waveDepth+ +b.dataset.g41depth));G41.waveOpen=null;G41.layout=null;
    g41SyncUI();var cv=document.getElementById("g41canvas");
    if(cv){delete G41.views.wave;g41Draw();g41SyncEntry()}g41StartAnim()}});
  bar.querySelectorAll("[data-g41cap]").forEach(function(b){
-  b.onclick=function(){G41.waveCap=Math.min(64,G41.waveCap+16);
+  b.onclick=function(){G41.waveCap=Math.min(16,G41.waveCap+3);
    G41.layout=null;g41SyncUI();
    var cv=document.getElementById("g41canvas");
    if(cv){delete G41.views.wave;g41Draw();g41SyncEntry()}g41StartAnim()}});
  bar.querySelectorAll("[data-g41morepaths]").forEach(function(b){
-  b.onclick=function(){G41.conclShown+=16;G41.layout=null;g41SyncUI();
+  b.onclick=function(){G41.conclShown+=8;G41.layout=null;g41SyncUI();
+   var cv=document.getElementById("g41canvas");
+   if(cv){delete G41.views.concl;g41Draw();g41SyncEntry()}}});
+ bar.querySelectorAll("[data-g41concldetail]").forEach(function(b){
+  b.onclick=function(){G41.conclDetail=!G41.conclDetail;
+   G41.layout=null;g41SyncUI();
    var cv=document.getElementById("g41canvas");
    if(cv){delete G41.views.concl;g41Draw();g41SyncEntry()}}});
  bar.querySelectorAll("[data-g41zoom]").forEach(function(b){
@@ -24085,9 +24365,11 @@ function g41BindBar(){
   b.onclick=function(){G41.sel=-1;G41.selRel=-1;G41.selPath=null;
    G41.loop=-1;G41.area="";g41ReplaceHash();g41SyncUI();g41Draw()}})}
 function g41Hit(cv,px,py){
- var d=G41.core,v=g41View(cv),best=-1,bd=20;
+ var d=G41.core,v=g41View(cv),best=-1,bd=26;
  if(G41.mode==="all"){
+  var level=g41Level(v.k);
   for(var i=0;i<d.ids.length;i++){
+   if(d.tier[i]>level&&i!==G41.sel)continue;
    var x=d.x[i]*v.k+v.x,y=d.y[i]*v.k+v.y;
    var dist=Math.hypot(x-px,y-py);
    if(dist<bd){bd=dist;best=i}}
@@ -24136,9 +24418,17 @@ function g41BindCanvas(cv){
   var r=cv.getBoundingClientRect();
   var hit=g41Hit(cv,e.clientX-r.left,e.clientY-r.top);
   if(hit>=0){
-   if(G41.mode==="wave"&&hit===G41.sel&&G41.waveStart.indexOf(hit)<0){
-    G41.waveStart=[hit];G41.waveNews=null;G41.selCase=null;G41.layout=null;
-    g41PushHash();g41SyncUI();delete G41.views.wave;g41Draw();g41SyncEntry();g41StartAnim();return}
+   if(G41.mode==="wave"){
+    var lay=g41Layout(),q=lay.pos[hit];
+    if(q&&(q.hidden>0||q.open)&&lay.roots.indexOf(hit)<0){
+     if(!G41.waveOpen){G41.waveOpen={};
+      lay.nodes.forEach(function(n){
+       if(lay.pos[n].open)G41.waveOpen[n]=1})}
+     if(G41.waveOpen[hit])delete G41.waveOpen[hit];
+     else G41.waveOpen[hit]=1;
+     G41.sel=hit;G41.selRel=-1;G41.selPath=null;G41.layout=null;
+     g41ReplaceHash();g41SyncUI();g41Draw();g41SyncEntry();
+     g41EnsureDetail();return}}
    g41SelectNode(hit,{})}
   else{
    var now=Date.now();
@@ -24190,7 +24480,7 @@ function g41BindCases(){
  box.querySelectorAll("[data-g41case]").forEach(function(b){
   b.onclick=function(){G41.selCase=b.dataset.g41case;G41.waveNews=null;
    var c=G41.core.cases.filter(function(x){return x.id===G41.selCase})[0];
-   if(c&&c.states.length){G41.waveStart=c.states.slice(0,3);G41.sel=c.states[0]}
+   if(c&&c.states.length){G41.waveStart=c.states.slice(0,3);G41.sel=c.states[0];G41.waveOpen=null}
    G41.layout=null;G41.mode="wave";g41PushHash();g41SyncUI();
    var cv=document.getElementById("g41canvas");
    if(cv){delete G41.views.wave;g41Draw();g41SyncEntry();
@@ -24236,7 +24526,7 @@ function g41Search(q){
    var btn=document.querySelector('[data-g41case="'+b.dataset.g41scase+'"]');
    G41.selCase=b.dataset.g41scase;G41.waveNews=null;
    var c=d.cases.filter(function(x){return x.id===G41.selCase})[0];
-   if(c&&c.states.length){G41.waveStart=c.states.slice(0,3);G41.sel=c.states[0]}
+   if(c&&c.states.length){G41.waveStart=c.states.slice(0,3);G41.sel=c.states[0];G41.waveOpen=null}
    G41.layout=null;G41.mode="wave";g41PushHash();g41SyncUI();
    var cv=document.getElementById("g41canvas");
    if(cv){delete G41.views.wave;g41Draw();g41SyncEntry()}g41StartAnim()}})}
