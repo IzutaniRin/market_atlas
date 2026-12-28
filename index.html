@@ -175,7 +175,7 @@ nav .wrap{padding-top:0;padding-bottom:0}
 .hero{gap:2px 36px;padding-top:0;padding-bottom:0}
 .hero h1{margin:0 0 2px;line-height:1.3}
 .hero .src{margin:0 0 2px;line-height:1.35}
-.hero .tnode{padding-top:3px;padding-bottom:3px}}.retail-ed .ind-series .r-vs small,.retail-ed .ind-series .r-vs b{white-space:normal;overflow-wrap:anywhere;line-height:1.55}</style>
+.hero .tnode{padding-top:3px;padding-bottom:3px}}.retail-ed .ind-series .r-vs small,.retail-ed .ind-series .r-vs b{white-space:normal;overflow-wrap:anywhere;line-height:1.55}.rs{max-width:770px;margin:0 auto}.rs h2{margin:40px 0 12px;min-height:0;display:block}.rs h3{margin:24px 0 8px;font-size:17px;line-height:1.6}.rs .rs-part{margin-top:44px}.rs-meta{font-size:13px;color:var(--mut);line-height:1.6}.rs-toc{list-style:none;padding:0;margin:8px 0 0}.rs-toc li{border-bottom:1px solid var(--line)}.rs-toc a,.rs-toc .rs-soon{display:flex;gap:12px;align-items:baseline;padding:12px 2px;min-height:44px}.rs-toc a:hover .rs-num{color:var(--acc)}.rs-num{font-size:13px;color:var(--mut);white-space:nowrap}.rs-soon{color:var(--mut)}.rs-formula{background:var(--chip);border-radius:8px;padding:14px 16px;margin:0 0 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;line-height:1.7;overflow-wrap:anywhere}.rs-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6;margin:0 0 16px}.rs-table th,.rs-table td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.rs-table th{font-weight:650}.rs-table td.n,.rs-table th.n{text-align:right;white-space:nowrap}.rs-verdict{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}.rs-verdict p{margin:0}.rs-refs{font-size:13px;line-height:1.7;padding-left:20px}.rs-refs li{margin:0 0 8px;overflow-wrap:anywhere}.rs ul{padding-left:22px}.rs li{margin:0 0 6px}@media(max-width:640px){.rs-table{table-layout:fixed}.rs-table td.n,.rs-table th.n{white-space:normal}}</style>
 <style id="atlas-ui">
 
 :root{color-scheme:light;--paper:#fff;--bg:#fff;--card:#fff;--ink:#121e36;--mut:#62718a;--line:#e4e9f2;--light:#f5f7fb;--b:#285aee;--soft:#edf3ff;--sea:#007a8a;--s2:#e0f2f5;--negative:#b03a2c;--negative2:#fdefec;--dot:#b2c6e571;--mesh:#eff5ff;--haze:#d5e7ff;--shadow:0 7px 16px #1c3d8a09,0 2px 4px #14265909;--bar:#ffffffef;--acc:#285aee;--cool:#285aee;--warm:#007a8a;--chip:#edf3ff;--node:#fff;--edge:#aebfd9;--face:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI",sans-serif}
@@ -1189,7 +1189,7 @@ body[data-page="loops"] .wrap,body[data-page="loop"] .wrap,body[data-page="unkno
 .headdate{font-size:13px;color:var(--mut);white-space:nowrap}
 .headsearch{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ref-blue);font-size:13px;font-weight:650;cursor:pointer}
 .headsearch:hover{border-color:var(--ref-blue)}
-.bottomnav{grid-template-columns:repeat(5,1fr)}
+.bottomnav{grid-template-columns:repeat(6,1fr)}
 
 /* ホーム: 左に主役カード、右に主要ニュース、下に主要相場、次に2枚のカード */
 .homecard{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px #1426590d;padding:26px 28px}
@@ -5101,7 +5101,7 @@ body[data-page="sarudemo"] .footlinks a[href="#/sarudemo"]{color:var(--b);font-w
 @media(prefers-reduced-motion:reduce){.se-list .indrow{transition:none}}
 </style>
 <style>
-/* タブ5つ(主要相場・ニュース・指標・記事・全体図):
+/* タブ6つ(主要相場・ニュース・指標・記事・全体図・研究):
    スマホ下部は全タブ同じ高さで図と名前の頭をそろえる。
    PC上部は中幅で間隔と補助表示を詰めて1行に収める。文字は24/17/13pxのみ。 */
 @media(max-width:700px){
@@ -5463,6 +5463,8 @@ color:var(--mut);font-size:13px}
 </style>
 <style>
 .r46tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+a.g41btn{display:inline-flex;align-items:center;text-decoration:none}
+#r46sec{scroll-margin-top:max(72px,calc(var(--navh,50px) + 14px))}
 .r46list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 .r46item{display:block;width:100%;text-align:left;appearance:none;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:12px 2px;cursor:pointer;min-height:44px}
 .r46item b{display:block;font-size:17px;line-height:1.55;font-weight:700}
@@ -5493,7 +5495,7 @@ body.r46sheet-open{overflow:hidden}
 .r46table td::before{content:attr(data-h);display:block;font-size:13px;color:var(--mut);font-weight:700}}
 </style>
 </head><body>
-<header class="top"><div class="headwrap head" id="nav"><a class="brand" href="#/market"><span>ニュースと市場のつながり</span></a><nav class="topnav" aria-label="主要"><a href="#/market" class="on" aria-current="page">主要相場</a><a href="#/news">ニュース</a><a href="#/indicators">指標</a><a href="#/articles">記事</a><a href="#/map">全体図</a></nav></div></header><div id="stickyback" hidden></div>
+<header class="top"><div class="headwrap head" id="nav"><a class="brand" href="#/market"><span>ニュースと市場のつながり</span></a><nav class="topnav" aria-label="主要"><a href="#/market" class="on" aria-current="page">主要相場</a><a href="#/news">ニュース</a><a href="#/indicators">指標</a><a href="#/articles">記事</a><a href="#/map">全体図</a><a href="#/research">研究</a></nav></div></header><div id="stickyback" hidden></div>
 <main class="wrap" id="app"><!--hero-prerender:start--><div id="prerender"><div class="single"><div><h1>主要相場</h1><p class="small">12月16日時点</p></div><div class="board" id="mktboard"><h2 class="mktgroup">日本株</h2><button type="button" class="quote" data-market-id="nikkei225" aria-haspopup="dialog" aria-label="日経平均 58,033.11円 前営業日比 −165.10円（−0.28％）。押すと5年・10年の水準が見られます"><span class="name">日経平均</span><span class="qvals"><span class="price"><span class="pnum d2">58,033.11</span><span class="punit">円</span></span><span class="delta d2 s-neg">−0.28％</span></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="quote" data-market-id="topix" aria-haspopup="dialog" aria-label="TOPIX 3,748.34 前営業日比 −37.50（−0.99％）。押すと5年・10年の水準が見られます"><span class="name">TOPIX</span><span class="qvals"><span class="price"><span class="pnum d2">3,748.34</span></span><span class="delta d2 s-neg">−0.99％</span></span><span class="chev" aria-hidden="true">›</span></button><h2 class="mktgroup">米国株</h2><button type="button" class="quote" data-market-id="sp500" aria-haspopup="dialog" aria-label="S&amp;P500 6,974.08 前営業日比 +80.62（+1.17％）。押すと5年・10年の水準が見られます"><span class="name">S&amp;P500</span><span class="qvals"><span class="price"><span class="pnum d2">6,974.08</span></span><span class="delta d2 s-pos">+1.17％</span></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="quote" data-market-id="nasdaq" aria-haspopup="dialog" aria-label="NASDAQ総合 23,448.50 前営業日比 +342.07（+1.48％）。押すと5年・10年の水準が見られます"><span class="name">NASDAQ総合</span><span class="qvals"><span class="price"><span class="pnum d2">23,448.50</span></span><span class="delta d2 s-pos">+1.48％</span></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="quote" data-market-id="ny_dow" aria-haspopup="dialog" aria-label="NYダウ 47,916.42ドル 前営業日比 +202.91ドル（+0.43％）。押すと5年・10年の水準が見られます"><span class="name">NYダウ</span><span class="qvals"><span class="price"><span class="pnum d2">47,916.42</span><span class="punit">ドル</span></span><span class="delta d2 s-pos">+0.43％</span></span><span class="chev" aria-hidden="true">›</span></button><h2 class="mktgroup">為替</h2><button type="button" class="quote" data-market-id="usdjpy" aria-haspopup="dialog" aria-label="ドル円 162.24円 前営業日比 +0.28％（幅は出典に明記なし）。押すと5年・10年の水準が見られます"><span class="name">ドル円</span><span class="qvals"><span class="price"><span class="pnum d2">162.24</span><span class="punit">円</span></span><span class="delta d2 s-pos">+0.28％</span></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="quote" data-market-id="eurusd" aria-haspopup="dialog" aria-label="ユーロドル 1.066ドル 前営業日比 −0.9％（幅は出典に明記なし）。押すと5年・10年の水準が見られます"><span class="name">ユーロドル</span><span class="qvals"><span class="price"><span class="pnum d3">1.066</span><span class="punit">ドル</span></span><span class="delta d1 s-neg">−0.9％</span></span><span class="chev" aria-hidden="true">›</span></button><h2 class="mktgroup">金利</h2><button type="button" class="quote" data-market-id="jgb5" aria-haspopup="dialog" aria-label="日本5年債利回り 未取得。押すと予想と年限が見られます"><span class="name">日本5年債利回り</span><span class="qvals"><span class="price unacq">未取得</span></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="quote" data-market-id="jgb10" aria-haspopup="dialog" aria-label="日本10年債利回り 2.560％ 前営業日比 −0.010ポイント。押すと5年・10年の水準が見られます"><span class="name">日本10年債利回り</span><span class="qvals"><span class="price"><span class="pnum d3">2.560</span><span class="punit">％</span></span><span class="delta d3 s-neg">−0.010ポイント</span></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="quote" data-market-id="ust5" aria-haspopup="dialog" aria-label="米国5年債利回り 未取得。押すと予想と年限が見られます"><span class="name">米国5年債利回り</span><span class="qvals"><span class="price unacq">未取得</span></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="quote" data-market-id="ust10" aria-haspopup="dialog" aria-label="米国10年債利回り 4.891％ 前営業日比 +0.052ポイント（+5.2bp）。押すと5年・10年の水準が見られます"><span class="name">米国10年債利回り</span><span class="qvals"><span class="price"><span class="pnum d3">4.891</span><span class="punit">％</span></span><span class="delta d1 s-pos">+5.2bp</span></span><span class="chev" aria-hidden="true">›</span></button></div><div class="mktsearch"><input type="search" id="mktq" autocomplete="off" placeholder="探す（例：VIX、銅、ドイツ10年）" aria-label="主要相場を探す"><div id="mktresults" aria-live="polite"></div></div><p class="sectionmore"><a href="#/indicators">指標一覧を見る →</a></p><div class="fine"><details class="mktdetails srcfold"><summary>出典・計算方法・留保</summary><p class="small mktfoot">出典：米国株・為替・米国2年債／10年債利回り・WTI原油・NY金は<a class="ext" href="https://www.reuters.com/jp/opinion/BWBWXP3RSJNV3M3OYTI6LK2RDM-2026-12-16/" target="_blank" rel="noopener">ロイター「ＮＹ市場サマリー（16日）」 ↗</a>、日経平均・TOPIX・日本10年債利回りは<a class="ext" href="https://finance.yahoo.co.jp/news/detail/f06907ab6f9289615b3fa527e19bad7a25a3b3b3" target="_blank" rel="noopener">時事通信「東京市場サマリー（16日）」 ↗</a>です。ドル円は出典本文に前営業日比+0.28％と明記されていますが、円での幅の明記がないため幅は出しません。ユーロドルは近似表記です。日本10年債利回りは出典が「終値」と明記しておらず、15時台の別出典には2.555％・2.558％という値もあります。</p><ul class="plainlist mktnotes"><li>NYダウ：終値・ロイター</li><li>S&amp;P500：終値・ロイター</li><li>ナスダック総合：終値・ロイター</li><li>日経平均：大引け・時事通信</li><li>TOPIX：大引け・時事通信</li><li>ドル円：ロイター本文の値。前営業日比は率のみ明記で、幅の明記がありません（NY終値表162.22/162.23とは混ぜていません）</li><li>ユーロドル：ロイター本文の値（1ユーロ＝何ドル）。前営業日比は率のみ明記で、幅の明記がありません（NY終値表1.0666/1.0668とは混ぜていません）</li><li>米国10年債利回り：指標銘柄の利回り・ロイター本文の値</li><li>日本10年債利回り：新発10年物国債385回債の利回り・時事通信。出典は「終値」と明記しておらず、その点は未確認です</li><li>米国2年債利回り：指標銘柄の利回り・ロイター本文の値。前営業日は4.691％です</li><li>WTI原油：NYMEX 1月限の清算値、1バレル・ロイター</li><li>NY金：COMEX 2月限の清算値、1トロイオンス・ロイター（通常取引終値ではありません）</li></ul></details></div></div></div></div><!--hero-prerender:end--><noscript><!--static-index:start--><section><h2>ニュース15件（12月23日10:48取得、配信日時は各記事）</h2><ul><li><h3><a href="#/news/boj-hike">物価の上振れを警戒し、日銀は1.5％へ利上げ　次の時期は示さず</a></h3><p class="src">ロイター（Yahoo!ファイナンス掲載）・2026年12月18日の決定会合後の会見です。公表時刻は未確認です。<p class="small">原文見出し：緩和的な環境維持、経済・物価・金融情勢に応じて引き続き利上げ＝植田日銀総裁<p>利上げ後も緩和的だと植田総裁が述べたため、次の利上げ時期が早まると見直されなければ円買いは続きにくく、ドル円は161円台後半で高止まりしやすくなります。<li><h3><a href="#/news/micron-apple">同盟国にも対中規制を求めるため、米半導体法案は日本の装置株にも届く</a></h3><p class="src">ロイター（Yahoo!ニュース掲載）・2026年12月21日の米下院採決です。公表時刻は未確認です。<p class="small">原文見出し：米下院、半導体輸出規制法案を可決　トランプ大統領に送付へ<p>同盟国が応じなければ米国が一方的な規制を課す形のため、法案は米企業だけでなく日本の半導体製造装置メーカーの中国向け販売にも届きます。<li><h3><a href="#/news/us-china-summit">対抗措置の中身が未定のため、中国の警告は供給網全体の警戒を残す</a></h3><p class="src">ロイター（ニューズウィーク日本版掲載）・2026年12月22日15時10分公開（日本時間）です。<p class="small">原文見出し：中国、米国の半導体輸出規制に反発　対抗措置を警告<p>対抗措置の中身と時期が示されていないため、警告の段階では半導体以外の供給網まで警戒が残り、関連株の上値は重くなります。<li><h3><a href="#/news/trade-stats">船舶攻撃が続くため原油は3％超高、輸入費用の圧力が戻る</a></h3><p class="src">ロイター・2026年12月22日の米国市場の清算値です。公表時刻は未確認です。<p class="small">原文見出し：原油先物3％超高、約3週間ぶり高値　中東での攻撃激化受け<p>船舶攻撃が続く間は供給不安が原油価格を押し上げ、日本の輸入費用と物価への圧力が戻ります。<li><h3><a href="#/news/ny-summary">半導体株の急落が主因で米株は反落、ドル円は161円台後半</a></h3><p class="src">ロイター・2026年12月22日の米国市場のまとめです。公表時刻は未確認です。<p class="small">原文見出し：ＮＹ市場サマリー（22日）米国株5営業日ぶり反落、ドル軟調、利回りほぼ横ばい<p>半導体株の急落が反落の主因のため、米株全体の弱さとは言えず、東京市場でもAI・半導体株に売りが集中しやすくなります。<li><h3><a href="#/news/tokyo-stocks">AI株の売りが指数を押し下げ、日経平均は下がってもTOPIXは上がった</a></h3><p class="src">時事通信（Yahoo!ファイナンス掲載）・2026年12月22日15時46分公開（日本時間）です。<p class="small">原文見出し：〔東京株式〕4日ぶり反落＝AI株中心に売り（22日）<p>AI株の売りが指数を押し下げたため、日経平均が下がってもTOPIXは上がり、市場全体が弱かったわけではありません。<li><h3><a href="#/news/bowman">コアPCEの加速が見込まれるため、今夜の米物価が利上げ観測を左右する</a></h3><p class="src">ロイター・2026年12月22日のニューヨーク外為市場のまとめです。公表時刻は未確認です。<p class="small">原文見出し：ＮＹ外為市場＝ドル軟調、米ＰＣＥ価格指数に注目　クリスマス控え薄商い<p>コアPCEの加速が見込まれるため、今夜の発表が予想を上回れば米国の追加利上げ観測が強まり、ドル高と米金利の上昇につながります。<li><h3><a href="#/news/electricity-jan">電気・ガス補助の終了で全国コアCPIは2.6％へ加速</a></h3><p class="src">ロイター（Yahoo!ファイナンス掲載）・2026年12月18日8時38分公開（日本時間）。11月分の発表です。<p class="small">原文見出し：全国ＣＰＩ、11月は2.6％に上昇幅拡大　電気ガス補助金終了で<p>補助の終了が押し上げの主因のため、見出しの加速だけで物価の基調が強まったとは言えませんが、家計の負担は実際に増えます。<li><h3><a href="#/news/panasonic-price">補助などを除くと物価は3.8％上昇、基調の強さが利上げ継続を支える</a></h3><p class="src">ロイター（ニューズウィーク日本版掲載）・2026年12月22日14時17分公開（日本時間）。11月分の発表です。<p class="small">原文見出し：特殊要因除くコアＣＰＩ、11月は＋3.8％　23年8月以来の高い伸び＝日銀<p>補助などの押し下げを取り除くと物価上昇は3.8％のため、基調の強さが日銀の利上げ継続の姿勢を支えます。<li><h3><a href="#/news/defense-funding">歳出150兆円超でも国債発行を40兆円程度に抑え、財政への警戒を和らげる狙い</a></h3><p class="src">共同通信（Yahoo!ニュース掲載）・2026年12月21日に分かった調整です。公表時刻は未確認です。<p class="small">原文見出し：27年度予算「150兆円」視野　税収増で30兆円程度膨張か<p>歳出が150兆円超でも国債発行を40兆円程度に抑える形のため、財政への市場の警戒は和らぎやすくなりますが、税外収入の積み増しに頼る部分が残ります。<li><h3><a href="#/news/machinery-orders">賃上げ税制の厳格化で約3,000億円を捻出し、防衛費に充てる</a></h3><p class="src">ロイター（Yahoo!ファイナンス掲載）・2026年12月18日10時50分公開（日本時間）です。<p class="small">原文見出し：与党税制改正大綱決定、ＥＶ新課税・都から地方4800億円配分<p>賃上げ税制の要件を厳しくして財源を捻出する形のため、防衛費の財源は確保しやすくなりますが、中小企業の賃上げへの後押しは弱くなります。<li><h3><a href="#/news/shimane-shimadzu">企業部門が堅調なため業況判断は上方修正、個人消費は足踏み</a></h3><p class="src">ロイター（Yahoo!ファイナンス掲載）・2026年12月21日に公表された12月の月例経済報告です。公表時刻は未確認です。<p class="small">原文見出し：景気「総じてみれば緩やかに回復」維持、業況判断引き上げ＝12月月例報告<p>企業部門が堅調なため業況判断は上方修正されましたが、個人消費の足踏みが続く間は回復の広がりは限られます。<li><h3><a href="#/news/us-retail">株安と利上げ示唆で米消費者信頼感は92.2へ低下</a></h3><p class="src">ロイター・2026年12月22日に発表された12月分です。公表時刻は未確認です。<p class="small">原文見出し：米ＣＢ消費者信頼感、12月は92.2に低下　株式市場の下落重し<p>株安と利上げ示唆が心理を冷やしたため、米消費の先行きへの警戒が強まりますが、実際の支出が減るかどうかは別の確認が要ります。<li><h3><a href="#/news/openai-credit">格下げが資金調達への警戒を強め、エヌビディア株は下げた</a></h3><p class="src">ロイター・2026年12月22日の米国市場のまとめです。公表時刻は未確認です。<p class="small">原文見出し：米国株式市場＝5営業日ぶり反落、半導体輸出規制とエヌビディア格下げで<p>格下げが資金調達への警戒を強めたため、エヌビディアの資金支援に依存する企業にも警戒が広がりやすくなります。<li><h3><a href="#/news/ecb-boe">英中銀が予想外に据え置いたため、主要中銀の引き締めは足並みが分かれた</a></h3><p class="src">ロイター（Yahoo!ファイナンス掲載）・2026年12月18日9時52分公開（日本時間）。決定は17日です。<p class="small">原文見出し：アングル：主要中銀、そろって引き締めの流れに変化　ＢＯＥとＥＣＢは一時休止も<p>英中銀が予想外に据え置きECBも慎重姿勢を示したため、主要中銀の引き締めは足並みが分かれ、FRBの追加利上げ観測との差がドルを支えやすくなります。</ul></section><!--static-index:end--></noscript></main>
 <nav class="bottomnav" id="bottomnav" aria-label="下部"></nav>
 <dialog class="dialog" id="branchdlg" aria-labelledby="branchtitle"></dialog>
@@ -5715,7 +5717,7 @@ if(p&&p.classList.contains("mappanel")&&window.__mapClear
 if(p){p.hidden=true;
 var dg=p.closest(".diagram");if(dg)dg.classList.remove("panel-open")}}
 });
-var NAV=[["#/market","主要相場","chart","market"],["#/news","ニュース","list","newslist"],["#/indicators","指標","bars","indicators"],["#/articles","記事","book","articles"],["#/map","全体図","graph","map"]];
+var NAV=[["#/market","主要相場","chart","market"],["#/news","ニュース","list","newslist"],["#/indicators","指標","bars","indicators"],["#/articles","記事","book","articles"],["#/map","全体図","graph","map"],["#/research","研究","flask","research"]];
 var CURRENT_NAV_KEY="market",CURRENT_PAGE_KEY="market";
 function headerDateHTML(){
 var f=fetchedParts();
@@ -5732,7 +5734,6 @@ $("#nav").innerHTML='<a class="brand" href="#/market" aria-label="ニュース�
 +"<span>ニュースと市場のつながり</span></a>"
 +'<nav class="topnav" aria-label="主要">'+items+"</nav>"
 +'<div class="headactions">'+headerDateHTML()
-+'<button type="button" class="headsearch" data-headsearch aria-label="言葉で探す">'+atlasIcon("search",16)+'<span class="hs-text">見出しを分析</span></button>'
 +'<button type="button" class="ico" data-theme-toggle aria-pressed="'+dark+'" aria-label="'+(dark?"明るい表示にする":"暗い表示にする")+'">'
 +atlasIcon(dark?"sun":"moon",20)+"</button></div>";
 var bn=$("#bottomnav");
@@ -8869,6 +8870,136 @@ return '<button class="aggcard" data-areacard="'+esc(a.id)
 +'<span class="acconcl">'+esc(d.concl)+'</span>'
 +"</button>"}).join("");
 return '<div class="aggcards">'+cards+"</div>"}
+/* 研究タブ: 市場ネットワークの計算方法・分析ロジックを、実際の研究順序に沿って
+   記事化する連載。全31回＋第Ⅳ部（研究421以降）。
+   主資料は研究1〜420の統合レポート。各記事は先行研究／理論の理解／
+   本研究への応用／検証と採否／次の研究の5項目で構成する。
+   「研究用の計算方式として採用」と「研究当時のサイト標準方式として採用」は区別し、
+   「研究当時の標準方式」と「現在の標準方式」も区別して書く。
+   記事本文のデータは asset-1.json に分離し、研究タブを開いたときに読む。
+   全体図下部の個別研究閲覧（研究から開く）は従来どおり全体図に置く。 */
+var RS_REPORT_URL="https://drive.google.com/file/d/16e-1ILC-qopzmaplD2jJlZQ8vx1Civ-K/view?usp=drivesdk";
+var RS_PARTS=[
+{part:"第Ⅰ部",title:"ネットワークの計算方法を考える",range:"研究1〜17",eps:[
+{n:1,title:"Katz中心性と符号付きネットワーク——一律の減衰を見送り、必要なときだけ抑える",study:"研究1・2",pub:1},
+{n:2,title:"Diebold–Yilmazの予測誤差分散分解——変動のつながりは、因果的作用ではない",study:"研究3",pub:1},
+{n:3,title:"VARとLocal Projections——一段ずつの予測と、ゴールへの直接予測",study:"研究4",pub:1},
+{n:4,title:"Andersenらの標準化サプライズ——材料の強さを「予想外の大きさ」で測る",study:"研究5",pub:1},
+{n:5,title:"Morris法による感度分析——所得から消費への経路が最優先になった理由",study:"研究6",pub:1},
+{n:6,title:"家計の流動性制約と限界消費性向——Kaplan・Violante・Weidnerの家計研究",study:"研究7",pub:1},
+{n:7,title:"会計恒等式と構造マクロモデル——MFModを参考にした連立方程式",study:"研究8・9",pub:1},
+{n:8,title:"OccBinと制約による状態の切り替え",study:"研究10・11",pub:1},
+{n:9,title:"区間演算と不確実な重み——Rumpの検証計算法",study:"研究13〜16",pub:1},
+{n:10,title:"Sequence-space Jacobian——経路全体の反応を行列で表す",study:"研究17",pub:1}]},
+{part:"第Ⅱ部",title:"観測・予測・因果関係をどう扱うか",range:"研究18〜37",intro:"第Ⅰ部では、重みや式が与えられたときにネットワークをどう計算するかを考えた。第Ⅱ部では、計算に使う重みや因果関係を観測データからどこまで決められるかへ問いが移る。数学的に正しく計算できること、予測精度が高いこと、因果関係が正しいことは別問題であり、不採用になった方式も、比較結果と理由、次の課題を残して記録する。",eps:[
+{n:11,title:"Nowcasting——予想差と相関から更新係数を求める",study:"研究18",pub:1},
+{n:12,title:"予測の整合化と重みの推定——MinT、QLIKE、予測混合",study:"研究19〜22",pub:1},
+{n:13,title:"符号制約と凸最適化——答えを一つに決めず、範囲を残す",study:"研究23〜25",pub:1},
+{n:14,title:"Pearlの因果推論——観測・仮定・介入の違い",study:"研究26〜28",pub:1},
+{n:15,title:"予測方式の評価——WhiteのReality Checkと、改訂後・当時データの区別",study:"研究29〜31",pub:1},
+{n:16,title:"ファジー認知マップと動的ベイズネットワーク",study:"研究32〜35",pub:1},
+{n:17,title:"計算経路と表示経路の整合性",study:"研究36・37",pub:1}]},
+{part:"第Ⅲ部",title:"実際の経済データをネットワークへ接続する",range:"研究38〜420",intro:"第Ⅲ部では、実際の経済データをネットワークへ接続する。報道の重要度と経済的な作用の強さは別であり、同じ観測を二重に数えず、実績・予想・改訂・対象月を識別し、公表順序と版を保ったまま更新する。材料を増やしても予測が良くなるとは限らず、失敗した比較実験も、結果と理由を残して記録する。",eps:[
+{n:18,title:"報道の重要度と、経済的な作用の強さは違う",study:"研究38〜50",pub:1},
+{n:19,title:"新しい経済指標から見通しを更新する",study:"研究51〜72",pub:1},
+{n:20,title:"ニュースから正しい数値とその意味を取り出す",study:"研究73〜95",pub:1},
+{n:21,title:"物価から金利・株式への伝播を数量化する",study:"研究96〜115",pub:1},
+{n:22,title:"報道頻度や中央銀行の文章で重みを変えられるか",study:"研究116〜141",pub:1},
+{n:23,title:"経済指標の何を読み取れば、経済の動きを判断できるのか",study:"研究142〜185",pub:1},
+{n:24,title:"市場への影響の方向・大きさ・経路をどう分けるか",study:"研究186〜235",pub:1},
+{n:25,title:"情報を増やすことと、予測が良くなることは違う",study:"研究236〜275",pub:1},
+{n:26,title:"金利の期間構造と内訳をどう計算するか",study:"研究276〜310",pub:1},
+{n:27,title:"ネットワークの複数の条件は同時に成立するか",study:"研究311〜350",pub:1},
+{n:28,title:"不確かな重みと不足した情報から、どこまで判断できるか",study:"研究351〜390",pub:1},
+{n:29,title:"為替ネットワークの整合性"},
+{n:30,title:"同時シナリオとProbLog"},
+{n:31,title:"非線形伝播と積分勾配法"}]}];
+var RS_PART4=["条件が成立することと、予測が当たることの分離",
+"市場同士が一緒に動くことと、ニュースの効果の分離",
+"一つの材料から派生する変数の同時再計算",
+"分岐・合流するネットワークでの、登録済み経路の維持",
+"4,810経路の構造分析——経路の数と根拠の数の区別",
+"複数市場の予測分布・候補数・予測区間の評価",
+"重みの正規化、重複した根拠、過剰適合"];
+function rsEp(n){for(var i=0;i<RS_PARTS.length;i++){var eps=RS_PARTS[i].eps;
+for(var j=0;j<eps.length;j++)if(eps[j].n===n)return{part:RS_PARTS[i],ep:eps[j]}}return null}
+function rsPad(n){return(n<10?"0":"")+n}
+function rsTocHTML(){
+var h='<div class="single rs"><h1>研究</h1>'
++'<p>この連載は、市場ネットワークの計算方法と分析ロジックを作る過程の記録である。理論を分野別に並べた教科書ではなく、どの先行研究を調べ、何を学び、どんな方式を考案して検証し、採否をどう判断したかを、実際の研究順序に沿って書く。</p>'
++'<p>各回は、先行研究、理論の理解、本研究への応用、検証と採否、次の研究の5項目で構成する。原論文を一部しか読めていない場合は、その範囲を明記する。「研究用の計算方式として採用した」ことと、「研究当時のサイト標準方式として採用した」ことは区別して書く。研究で候補として保存した方式が、そのままサイトの標準になっているわけではない。また、各回でいう標準方式はその研究の当時のものであり、現在の標準方式と同一とは限らない。</p>'
++'<p class="rs-meta">主資料：<a class="ext" href="'+RS_REPORT_URL+'" target="_blank" rel="noopener">方式研究の統合レポート（研究1〜420）↗</a>。個別の研究事例は、<a class="ext" href="#/map">全体図</a>の下部「研究から開く」からも開ける。</p>';
+RS_PARTS.forEach(function(p){
+h+='<h2 class="rs-part">'+p.part+'　'+esc(p.title)+'</h2>'
++(p.intro?'<p>'+esc(p.intro)+'</p>':"")
++'<p class="rs-meta">第'+rsPad(p.eps[0].n)+'〜'+rsPad(p.eps[p.eps.length-1].n)+'回（'+p.range+'）</p><ol class="rs-toc">';
+p.eps.forEach(function(e){
+var label='<span class="rs-num">第'+rsPad(e.n)+'回</span><span>'+esc(e.title)
++(e.study?'<span class="rs-meta">　'+esc(e.study)+'</span>':"")+'</span>';
+h+='<li>'+(e.pub
+?'<a href="#/research/'+e.n+'">'+label+'</a>'
+:'<span class="rs-soon">'+label+'<span class="rs-meta">準備中</span></span>')+'</li>'});
+h+='</ol>'});
+h+='<h2 class="rs-part">第Ⅳ部　研究421以降</h2>'
++'<p>研究421以降は、番号の大きさだけでまとめず、実際の連続性を確認して区切る。落としてはいけない転換点として、次の主題を予定している。</p><ul>'
++RS_PART4.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div>';
+return h}
+function rsArticleHTML(n){
+var found=rsEp(n),p=found.part,e=found.ep;
+var prev=rsEp(n-1),next=rsEp(n+1);
+var h='<div class="single rs">'
++backLinkHTML("#/research","研究の目次")
++'<p class="rs-meta">'+p.part+'「'+esc(p.title)+'」　第'+rsPad(n)+'回'
++(e.study?'（'+esc(e.study)+'）':"")+'</p>'
++'<h1>'+esc(e.title)+'</h1>'
++'<div id="rsbox">'+(RS_ARTICLES&&RS_ARTICLES[n]?RS_ARTICLES[n]:'<p>記事を読み込んでいます。</p>')+'</div>'
++'<div class="endnav"><p><a class="ext backlink" href="#/research">‹ 研究の目次</a></p><div class="endlinks">';
+if(prev&&prev.ep.pub)h+='<a href="#/research/'+(n-1)+'">前：第'+rsPad(n-1)+'回 '+esc(prev.ep.title)+' →</a>';
+if(next&&next.ep.pub)h+='<a href="#/research/'+(n+1)+'">次：第'+rsPad(n+1)+'回 '+esc(next.ep.title)+' →</a>';
+else if(next)h+='<a href="#/research">次回（第'+rsPad(n+1)+'回）は準備中：目次へ →</a>';
+h+='</div></div></div>';
+return h}
+function rsSoonHTML(n){
+var found=rsEp(n);
+return '<div class="single rs">'+backLinkHTML("#/research","研究の目次")
++'<p class="rs-meta">'+found.part.part+'「'+esc(found.part.title)+'」　第'+rsPad(n)+'回</p>'
++'<h1>'+esc(found.ep.title)+'</h1>'
++'<p>この回はまだ執筆していない。研究順序に沿って順に公開する。</p>'
++'<p><a class="ext" href="#/research">研究の目次へ戻る</a></p></div>'}
+var RS_ARTICLES=null,RS_ARTICLES_P=null;
+function rsLoadArticles(){
+if(RS_ARTICLES)return Promise.resolve(RS_ARTICLES);
+if(RS_ARTICLES_P)return RS_ARTICLES_P;
+var p=fetch("asset-1.json").then(function(r){
+if(!r.ok)throw new Error("research-articles "+r.status);return r.json()})
+.then(function(d){RS_ARTICLES=d.articles||{};return RS_ARTICLES});
+RS_ARTICLES_P=p;
+p.catch(function(){if(RS_ARTICLES_P===p)RS_ARTICLES_P=null});
+return p}
+function researchPage(arg){
+if(!arg)return rsTocHTML();
+var n=parseInt(arg,10);
+if(String(n)!==String(arg).replace(/^0+(?=\d)/,"")||!rsEp(n))return rsTocHTML();
+if(!rsEp(n).ep.pub)return rsSoonHTML(n);
+if(!(RS_ARTICLES&&RS_ARTICLES[n])){
+rsLoadArticles().then(function(){
+var box=document.getElementById("rsbox");
+if(box&&RS_ARTICLES[n])box.innerHTML=RS_ARTICLES[n]})
+.catch(function(){
+var box=document.getElementById("rsbox");
+if(box)box.innerHTML='<p>記事を読み込めませんでした。通信を確認して、もう一度開いてください。</p>'})}
+return rsArticleHTML(n)}
+function r46EntranceHTML(){
+return '<section class="g41sec" id="r46sec"><h2>研究から開く</h2>'
++'<p>経路・市場・問いから、観測した事例と反対の説明、次に確認する資料へ進めます。同じ発表値への参照は1件にまとめ、総合とコア、速報と改定、対象期間、観測値と予想、解釈の違いは分けて表示します。</p>'
++'<div class="r46tabs" role="group" aria-label="研究の入口">'
++'<button type="button" class="g41btn" data-r46tab="walk" aria-pressed="false">経済経路（8）</button>'
++'<button type="button" class="g41btn" data-r46tab="market" aria-pressed="false">市場（25）</button>'
++'<button type="button" class="g41btn" data-r46tab="question" aria-pressed="false">研究上の問い（30）</button>'
++'<button type="button" class="g41btn" data-r46tab="anomaly" aria-pressed="false">アノマリー（82）</button>'
++'<button type="button" class="g41btn" data-r46tab="focus" aria-pressed="false">重点（5）</button>'
++'<button type="button" class="g41btn" data-r46tab="queue" aria-pressed="false">次に確認する公表</button></div>'
++'<div id="r46box"><p class="g41meta">入口を選ぶと、その範囲の研究を読み込みます。</p></div></section>'}
 function mapPage(arg,arg2){
 return '<div class="single g41"><h1>市場の全体ネットワーク図</h1>'
 +'<p class="g41lead" id="g41lead" aria-live="polite">原図を読み込んでいます。</p>'
@@ -8886,23 +9017,13 @@ return '<div class="single g41"><h1>市場の全体ネットワーク図</h1>'
 +'<section class="g41sec"><h2>事例から開く</h2>'
 +'<p>最近の事例を入口に、関係の図へ進めます。事例の数値は、その事例の範囲の外へ写していません。</p>'
 +'<div id="g41cases"></div></section>'
- +'<section class="g41sec" id="r46sec"><h2>研究から開く</h2>'
- +'<p>経路・市場・問いから、観測した事例と反対の説明、次に確認する資料へ進めます。同じ発表値への参照は1件にまとめ、総合とコア、速報と改定、対象期間、観測値と予想、解釈の違いは分けて表示します。</p>'
- +'<div class="r46tabs" role="group" aria-label="研究の入口">'
- +'<button type="button" class="g41btn" data-r46tab="walk">経済経路（8）</button>'
- +'<button type="button" class="g41btn" data-r46tab="market">市場（25）</button>'
- +'<button type="button" class="g41btn" data-r46tab="question">研究上の問い（30）</button>'
- +'<button type="button" class="g41btn" data-r46tab="anomaly">アノマリー（82）</button>'
- +'<button type="button" class="g41btn" data-r46tab="focus">重点（5）</button>'
- +'<button type="button" class="g41btn" data-r46tab="queue">次に確認する公表</button></div>'
- +'<div id="r46box"><p class="g41meta">入口を選ぶと、その範囲の研究を読み込みます。</p></div></section>'
++r46EntranceHTML()
 +'<p class="chips maplinks"><a class="chipbtn guidechip" href="#/map/loops">循環を一覧で見る</a>'
 +'<a class="chipbtn guidechip" href="#/map/guides">つながりの話を見る</a>'
 +'<a class="chipbtn guidechip" href="#/articles">記事を見る</a>'
-+'<a class="chipbtn guidechip" href="#/forecasts">機関予想を見る</a>'
- +'<button type="button" class="chipbtn guidechip" data-r46tab="anomaly">アノマリーを見る</button></p>'
++'<a class="chipbtn guidechip" href="#/forecasts">機関予想を見る</a></p>'
 +'<details class="g41notes"><summary>注記</summary>'
-+'<p>原図は8領域・7,993項目・8,160関係・4,810経路・62循環です。事例の入口は55件で、研究から開く入口は経済経路8本・市場25件・研究上の問い30件・アノマリー82項目です。市場へ直接届かない関係も原図に残しています。</p>'
++'<p>原図は8領域・7,993項目・8,160関係・4,810経路・62循環です。事例の入口は55件で、研究の入口は経済経路8本・市場25件・研究上の問い30件・アノマリー82項目です。市場へ直接届かない関係も原図に残しています。</p>'
 +'<p>経路は4,810本すべてを保持しています。結論の表示で選べる12の市場に届く経路は1,831本です。残りの2,979本は、他の175の対象に届く615本と、対象が指定されていない2,364本です。残りの経路も項目と関係の順路を保持していますが、結論の市場選択には出していません。</p>'
 +'<p>実線は定義と会計と計算で決まる関係、破線は条件がそろえば働く関係と見方、薄線は文脈を示す関係です。線の太さと本数から影響の大きさや確率や重要度は作っていません。</p>'
 +'<p>方向は、最後の関係に押し上げや押し下げが明示された区間だけに付けています。材料全体の向きは起点の条件で決まります。明示が無い経路は条件次第としています。今その条件が成り立っているかは判定していません。</p>'
@@ -11288,6 +11409,7 @@ if(arg==="guides")return"つながりの話一覧";
 if(arg==="guide"&&parts[2]&&guideById(parts[2]))
 return"つながりの話「"+guideLabel(guideById(parts[2]))+"」";
 return"全体図"}
+if(page==="research")return"研究";
 if(page==="indicators")return"指標一覧";
 if(page==="genre"){
 if(typeof genreBySlug==="function"){
@@ -11321,10 +11443,11 @@ if(prev.branch||prev.indBranch)return "枝の説明";
 if(prev.searchOpen&&prev.searchQ)return "検索結果";
 var hash=prev.hash||"#/";
 var names={"#/":"主要相場","#/news":"ニュース","#/market":"主要相場","#/indicators":"指標",
-"#/map":"全体図","#/map/all":"全体図","#/discoveries":"発見","#/articles":"記事",
+"#/map":"全体図","#/map/all":"全体図","#/research":"研究","#/discoveries":"発見","#/articles":"記事",
 "#/forecasts":"予想","#/other":"その他","#/articles/experts":"専門経路",
 "#/map/guides":"つながりの話","#/map/loops":"帰還経路","#/sarudemo":"猿でもわかる経済"};
 if(names[hash])return names[hash];
+if(/^#\/research/.test(hash))return "研究";
 if(/^#\/sarudemo\//.test(hash))return "猿でもわかる経済";
 if(/^#\/news\//.test(hash))return "ニュース";
 if(/^#\/genre\//.test(hash)){
@@ -11357,7 +11480,8 @@ function isDetailHash(hash){
 return /^#\/(news|discovery|article|forecast|indicator|genre)\//.test(hash)
 ||/^#\/articles\/expert-\d+$/.test(hash)
 ||/^#\/map\/(guide|loop)\//.test(hash)
-||/^#\/sarudemo\/SE-\d+/.test(hash)}
+||/^#\/sarudemo\/SE-\d+/.test(hash)
+||/^#\/research\/\d+$/.test(hash)}
 function backLinkHTML(canonicalHref,canonicalLabel,cls){
 var prev=prevEntry(),cur=location.hash||"#/";
 var p='<p'+(cls?' class="'+cls+'"':"")+">";
@@ -11759,7 +11883,7 @@ var bar=document.getElementById("stickyback");if(!bar)return;
 bar.hidden=!(bar.dataset.has==="1"&&window.scrollY>600)}
 function setStickyBack(page){
 var bar=document.getElementById("stickyback");if(!bar)return;
-var detail=["news","discovery","article","expert","guide","loop","forecast","indicator","sarudemo"]
+var detail=["news","discovery","article","expert","guide","loop","forecast","indicator","sarudemo","research"]
 .indexOf(page)>=0;
 var src=(page==="indicator"||page==="news")?document.querySelector("#app .back[data-backprev-check]")
 :(detail?document.querySelector("#app .backlink"):null);
@@ -12050,6 +12174,7 @@ if(arg==="flow")return parts[2]?"#/map/flow/"+parts[2]:"#/map/flow";
 if(arg==="wave"||arg==="concl"||arg==="node"||arg==="cycle"||arg==="case")
 return parts[2]?"#/map/"+arg+"/"+parts[2]:"#/map/"+arg;
 return isAreaId(arg)?"#/map/"+arg:"#/map"}
+if(page==="research"){if(!arg)return"#/research";var rsN=parseInt(arg,10);return rsEp(rsN)?"#/research/"+rsN:"#/research"}
 if(page==="market")return"#/market";
 if(page==="indicators")return"#/indicators";
 if(page==="genre")return typeof genreBySlug==="function"&&genreBySlug(arg)?"#/genre/"+arg:null;
@@ -12084,7 +12209,8 @@ cloud:'<path d="M7 18a5 5 0 0 1-1-10 6.5 6.5 0 0 1 12.3 2.5A3.8 3.8 0 0 1 18 18H
 wallet:'<path d="M20 11V8a1 1 0 0 0-1-1H6a2 2 0 1 1-.6-4H17v4M4 5v13a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3"/><rect x="14" y="11" width="8" height="5" rx="2"/>',
 link:'<path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M13 3h8v8M21 3 10 14"/>',
 search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-book:'<path d="M12 6c-2-1.6-4.8-2-8-2v14c3.2 0 6 .4 8 2 2-1.6 4.8-2 8-2V4c-3.2 0-6 .4-8 2Zm0 0v14"/>'};
+book:'<path d="M12 6c-2-1.6-4.8-2-8-2v14c3.2 0 6 .4 8 2 2-1.6 4.8-2 8-2V4c-3.2 0-6 .4-8 2Zm0 0v14"/>',
+flask:'<path d="M10 3h4M11 3v5.5L5.8 18a2 2 0 0 0 1.8 3h8.8a2 2 0 0 0 1.8-3L13 8.5V3"/><path d="M8.2 15h7.6"/>'};
 function atlasIcon(k,z){z=z||20;
 return '<svg aria-hidden="true" width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ATLAS_SHAPES[k]||ATLAS_SHAPES.graph)+"</svg>"}
 var ATLAS_LOGO='<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 17 7Q20 2 23 7L36 30" stroke="var(--b)" fill="none" stroke-width="6.3" stroke-linecap="round"/><path d="M4 30 20 20l16 10" fill="none" stroke="var(--b)" stroke-width="3.7"/><circle cx="20" cy="20" r="5" fill="var(--b)" stroke="var(--bg)" stroke-width="2"/><circle cx="4" cy="30" r="4" fill="var(--b)"/><circle cx="36" cy="30" r="4" fill="var(--b)"/></svg>';
@@ -12645,13 +12771,6 @@ if(dark)document.documentElement.removeAttribute("data-dark");
 else document.documentElement.setAttribute("data-dark","");
 if(typeof renderNav==="function"&&typeof CURRENT_NAV_KEY!=="undefined")renderNav(CURRENT_NAV_KEY,CURRENT_PAGE_KEY);
 return}
-var hs=t.closest?t.closest("[data-headsearch]"):null;
-if(hs){var inp=document.querySelector("[data-searchbox]");
-if(inp){var wrap=inp.closest(".homesearchwrap");if(wrap)wrap.hidden=false;
-inp.scrollIntoView({block:"center"});inp.focus()}
-else{location.hash="#/news";setTimeout(function(){
-var i2=document.querySelector("[data-searchbox]");if(i2){i2.scrollIntoView({block:"center"});i2.focus()}},80)}
-return}
 var bb=t.closest?t.closest("[data-branch-news]"):null;
 if(bb){BRANCH_FOCUS=bb;
 openBranchSheet(bb.dataset.branchNews,+bb.dataset.branchIdx,bb.dataset.branchFrom||"home",false);
@@ -12739,7 +12858,7 @@ if(hash.indexOf("#//")===0){page="unknown";arg=null;parts=["unknown"]}
 else{page=parts[0]||"home";arg=parts[1]}
 if(/^(retail|US_RETAIL)$/i.test(page)){page="indicator";arg="US_RETAIL";parts=["indicator","US_RETAIL"]}
 if(page==="indicator"&&arg&&typeof indById==="function"&&!indById(arg)){var upId=arg.toUpperCase();if(indById(upId)){arg=upId;parts[1]=upId}}
-var known=["home","","news","market","indicators","indicator","genre","discoveries","discovery","articles","article","map","forecasts","forecast","other","sarudemo"];
+var known=["home","","news","market","indicators","indicator","genre","discoveries","discovery","articles","article","map","research","forecasts","forecast","other","sarudemo"];
 if(["glossary","words","terms","yougo"].indexOf(page)>=0){
 page="other";arg="words";PENDING_SEC="other-words"}
 else if(known.indexOf(page)<0)page="unknown";
@@ -12858,6 +12977,7 @@ else if(page==="loops"){html=loopsListPage();navKey="map"}
 else if(page==="loop"){html=loopDetailPage(parts[2]);navKey="map"}
 else if(page==="article"){html=articlePage(arg);navKey="articles"}
 else if(page==="map")html=mapPage(arg,parts[2]);
+else if(page==="research"){html=researchPage(arg);navKey="research"}
 else if(page==="forecasts")html=forecastsPage();
 else if(page==="forecast"){html=forecastDetailPage(arg);navKey="forecasts"}
 else if(page==="other")html=otherPage();
@@ -23216,8 +23336,8 @@ document.addEventListener("pointerover",function(e){
 var t=e.target;
 if(t&&t.closest&&t.closest('a[href="#/map"]'))run()},{passive:true})})();
 /* 全体図。原図と3表示は維持し、研究の入口を下部へ追加。
-   座標と簡略化は事前に計算し、asset-1.json に置く。
-   関係の詳細は選択したときに asset-2.json を読む。 */
+   座標と簡略化は事前に計算し、asset-2.json に置く。
+   関係の詳細は選択したときに asset-3.json を読む。 */
 var G41={mode:"all",core:null,detail:null,detailP:null,coreP:null,err:null,
  sel:-1,selRel:-1,selPath:null,selCase:null,area:"",loop:-1,
  waveStart:[],waveNews:null,waveDepth:2,waveCap:9,waveOpen:null,
@@ -23284,14 +23404,14 @@ function g41Load(){
  if(G41.core)return Promise.resolve(G41.core);
  if(G41.coreP)return G41.coreP;
  var t0=performance.now();
- G41.coreP=fetch("asset-1.json").then(function(r){
+ G41.coreP=fetch("asset-2.json").then(function(r){
   if(!r.ok)throw new Error("core "+r.status);return r.json()}).then(function(c){
   G41.core=g41Decode(c);G41.firstMs=Math.round(performance.now()-t0);return G41.core});
  return G41.coreP}
 function g41LoadDetail(){
  if(G41.detail)return Promise.resolve(G41.detail);
  if(G41.detailP)return G41.detailP;
- G41.detailP=fetch("asset-2.json").then(function(r){
+ G41.detailP=fetch("asset-3.json").then(function(r){
   if(!r.ok)throw new Error("detail "+r.status);return r.json()}).then(function(d){
   G41.detail=g41DecodeDetail(d);return G41.detail}).catch(function(e){G41.detailP=null;throw e});
  return G41.detailP}
@@ -24677,7 +24797,7 @@ var parts=(location.hash||"").replace(/^#\/?/,"").split("/");
 if(parts[0]==="map")bindGraph41(parts[1],parts[2],
 typeof CURRENT_ENTRY!=="undefined"?CURRENT_ENTRY:null,"initial")})();
 </script><script>
-/* 研究の入口。索引は入口を選んだとき、事例の詳細は事例を選んだときに読み込む。
+/* 全体図下部「研究から開く」の入口。索引は入口を選んだとき、事例の詳細は事例を選んだときに読み込む。
    重点研究は主要相場・ニュース・指標からも直接開ける（シート表示）。 */
 (function(){
 var R={data:null,p:null,studies:null,sp:null,stack:[],shown:{},mode:"box",lastFocus:null};
@@ -24685,13 +24805,13 @@ function esc2(s){return typeof esc==="function"?esc(s):String(s==null?"":s).repl
 function load(){
  if(R.data)return Promise.resolve(R.data);
  if(R.p)return R.p;
- R.p=fetch("asset-3.json").then(function(r){
+ R.p=fetch("asset-4.json").then(function(r){
   if(!r.ok)throw new Error("research "+r.status);return r.json()}).then(function(d){R.data=d;return d});
  return R.p}
 function loadStudies(){
  if(R.studies)return Promise.resolve(R.studies);
  if(R.sp)return R.sp;
- R.sp=fetch("asset-4.json").then(function(r){
+ R.sp=fetch("asset-5.json").then(function(r){
   if(!r.ok)throw new Error("studies "+r.status);return r.json()}).then(function(d){R.studies=d;return d});
  return R.sp}
 function sheet(){
@@ -24825,6 +24945,8 @@ function render(view){
 }
 function openTab(tab,scroll){
  R.mode="box";
+ document.querySelectorAll("[data-r46tab]").forEach(function(b){
+  b.setAttribute("aria-pressed",b.dataset.r46tab===tab)});
  setBox('<p class="g41meta">読み込んでいます。</p>');
  load().then(function(){R.stack=[];push({kind:"tab",tab:tab,scroll:scroll})})
  .catch(function(){setBox('<p class="g41meta">研究を読み込めませんでした。通信を確認して、もう一度選んでください。</p>')})}
@@ -24832,7 +24954,7 @@ document.addEventListener("click",function(e){
  var t=e.target.closest?e.target.closest("[data-r46tab],[data-r46walk],[data-r46market],[data-r46question],[data-r46anomaly],[data-r46focus],[data-r46study],[data-r46more],[data-r46back],[data-r46concl],[data-r46close]"):null;
  if(!t)return;
  if(t.dataset.r46close){closeSheet();return}
- if(t.dataset.r46tab){openTab(t.dataset.r46tab,true);return}
+ if(t.dataset.r46tab){if(document.getElementById("r46box"))openTab(t.dataset.r46tab,true);else location.hash="#/map";return}
  if(t.dataset.r46back){R.stack.pop();var v=R.stack[R.stack.length-1];
   if(v)render(v);
   else if(R.mode==="sheet")closeSheet();
@@ -24842,6 +24964,8 @@ document.addEventListener("click",function(e){
   render(R.stack[R.stack.length-1]);return}
  if(t.dataset.r46concl){
   if(R.mode==="sheet")closeSheet();
+  if(!document.getElementById("g41canvas")){
+   location.hash="#/map/concl/"+t.dataset.r46concl;return}
   if(typeof G41!=="undefined"){G41.mode="concl";G41.concl=t.dataset.r46concl;
    G41.conclShown=8;G41.selPath=null;G41.layout=null;
    if(typeof g41PushHash==="function")g41PushHash();
@@ -24856,7 +24980,7 @@ document.addEventListener("click",function(e){
  for(var i=0;i<kinds.length;i++){
   if(t.dataset[kinds[i][0]]){
    var id=t.dataset[kinds[i][0]],kind=kinds[i][1];
-   var inBox=t.closest("#r46sec")||t.closest("#g41panel");
+   var inBox=t.closest("#r46sec");
    if(!inBox&&R.mode!=="sheet"){R.stack=[];openSheet();
     setBox('<p class="g41meta">読み込んでいます。</p>')}
    else if(R.mode!=="sheet")R.mode="box";
